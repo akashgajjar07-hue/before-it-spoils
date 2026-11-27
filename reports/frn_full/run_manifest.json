@@ -1,0 +1,15 @@
+{
+ "args": {
+  "cmd": "run",
+  "out": "/Users/akashgajjar/Downloads/before-it-spoils/reports/frn_full",
+  "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "local_dir": null,
+  "manifest": null,
+  "max_files": 0,
+  "select_n": 60,
+  "batch_rows": 50000
+ },
+ "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+ "scope": "FULL",
+ "script_sha256": "3f174d44e2a591ea89a1ed5b8a07e1cfd84959675c136b0cbb969382c4f5ac40"
+}

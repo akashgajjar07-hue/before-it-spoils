@@ -1,0 +1,17 @@
+{
+ "id": "DEC-007",
+ "title": "Unknown lot identity / copied expiry blocks release",
+ "issue": "The reference ledger lets a synthetic A+ lot be released if in date; the implementation brief requires that a copied expiry is not treated as verified and that release is blocked until identity and expiry are resolved by a named person.",
+ "options": {
+  "A": {
+   "text": "A+ lots carry expiry_verified = False. release() raises UnverifiedLotError until resolve_identity(lot, verified_last_day, by) is recorded. In simulation no resolution occurs, so found units stay in Hold until they expire or are rejected."
+  }
+ },
+ "proposed_option": "A",
+ "status": "ACCEPTED_BY_BRIEF",
+ "blocks": [],
+ "version": 1,
+ "accepted_option": "A",
+ "accepted_by": "implementation brief (Section 11/12)",
+ "accepted_on": null
+}

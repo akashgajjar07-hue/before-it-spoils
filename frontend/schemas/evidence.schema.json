@@ -1,0 +1,13 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "registers",
+  "decisions",
+  "gates",
+  "frozen_config_sha256",
+  "mode"
+ ],
+ "properties": {},
+ "additionalProperties": true
+}

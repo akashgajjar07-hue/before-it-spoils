@@ -1,0 +1,26 @@
+{
+ "id": "DEC-004",
+ "title": "Conflict: SKU coefficient of variation vs frozen dispersion k = 10",
+ "issue": "Each SKU has a frozen CV (e.g. 0.45) while the frozen primary dispersion is k = 10. For NB, CV^2 = 1/m + 1/k, so both cannot hold (strawberries at m = 30: k = 10 gives CV 0.37, not 0.45).",
+ "options": {
+  "A": {
+   "primary_dispersion": "cv_implied",
+   "text": "Primary run: k = 1/(CV^2 - 1/m) per store-SKU mean m (Poisson if CV^2 <= 1/m). Dispersion grid {poisson, 10, 3} becomes a sensitivity that overrides k."
+  },
+  "B": {
+   "primary_dispersion": "k10",
+   "text": "Primary run: k = 10 for all SKUs as written; CV used only for the planner's prior sigma during warm-up."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "before-it-spoils"
+version = "1.0.0"
+description = "Perishable inventory intelligence — Project 06 of The Intelligent Chain"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Akash Gajjar"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: longer end-to-end tests", "browser: needs Playwright + Chromium (optional)"]

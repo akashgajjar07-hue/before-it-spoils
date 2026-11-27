@@ -1,0 +1,6 @@
+policy,seeds,mean_fill_diff_pp,mean_waste_diff_pp,mean_contribution_diff_aed
+P0,4,0.0,0.0,0.0
+P1,4,0.512,0.767,-191.81
+P2a,4,0.0,0.0,0.0
+P2b,4,-17.278,-10.843,666.7
+P3,4,-4.102,-6.24,983.19

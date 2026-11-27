@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d"><title id="t">Bagged salad</title><desc id="d">Original illustration: a pillow bag of leaves; short-dated receipts of 3 to 5 days are a modelled risk (assumed).</desc>
+<path d="M46 40c36-8 72-8 108 0l-6 136c-32 8-64 8-96 0z" fill="#FAFBF5" stroke="#173F2B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M46 40l4 14c32-6 68-6 100 0l4-14" fill="#D9F36A" stroke="#173F2B" stroke-width="4" stroke-linejoin="round"/>
+<g stroke="#173F2B" stroke-width="3">
+<path d="M70 150c-14-30 0-60 26-70-4 30-10 52-26 70z" fill="#2E7D46"/><path d="M96 154c-6-36 14-62 40-66-6 30-20 54-40 66z" fill="#4F6B00"/><path d="M118 152c4-28 18-44 34-46-4 22-16 38-34 46z" fill="#2E7D46"/></g>
+<g stroke="#D9F36A" stroke-width="2" fill="none"><path d="M72 146c6-22 14-40 24-60"/><path d="M98 150c8-24 20-44 36-58"/></g>
+<rect x="64" y="164" width="72" height="16" rx="8" fill="#F9A65A"/><text x="100" y="176" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#173F2B" font-weight="700">SHORT-DATED RISK</text>
+<text x="100" y="197" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#173F2B">3–5 days at receipt (assumed)</text></svg>

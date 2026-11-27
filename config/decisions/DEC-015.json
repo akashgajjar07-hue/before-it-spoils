@@ -1,0 +1,17 @@
+{
+ "id": "DEC-015",
+ "title": "Inventory expiring while on Hold",
+ "issue": "The reference ledger has no flow for Hold stock passing its last sellable day; the brief requires it.",
+ "options": {
+  "A": {
+   "text": "Hold units whose last sellable day has passed move to Disposed as EXPIRED_IN_HOLD (written off at cost, disposal cost applies) at end of day."
+  }
+ },
+ "proposed_option": "A",
+ "status": "ACCEPTED_BY_BRIEF",
+ "blocks": [],
+ "version": 1,
+ "accepted_option": "A",
+ "accepted_by": "implementation brief (Section 11/12)",
+ "accepted_on": null
+}

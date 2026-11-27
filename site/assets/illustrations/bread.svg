@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d"><title id="t">Daily bread</title><desc id="d">Original illustration: a loaf with a single-day clock — a single-period ordering decision (assumed 1-day life).</desc>
+<path d="M30 112c0-34 30-56 70-56s70 22 70 56v44c0 8-6 14-14 14H44c-8 0-14-6-14-14z" fill="#F9A65A" stroke="#173F2B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M44 112c0-24 24-40 56-40s56 16 56 40" fill="none" stroke="#9A4A00" stroke-width="3"/>
+<g stroke="#FFF4C9" stroke-width="5" stroke-linecap="round"><path d="M64 90l14 18"/><path d="M92 82l12 20"/><path d="M122 86l10 20"/></g>
+<circle cx="150" cy="56" r="24" fill="#FAFBF5" stroke="#173F2B" stroke-width="4"/><path d="M150 56V40M150 56l10 6" stroke="#173F2B" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 32a24 24 0 0 1 24 24" fill="none" stroke="#A3271F" stroke-width="5"/>
+<text x="100" y="194" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#173F2B">1 day — sell today or waste (assumed)</text></svg>

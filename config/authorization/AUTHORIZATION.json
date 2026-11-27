@@ -1,0 +1,50 @@
+{
+ "authorized": true,
+ "by": "Akash Gajjar",
+ "at": "2026-11-27T16:43:50Z",
+ "method": "non-interactive --confirm-explicit-authorization",
+ "conditions": {
+  "C8_explicit_authorization": {
+   "confirmed": true,
+   "note": "confirmed non-interactively via --confirm-explicit-authorization by Akash Gajjar",
+   "text": "I explicitly authorise Stage C analytical execution and Stage D website generation."
+  }
+ },
+ "automatic_checks": {
+  "C1_tests_and_freeze": {
+   "passed": true,
+   "detail": "requires `./bis validate` to have completed on this machine"
+  },
+  "C2_dataset_gates": {
+   "passed": true,
+   "detail": {
+    "failed_gates": [],
+    "unresolved": [],
+    "resolution_files": "/Users/akashgajjar/Downloads/before-it-spoils/config/authorization/gate_resolutions"
+   }
+  }
+ },
+ "deferred_followups": {
+  "C3_results_reviewed": {
+   "status": "DEFERRED \u2014 not completed",
+   "text": "Gate report review: the FreshRetailNet acceptance report (frn_acceptance.md / .json) reviewed by a named reviewer."
+  },
+  "C4_excel_rebuilt": {
+   "status": "DEFERRED \u2014 not completed",
+   "text": "Excel FEFO rebuild: FEFO ledger rebuilt in Excel from a blank sheet, reproducing AT-01 and AT-02."
+  },
+  "C5_date_marking_sources": {
+   "status": "DEFERRED \u2014 not completed",
+   "text": "UAE date-marking sources (ADAFSA CoP 5/2019; GSO 150) read and recorded as binding vs guidance."
+  },
+  "C6_practitioner_contacts": {
+   "status": "DEFERRED \u2014 not completed",
+   "text": "Two practitioner contacts requested and outcomes (including no reply) recorded."
+  },
+  "C7_last_dose_scope_split": {
+   "status": "DEFERRED \u2014 not completed",
+   "text": "Last Dose scope split: scope split with Project 05 The Last Dose agreed in writing."
+  }
+ },
+ "evidence_hash": "84cb3bedd6a5b74478b095ec93e36e6c29ba4d397e6b76824fe1f5d09c13a4c0"
+}

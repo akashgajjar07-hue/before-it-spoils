@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "provenance",
+  "stores",
+  "params"
+ ],
+ "properties": {
+  "provenance": {
+   "const": "HYPOTHETICAL"
+  },
+  "stores": {
+   "type": "object",
+   "required": [
+    "A",
+    "B"
+   ]
+  }
+ },
+ "additionalProperties": true
+}

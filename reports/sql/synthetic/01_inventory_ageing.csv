@@ -1,0 +1,11 @@
+policy,sku,life_bucket,lots,units_received,units_sold,units_expired
+P0,daily_bread,1-2 days life at receipt,98,3400,2499,901
+P0,strawberries_250g,3-5 days,100,3072,2896,127
+P1,daily_bread,1-2 days life at receipt,98,3550,2544,1006
+P1,strawberries_250g,3-5 days,100,3072,2896,127
+P2a,daily_bread,1-2 days life at receipt,98,3400,2499,901
+P2a,strawberries_250g,3-5 days,100,3072,2896,127
+P2b,daily_bread,1-2 days life at receipt,84,1620,1516,104
+P2b,strawberries_250g,3-5 days,100,3072,2896,127
+P3,daily_bread,1-2 days life at receipt,98,2730,2317,413
+P3,strawberries_250g,3-5 days,100,3072,2896,127

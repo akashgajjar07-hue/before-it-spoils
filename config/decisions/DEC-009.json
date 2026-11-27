@@ -1,0 +1,19 @@
+{
+ "id": "DEC-009",
+ "title": "Storage capacity enforcement (capacity_limit scenario)",
+ "issue": "The frozen scenario fixes the capacity value but not how it is enforced.",
+ "options": {
+  "A": {
+   "text": "At decision time the final order is reduced to the largest feasible quantity <= capacity - projected sellable+hold at the start of the arrival day (mean projection). The order record carries capacity_truncated = true; R-CP reason codes are unchanged."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "run-stress-tests:capacity_limit"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

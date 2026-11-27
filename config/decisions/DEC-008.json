@@ -1,0 +1,24 @@
+{
+ "id": "DEC-008",
+ "title": "Pull-at-start-of-last-day robustness variant and same-day receipts",
+ "issue": "Under the variant, a lot is removed at the start of its last sellable day. A 1-day bread lot (received and expiring the same day) would never be sellable.",
+ "options": {
+  "A": {
+   "exempt_same_day_receipts": true,
+   "text": "Lots received on their own last sellable day are exempt from start-of-day pulling (they are sold that day, then expire at close)."
+  },
+  "B": {
+   "exempt_same_day_receipts": false,
+   "text": "No exemption: 1-day products become unsellable under the variant (reported as such)."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "run-stress-tests:event_order"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

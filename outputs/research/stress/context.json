@@ -1,0 +1,8 @@
+{
+ "context_hash": "9cd199818f6cf2f0cb38e8e362d5c3efee994fb75ad79bc8ffb5476622dd328f",
+ "mode": "research",
+ "config_hashes": {
+  "policies_frozen_v1.json": "03de17e42a3cd5d0445ae2299665ebaf23c8dc682190170861cedd25a8d7afa8",
+  "experiment_frozen_v1.json": "6170404252bd31eb996b17c0cc625c32686e1dacbd007f335d7490fcd655d597"
+ }
+}

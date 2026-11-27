@@ -1,0 +1,432 @@
+{
+ "assumptions": [
+  [
+   "A01",
+   "FRN shapes transfer to a UAE simulation",
+   "DOW and intraday shapes only",
+   "High",
+   "Flat-shape sensitivity"
+  ],
+  [
+   "A02",
+   "Intraday profile transfers across availability",
+   "-",
+   "High",
+   "Random vs demand-dependent censoring; 2 h shift"
+  ],
+  [
+   "A03",
+   "Remaining life at receipt",
+   "strawberries 3-5 d; milk 6-8; salad 3-5; yoghurt 14-21; tomatoes 5-7 (quality life); bread 1",
+   "High",
+   "Practitioner review; -1/-2 day stress"
+  ],
+  [
+   "A04",
+   "Mean daily demand (store scale 1.0)",
+   "30/60/25/40/50/45 units",
+   "High",
+   "Ratios reported"
+  ],
+  [
+   "A05",
+   "Demand CV",
+   "0.45/0.25/0.40/0.30/0.35/0.30",
+   "Medium",
+   "Dispersion grid (see DEC-004)"
+  ],
+  [
+   "A06",
+   "Prices and costs (AED)",
+   "15/9; 6.5/4.6; 9/5.4; 4/2.6; 7/4.2; 5/3",
+   "High",
+   "Ranges"
+  ],
+  [
+   "A07",
+   "Case packs and MOQ",
+   "CP 8/12/6/12/5/10; MOQ 0/24/0/24/0/0",
+   "Medium",
+   "Doubled-MOQ stress"
+  ],
+  [
+   "A08",
+   "Lead time",
+   "1-2 days per SKU distribution",
+   "Medium",
+   "Supplier-delay stress"
+  ],
+  [
+   "A09",
+   "Customer picking share",
+   "0.3 primary; grid 0/0.3/0.6",
+   "High",
+   "Grid only"
+  ],
+  [
+   "A10",
+   "Lost demand not deferred, no substitution",
+   "-",
+   "Medium",
+   "Stated limitation"
+  ],
+  [
+   "A11",
+   "DC supply unconstrained except lead time and life",
+   "-",
+   "High",
+   "Scope statement"
+  ],
+  [
+   "A12",
+   "Disposal cost / holding rate",
+   "AED 0.30/unit; 0.05%/day of cost",
+   "Low",
+   "Sweep"
+  ],
+  [
+   "A13",
+   "M2-v2 fallback threshold",
+   "W_min 0.35",
+   "Medium",
+   "0.2-0.5 sweep"
+  ],
+  [
+   "A14",
+   "R-CP tolerance and cover floor",
+   "0.5 pack; 1.0 day",
+   "Medium",
+   "Override counts reported"
+  ],
+  [
+   "A15",
+   "Gate thresholds",
+   "validation package section 2.2",
+   "Medium",
+   "Logged decision to change"
+  ],
+  [
+   "A16",
+   "Practical significance",
+   "1.0 pp waste; 1.0% contribution",
+   "Medium",
+   "Stated in advance"
+  ]
+ ],
+ "hypotheses": [
+  [
+   "H1",
+   "Control",
+   "FIFO = FEFO when receipts arrive in expiry order; FEFO waste <= FIFO otherwise",
+   "Deterministic AT-01/AT-02"
+  ],
+  [
+   "H2",
+   "Confirmatory",
+   "At matched fill 0.95, P2b has lower waste rate than P0",
+   "Holm-adjusted paired bootstrap; <= -1.0 pp"
+  ],
+  [
+   "H3",
+   "Mechanism",
+   "P2a orders more than P0 on days with expected outdating > 0",
+   "Descriptive share"
+  ],
+  [
+   "H4",
+   "Confirmatory two-sided",
+   "P1 changes waste vs P0 at matched fill; smaller benefit under 2 h shift",
+   "Holm; direction reported"
+  ],
+  [
+   "H5",
+   "Decision Gap",
+   "Forecast accuracy ranking differs from contribution ranking",
+   "Spearman rho"
+  ],
+  [
+   "H6",
+   "Confirmatory two-sided",
+   "P3 vs P2b contribution at matched fill",
+   "Holm"
+  ],
+  [
+   "H7",
+   "Stress",
+   "P2b advantage over P2a grows as remaining life at receipt shrinks",
+   "Trend 0/-1/-2 days"
+  ]
+ ],
+ "decisions_bis": [
+  [
+   "BIS-D01",
+   "Age-structured perishable inventory as primary scope",
+   "Adopted"
+  ],
+  [
+   "BIS-D02",
+   "Hidden demand as supporting layer (M2-v2)",
+   "Adopted"
+  ],
+  [
+   "BIS-D03",
+   "FreshRetailNet-50K as real-data anchor",
+   "Conditional on all 18 gates"
+  ],
+  [
+   "BIS-D04",
+   "Freshness Clock signature interaction",
+   "Adopted"
+  ],
+  [
+   "BIS-D05",
+   "Matched-service frontier per store-SKU",
+   "Adopted"
+  ],
+  [
+   "BIS-D06",
+   "Competent FEFO baseline P0",
+   "Adopted"
+  ],
+  [
+   "BIS-D07",
+   "Two-layer demand model",
+   "Adopted"
+  ],
+  [
+   "BIS-D08",
+   "Single contribution objective",
+   "Adopted"
+  ],
+  [
+   "BIS-D09",
+   "Markdown out of MVP",
+   "Adopted"
+  ],
+  [
+   "BIS-D10",
+   "Excel workbook core deliverable",
+   "Adopted"
+  ],
+  [
+   "BIS-D11",
+   "No RL, no model bake-off",
+   "Adopted"
+  ],
+  [
+   "BIS-D12",
+   "Fresh Intelligence art direction; six workspaces",
+   "Preserved"
+  ],
+  [
+   "BIS-D13",
+   "Conservative demonstration eligibility constraints",
+   "Mandatory"
+  ],
+  [
+   "BIS-D14",
+   "Development authorisation",
+   "Local record config/authorization/AUTHORIZATION.json"
+  ],
+  [
+   "BIS-D15",
+   "Five frozen policies",
+   "Frozen"
+  ],
+  [
+   "BIS-D16",
+   "DC as controlled source",
+   "Adopted"
+  ],
+  [
+   "BIS-D17",
+   "Hourly demand with demand-dependent shift",
+   "Adopted"
+  ],
+  [
+   "BIS-D18",
+   "A+ to Hold with unverified expiry",
+   "Adopted"
+  ],
+  [
+   "BIS-D19",
+   "v3 gates mandatory",
+   "Adopted"
+  ],
+  [
+   "BIS-D20",
+   "R-CP rule",
+   "Frozen"
+  ],
+  [
+   "BIS-D21",
+   "Frozen configs hash-locked",
+   "Adopted"
+  ],
+  [
+   "BIS-D22",
+   "Warm-up 42 / measurement 91",
+   "Frozen"
+  ],
+  [
+   "BIS-D23",
+   "30 calibration / 100 holdout seeds; Holm H2/H4/H6",
+   "Frozen"
+  ],
+  [
+   "BIS-D24",
+   "Reference ledger is the acceptance oracle",
+   "Adopted"
+  ]
+ ],
+ "unresolved": [
+  [
+   "BIS-U01",
+   "Full FreshRetailNet-50K inspection",
+   "Critical",
+   "Run ./bis inspect-data"
+  ],
+  [
+   "BIS-U08",
+   "In-force UAE date-marking text",
+   "High",
+   "Read ADAFSA CoP 5/2019; GSO 150"
+  ],
+  [
+   "BIS-U09",
+   "Practitioner validation of A03-A08",
+   "High",
+   "Two conversations"
+  ],
+  [
+   "BIS-U11",
+   "Independent Excel reproduction",
+   "High",
+   "Rebuild FEFO ledger"
+  ],
+  [
+   "BIS-U12",
+   "Final product and design approval",
+   "Pending",
+   "Akash"
+  ],
+  [
+   "BIS-U14",
+   "Scope split with The Last Dose",
+   "Medium",
+   "Agree in writing"
+  ],
+  [
+   "BIS-U15",
+   "Real FRN file layout and types",
+   "High",
+   "G04/G05 on real run"
+  ],
+  [
+   "BIS-U16",
+   "SKU parameters are assumptions",
+   "High",
+   "Tied to U09"
+  ],
+  [
+   "BIS-U17",
+   "macOS commands not executed on macOS",
+   "Medium",
+   "First Mac run"
+  ],
+  [
+   "BIS-U18",
+   "Workbook recalculated by LibreOffice not Excel",
+   "Low",
+   "Confirm in Excel"
+  ],
+  [
+   "BIS-U20",
+   "Implementation decisions DEC-001..DEC-017 pending acceptance",
+   "High",
+   "./bis decisions"
+  ],
+  [
+   "BIS-U21",
+   "Gate report review (frn_acceptance.md / .json reviewed by a named reviewer) — DEFERRED, not completed (DEC-018)",
+   "High",
+   "Deferred from authorization by DEC-018"
+  ],
+  [
+   "BIS-U22",
+   "Excel FEFO rebuild (FEFO ledger rebuilt from a blank sheet, reproducing AT-01 and AT-02) — DEFERRED, not completed (DEC-018)",
+   "High",
+   "Deferred from authorization by DEC-018"
+  ],
+  [
+   "BIS-U23",
+   "UAE date-marking sources (ADAFSA CoP 5/2019; GSO 150) read and classified binding vs guidance — DEFERRED, not completed (DEC-018)",
+   "High",
+   "Deferred from authorization by DEC-018"
+  ],
+  [
+   "BIS-U24",
+   "Two practitioner contacts requested and outcomes recorded — DEFERRED, not completed (DEC-018)",
+   "High",
+   "Deferred from authorization by DEC-018"
+  ],
+  [
+   "BIS-U25",
+   "Last Dose scope split agreed in writing with Project 05 — DEFERRED, not completed (DEC-018)",
+   "High",
+   "Deferred from authorization by DEC-018"
+  ]
+ ],
+ "sources": [
+  [
+   "FreshRetailNet-50K dataset card",
+   "https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K",
+   "CC BY 4.0 (per card; re-confirmed by inspection run)"
+  ],
+  [
+   "FreshRetailNet-50K paper",
+   "https://arxiv.org/abs/2505.16319",
+   "Wang et al. 2025"
+  ],
+  [
+   "Official baseline code",
+   "https://github.com/Dingdong-Inc/frn-50k-baseline",
+   "Apache-2.0"
+  ],
+  [
+   "UNEP Food Waste Index Report 2024",
+   "https://www.unep.org/resources/publication/food-waste-index-report-2024",
+   "Data year 2022"
+  ],
+  [
+   "Jain, Rudi & Wang (2015) Operations Research 63(1)",
+   "https://doi.org/10.1287/opre.2014.1326",
+   "Stockout timing value"
+  ],
+  [
+   "Broekmeulen & van Donselaar (2009)",
+   "https://doi.org/10.1016/j.cor.2008.11.006",
+   "EWA perishable heuristic (DOI from memory — verify)"
+  ],
+  [
+   "Kourentzes, Trapero & Barrow (2020) IJPE 225",
+   "https://doi.org/10.1016/j.ijpe.2019.107597",
+   "Accuracy vs inventory performance"
+  ],
+  [
+   "Cooper, Homem-de-Mello & Kleywegt (2006)",
+   "https://doi.org/10.1287/opre.1060.0304",
+   "Spiral-down analogy"
+  ],
+  [
+   "Bricolage Grotesque (OFL)",
+   "https://github.com/ateliertriay/bricolage",
+   "SIL OFL 1.1"
+  ],
+  [
+   "Plus Jakarta Sans (OFL)",
+   "https://github.com/tokotype/PlusJakartaSans",
+   "SIL OFL 1.1"
+  ]
+ ]
+}

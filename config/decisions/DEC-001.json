@@ -1,0 +1,33 @@
+{
+ "id": "DEC-001",
+ "title": "Projection horizon, planning lead time and planned incoming life for P2a/P2b/P3",
+ "issue": "The package says 'expected outdating over arrival horizon' (config) and 'before arrival' (validation package) but never fixes the horizon, which lead time the planner assumes when L is stochastic, or which remaining life it assumes for the incoming lot. The Rev-03 workbook counts outdating only on days strictly before arrival.",
+ "options": {
+  "A": {
+   "outdating_horizon": "before_arrival",
+   "planning_lead_time": "median",
+   "planned_incoming_rsl": "median",
+   "pipeline_arrivals_known": true,
+   "text": "Outdating counted on days t+1..t+L_plan-1 (workbook-consistent; zero when L_plan=1). L_plan = median lead time; incoming lot planned life = median RSL at receipt; supplier-confirmed arrival days of open orders are visible to the planner."
+  },
+  "B": {
+   "outdating_horizon": "protection_period",
+   "planning_lead_time": "median",
+   "planned_incoming_rsl": "median",
+   "pipeline_arrivals_known": true,
+   "text": "Outdating counted over the protection period t+1..t+L_plan+R-1 (non-zero even when L_plan=1)."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "consequence": "With option A, P2a equals P0 whenever the median lead time is 1 day (most SKUs); P2b then differs from P0 only through the freshness cap.",
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:50Z"
+}

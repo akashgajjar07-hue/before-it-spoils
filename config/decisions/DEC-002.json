@@ -1,0 +1,24 @@
+{
+ "id": "DEC-002",
+ "title": "Count adjustments (A+/A-) in the contribution objective",
+ "issue": "The validation package's cost identity includes A+/A- at cost, but its contribution formula omits them, so shrink would not reduce contribution. Must be reconciled before the record_error stress scenario.",
+ "options": {
+  "A": {
+   "contribution_includes_adjustments": true,
+   "text": "Contribution = Revenue - COGS - Write-off(expiry incl. expired-in-hold) - Reject@cost - Disposal - Holding - Logistics - A-@cost + A+@cost. Found units enter Hold at the copied cost; if they later expire the write-off cancels the gain."
+  },
+  "B": {
+   "contribution_includes_adjustments": false,
+   "text": "Adjustments excluded from contribution and reported separately as a memo line."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "run-stress-tests:record_error"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:50Z"
+}

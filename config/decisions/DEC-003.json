@@ -1,0 +1,22 @@
+{
+ "id": "DEC-003",
+ "title": "Demand generation: two-stage daily count + multinomial hourly allocation",
+ "issue": "Frozen config says 'level: hourly, distribution: negative binomial'; Revision 02 wrote an independent per-hour NB. Independent hourly NB draws change the daily distribution whenever the intraday profile changes. The implementation brief asks for a two-stage design.",
+ "options": {
+  "A": {
+   "method": "two_stage",
+   "text": "Daily total D ~ NB(mean m, dispersion k) with Var = m + m^2/k (Poisson when k = inf), drawn as Poisson(Gamma(shape=k, scale=m/k)); hourly counts ~ Multinomial(D, w(h)). The intraday profile never changes the daily distribution."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:50Z"
+}

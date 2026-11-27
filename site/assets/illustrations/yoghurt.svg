@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d"><title id="t">Yoghurt</title><desc id="d">Original illustration: stacked yoghurt pots showing batch accumulation; longer assumed life of 14 to 21 days.</desc>
+<g stroke="#173F2B" stroke-width="4" stroke-linejoin="round">
+<path d="M40 120h56l-6 56H46z" fill="#FFF4C9"/><path d="M104 120h56l-6 56h-44z" fill="#FFF4C9"/><path d="M72 58h56l-6 56H78z" fill="#FAFBF5"/>
+<rect x="36" y="112" width="64" height="12" rx="4" fill="#D9F36A"/><rect x="100" y="112" width="64" height="12" rx="4" fill="#D9F36A"/><rect x="68" y="50" width="64" height="12" rx="4" fill="#D9F36A"/></g>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#173F2B" text-anchor="middle"><text x="68" y="152">LOT 1</text><text x="132" y="152">LOT 2</text><text x="100" y="90">LOT 3</text></g>
+<path d="M30 40h140" stroke="#52615B" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="100" y="197" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#173F2B">14–21 days at receipt (assumed)</text></svg>

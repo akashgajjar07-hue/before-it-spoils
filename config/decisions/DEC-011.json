@@ -1,0 +1,27 @@
+{
+ "id": "DEC-011",
+ "title": "FreshRetailNet category to SKU mapping",
+ "issue": "FRN category identifiers are anonymised integers; no FRN category can be mapped to strawberries, milk, etc. A per-SKU 'category profile' cannot be derived honestly.",
+ "options": {
+  "A": {
+   "profile_source": "pooled",
+   "text": "One pooled DOW index and one pooled intraday profile from the train split of the selected series, used for every SKU; flat profile as the frozen sensitivity."
+  },
+  "B": {
+   "profile_source": "flat",
+   "text": "Flat profiles for the primary run; FRN pooled profile as sensitivity."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests",
+  "real-data"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

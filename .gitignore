@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/frn_full/data/
+data/raw/*
+!data/raw/.gitkeep
+outputs/research/calibration/tasks/
+outputs/research/holdout/tasks/
+outputs/research/stress/tasks/
+outputs/synthetic_demo/
+outputs/exploratory_quick/
+outputs/state/
+.DS_Store
+
+# task-level simulation outputs (all modes)
+outputs/*/tasks/
+outputs/*/*/tasks/
+*.egg-info/
+.env
+*.pem

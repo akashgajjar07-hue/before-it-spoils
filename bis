@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Before It Spoils — single entrypoint. Fail-closed: any failing step stops the script with its exit code.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+PY="$ROOT/.venv/bin/python"
+export BIS_ROOT="$ROOT" PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}" OMP_NUM_THREADS=1 PYTHONHASHSEED=0
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  setup)
+    PYBIN="${PYTHON:-python3.13}"
+    command -v "$PYBIN" >/dev/null 2>&1 || PYBIN=python3
+    "$PYBIN" -c 'import sys; assert sys.version_info >= (3, 11), "Python >= 3.11 required (3.13 recommended)"'
+    "$PYBIN" -m venv .venv
+    "$PY" -m pip install --upgrade pip
+    "$PY" -m pip install -r requirements.txt
+    "$PY" -m pip install -e . --no-deps
+    echo "Setup complete. Next: ./bis test && ./bis validate"
+    ;;
+  help|-h|--help)
+    cat <<'TXT'
+Before It Spoils — commands (run in this order):
+  ./bis setup              create .venv and install pinned dependencies
+  ./bis test [--fast]      validation suite (562) + project tests
+  ./bis validate           Stage A: validation suite + frozen-config hash checks
+  ./bis inspect-data       Stage A: pin FreshRetailNet revision, run 18 gates, write evidence hashes
+  ./bis decisions list     review implementation decisions (accept with: ./bis decisions accept DEC-00X --by "Name")
+  ./bis authorize          Stage B: manual authorization record (never automatic)
+  ./bis real-data          Stage C: train-only profiles, observatory, censoring experiment
+  ./bis calibrate          Stage C: full alpha grid x 5 policies x 18 store-SKUs x 30 seeds (resumable)
+  ./bis run-holdout        Stage C: frozen alphas, 100 holdout seeds, decision traces
+  ./bis run-stress-tests   Stage C: frozen stress scenarios + sensitivities (50 seeds)
+  ./bis analyze            Stage C: hypotheses H1-H7, frontier, failures
+  ./bis export             Excel workbook, SQL results, Decision Gap findings, run manifest
+  ./bis build              Stage D: static site in ./site (PENDING state if no authorised results)
+  ./bis preview            serve ./site at http://localhost:8000
+  ./bis run-all            orchestrate everything; stops at any failed gate / missing authorization
+  ./bis status             stage status, authorization validity, pending decisions
+  ./bis smoke-test         SYNTHETIC end-to-end check (~1-2 min); labelled, not research
+  ./bis demo               SYNTHETIC full demonstration site (labelled everywhere)
+  Add --quick to calibrate/run-holdout/run-stress-tests/analyze/export/build for an EXPLORATORY reduced run.
+TXT
+    ;;
+  *)
+    [ -x "$PY" ] || { echo "Run ./bis setup first"; exit 1; }
+    exec "$PY" -m before_it_spoils.cli "$cmd" "$@"
+    ;;
+esac

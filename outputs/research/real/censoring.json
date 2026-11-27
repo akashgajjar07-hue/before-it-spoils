@@ -1,0 +1,115 @@
+{
+ "random": {
+  "n_days": 1572,
+  "M0": {
+   "relative_bias": {
+    "numerator": -740.88,
+    "denominator": 1312.81,
+    "value": -0.5643467066826121
+   },
+   "wape": {
+    "numerator": 740.88,
+    "denominator": 1312.81,
+    "value": 0.5643467066826121
+   }
+  },
+  "M1": {
+   "relative_bias": {
+    "numerator": -150.37510714285713,
+    "denominator": 1312.81,
+    "value": -0.11454445589449892
+   },
+   "wape": {
+    "numerator": 647.5496944444444,
+    "denominator": 1312.81,
+    "value": 0.4932546937062061
+   }
+  },
+  "M2": {
+   "relative_bias": {
+    "numerator": -83.0261343001049,
+    "denominator": 1312.81,
+    "value": -0.06324306967505192
+   },
+   "wape": {
+    "numerator": 462.5254070088603,
+    "denominator": 1312.81,
+    "value": 0.3523170961592769
+   }
+  },
+  "m2_method_counts": {
+   "FALLBACK_LOW_SHARE": 594,
+   "IMPUTED_FULL_DAY": 51,
+   "RESCALED": 927
+  },
+  "early_censoring_share_lt_0.5": {
+   "M0": -0.8040528775966674,
+   "M1": -0.1290762099499359,
+   "M2": -0.10639443669630465,
+   "n_days": 861
+  },
+  "late_censoring_share_ge_0.5": {
+   "M0": -0.24824260835776613,
+   "M1": -0.09538121535189607,
+   "M2": -0.00633871918743677,
+   "n_days": 711
+  }
+ },
+ "demand_dependent": {
+  "n_days": 797,
+  "M0": {
+   "relative_bias": {
+    "numerator": -541.22,
+    "denominator": 726.1200000000001,
+    "value": -0.745358893846747
+   },
+   "wape": {
+    "numerator": 541.22,
+    "denominator": 726.1200000000001,
+    "value": 0.745358893846747
+   }
+  },
+  "M1": {
+   "relative_bias": {
+    "numerator": -149.76603968253968,
+    "denominator": 726.1200000000001,
+    "value": -0.20625521908574293
+   },
+   "wape": {
+    "numerator": 364.81940476190476,
+    "denominator": 726.1200000000001,
+    "value": 0.5024230220375485
+   }
+  },
+  "M2": {
+   "relative_bias": {
+    "numerator": -119.54606139725827,
+    "denominator": 726.1200000000001,
+    "value": -0.16463678372343174
+   },
+   "wape": {
+    "numerator": 314.38112706823904,
+    "denominator": 726.1200000000001,
+    "value": 0.43296029178130196
+   }
+  },
+  "m2_method_counts": {
+   "FALLBACK_LOW_SHARE": 455,
+   "IMPUTED_FULL_DAY": 40,
+   "RESCALED": 302
+  },
+  "early_censoring_share_lt_0.5": {
+   "M0": -0.8309620370985973,
+   "M1": -0.25436292256192866,
+   "M2": -0.2034198311459345,
+   "n_days": 611
+  },
+  "late_censoring_share_ge_0.5": {
+   "M0": -0.3316195372750642,
+   "M1": 0.02626019479128413,
+   "M2": 0.022810458012385387,
+   "n_days": 186
+  }
+ },
+ "method": "DEC-016 option A; eval split never read; dimensionless relative errors"
+}

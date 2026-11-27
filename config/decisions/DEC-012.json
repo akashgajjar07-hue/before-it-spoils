@@ -1,0 +1,22 @@
+{
+ "id": "DEC-012",
+ "title": "Planner forecast initialisation during warm-up",
+ "issue": "The trailing-28-day DOW forecast has no history on day 1.",
+ "options": {
+  "A": {
+   "min_history_days": 7,
+   "text": "With < 7 days of history the planner uses a prior: assumed SKU mean x store scale, flat DOW, sigma = CV x mean. Applies only during warm-up (excluded from measurement)."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

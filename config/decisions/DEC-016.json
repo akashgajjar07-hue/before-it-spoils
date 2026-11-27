@@ -1,0 +1,19 @@
+{
+ "id": "DEC-016",
+ "title": "Artificial censoring design for the real-data reconstruction experiment",
+ "issue": "Revision 02 describes 'replaying real stockout-start-hour distributions' and censoring 'in proportion to demand level' without exact mechanics.",
+ "options": {
+  "A": {
+   "text": "Per selected series, train fully-available days are split chronologically: first two-thirds fit the profile and fallback, last third is the test set (eval split never used). Random design: every test day is censored from tau ~ empirical first-stockout hour of fit-period stockout days. Demand-dependent design: a day with within-series demand percentile r is censored with probability 0.25 + 0.5r, from tau at quantile u(1 - 0.6r) of the same distribution (u ~ U(0,1)), so high-demand days stock out earlier. Methods: M0 raw, M1 in-stock DOW mean, M2-v2."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "real-data"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:52Z"
+}

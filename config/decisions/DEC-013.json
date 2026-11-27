@@ -1,0 +1,21 @@
+{
+ "id": "DEC-013",
+ "title": "Planner's internal demand distribution for the cohort projection",
+ "issue": "The package fixes N = 200 internal paths but not the distribution sampled.",
+ "options": {
+  "A": {
+   "text": "Daily path demand ~ NB moment-matched to the planner's own forecast mean and sigma for that weekday (Poisson when sigma^2 <= mean), drawn from the internal projection stream. Issuing in the projection is FEFO."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

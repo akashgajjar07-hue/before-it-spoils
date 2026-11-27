@@ -1,0 +1,22 @@
+{
+ "id": "DEC-014",
+ "title": "Planner's intraday profile for M2-v2 inside the simulator (P1/P3)",
+ "issue": "P1 needs an intraday profile to rescale censored days. Using the simulator's true profile would let the estimator grade itself.",
+ "options": {
+  "A": {
+   "prior_weight_days": 20,
+   "text": "Profile = shrinkage blend of the planner's own fully-available days (ratio of sums) and a prior (FRN pooled profile under DEC-011 A, flat under B) with weight n/(n+20). The 2-hour demand-dependent shift scenario tests misspecification."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:52Z"
+}

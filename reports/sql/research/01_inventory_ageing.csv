@@ -1,0 +1,36 @@
+policy,sku,life_bucket,lots,units_received,units_sold,units_expired
+P0,bagged_salad_150g,3-5 days,296,6786,6695,17
+P0,daily_bread,1-2 days life at receipt,294,16300,12315,3985
+P0,milk_1l,6-10 days,310,18024,18009,0
+P0,strawberries_250g,3-5 days,293,8344,8172,144
+P0,tomatoes_kg,3-5 days,108,5680,5670,0
+P0,tomatoes_kg,6-10 days,199,9280,9122,0
+P0,yoghurt_500g,11+ days,331,12888,12866,0
+P1,bagged_salad_150g,3-5 days,294,6810,6705,25
+P1,daily_bread,1-2 days life at receipt,294,16530,12369,4161
+P1,milk_1l,6-10 days,312,18000,17974,0
+P1,strawberries_250g,3-5 days,287,8328,8174,126
+P1,tomatoes_kg,3-5 days,108,5635,5620,0
+P1,tomatoes_kg,6-10 days,198,9275,9122,0
+P1,yoghurt_500g,11+ days,332,12972,12948,0
+P2a,bagged_salad_150g,3-5 days,296,6786,6695,17
+P2a,daily_bread,1-2 days life at receipt,294,16300,12315,3985
+P2a,milk_1l,6-10 days,310,18024,18009,0
+P2a,strawberries_250g,3-5 days,293,8344,8172,144
+P2a,tomatoes_kg,3-5 days,108,5680,5670,0
+P2a,tomatoes_kg,6-10 days,199,9280,9122,0
+P2a,yoghurt_500g,11+ days,331,12888,12866,0
+P2b,bagged_salad_150g,3-5 days,296,6786,6695,17
+P2b,daily_bread,1-2 days life at receipt,252,8130,7756,374
+P2b,milk_1l,6-10 days,310,18024,18009,0
+P2b,strawberries_250g,3-5 days,293,8344,8172,144
+P2b,tomatoes_kg,3-5 days,108,5680,5670,0
+P2b,tomatoes_kg,6-10 days,199,9280,9122,0
+P2b,yoghurt_500g,11+ days,331,12888,12866,0
+P3,bagged_salad_150g,3-5 days,294,6810,6705,25
+P3,daily_bread,1-2 days life at receipt,294,13040,11265,1775
+P3,milk_1l,6-10 days,312,18000,17974,0
+P3,strawberries_250g,3-5 days,287,8328,8174,126
+P3,tomatoes_kg,3-5 days,108,5635,5620,0
+P3,tomatoes_kg,6-10 days,198,9275,9122,0
+P3,yoghurt_500g,11+ days,332,12972,12948,0

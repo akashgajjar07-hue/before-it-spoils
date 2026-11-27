@@ -1,0 +1,19 @@
+{
+ "id": "DEC-006",
+ "title": "How bootstrap CIs, Holm correction and practical thresholds combine",
+ "issue": "The package says 'Holm-adjusted 95% CI excluding 0'. Holm adjusts p-values, not percentile CIs; the rule must be specified exactly.",
+ "options": {
+  "A": {
+   "text": "Per hypothesis: paired per-seed differences; B = 10,000 bootstrap resamples (seed 20261127); two-sided p = min(1, 2*min(share(delta* <= 0), share(delta* >= 0))), floored at 1/B. Holm step-down across {H2, H4, H6} at family alpha 0.05. Report the unadjusted 95% percentile CI and the Holm-equivalent CI at level 1 - alpha_i. Verdict SUPPORTED iff matched (DEC-005) AND Holm-adjusted p < 0.05 AND the point estimate is beyond the practical threshold in the predicted direction; DETECTABLE BELOW PRACTICAL THRESHOLD if significant but smaller; NOT SUPPORTED otherwise; two-sided hypotheses report direction."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "analyze:verdicts"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

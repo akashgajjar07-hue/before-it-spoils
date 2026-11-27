@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d"><title id="t">Tomatoes</title><desc id="d">Original illustration: a tomato cross-section with locules; variable assumed quality life of 5 to 7 days (no printed date).</desc>
+<circle cx="100" cy="104" r="66" fill="#F9A65A" stroke="#173F2B" stroke-width="4"/>
+<circle cx="100" cy="104" r="50" fill="#FFF4C9"/>
+<g fill="#F9A65A" stroke="#9A4A00" stroke-width="2"><path d="M100 104l-30-26a40 40 0 0 1 30-12z"/><path d="M100 104l30-26a40 40 0 0 0-30-12z"/><path d="M100 104l38 10a40 40 0 0 1-14 28z"/><path d="M100 104l-38 10a40 40 0 0 0 14 28z"/><path d="M100 104l-12 38a40 40 0 0 0 24 0z"/></g>
+<g fill="#FAFBF5"><circle cx="86" cy="84" r="3"/><circle cx="114" cy="84" r="3"/><circle cx="124" cy="118" r="3"/><circle cx="76" cy="118" r="3"/><circle cx="100" cy="134" r="3"/></g>
+<circle cx="100" cy="104" r="9" fill="#FFF4C9" stroke="#9A4A00" stroke-width="2"/>
+<path d="M100 40c-8-12-24-12-32-6 10 2 18 6 22 10-12 0-22 4-26 12 12-4 24-4 36-2 12-2 24-2 36 2-4-8-14-12-26-12 4-4 12-8 22-10-8-6-24-6-32 6z" fill="#2E7D46" stroke="#173F2B" stroke-width="3" stroke-linejoin="round"/>
+<text x="100" y="196" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" fill="#173F2B">5–7 days quality life (assumed)</text></svg>

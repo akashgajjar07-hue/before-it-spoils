@@ -1,0 +1,19 @@
+{
+ "id": "DEC-010",
+ "title": "Stress-scenario day indexing and disruption mechanics",
+ "issue": "Frozen scenarios name days ('from day 30', 'days 40-46', 'days 50-51') without stating the origin.",
+ "options": {
+  "A": {
+   "text": "Day numbers are measurement-window days (day 1 = first day after the 42-day warm-up). supplier_delay adds 1 day to orders placed on those days; transport_disruption moves receipts due on those days to the next day without disruption; demand steps are unannounced."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

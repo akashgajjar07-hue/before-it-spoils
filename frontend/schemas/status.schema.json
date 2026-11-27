@@ -1,0 +1,30 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "mode",
+  "banner",
+  "has_results",
+  "generated_at",
+  "provenance"
+ ],
+ "properties": {
+  "mode": {
+   "enum": [
+    "research",
+    "synthetic",
+    "exploratory"
+   ]
+  },
+  "banner": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "has_results": {
+   "type": "boolean"
+  }
+ },
+ "additionalProperties": true
+}

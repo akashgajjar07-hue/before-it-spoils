@@ -1,0 +1,2437 @@
+{
+ "mode": "research",
+ "rule": "smallest alpha with mean per-seed achieved fill >= target; unattainable -> max alpha, flagged",
+ "params": {
+  "P0|S1|bagged_salad_150g|0.9": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.78,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9019976075245649
+  },
+  "P0|S1|bagged_salad_150g|0.95": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.91,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501773291858343
+  },
+  "P0|S1|bagged_salad_150g|0.98": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9822108829876594
+  },
+  "P0|S1|daily_bread|0.9": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.715,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9013183153932689
+  },
+  "P0|S1|daily_bread|0.95": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.85,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504032618144256
+  },
+  "P0|S1|daily_bread|0.98": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.95,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9818320383980947
+  },
+  "P0|S1|milk_1l|0.9": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.59,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9005246761659026
+  },
+  "P0|S1|milk_1l|0.95": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.785,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9510866542640546
+  },
+  "P0|S1|milk_1l|0.98": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9804840373167745
+  },
+  "P0|S1|strawberries_250g|0.9": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9042939121593015
+  },
+  "P0|S1|strawberries_250g|0.95": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503978161936479
+  },
+  "P0|S1|strawberries_250g|0.98": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9831506666859287
+  },
+  "P0|S1|tomatoes_kg|0.9": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.83,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023585911330477
+  },
+  "P0|S1|tomatoes_kg|0.95": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.952187948629106
+  },
+  "P0|S1|tomatoes_kg|0.98": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9809124902839785
+  },
+  "P0|S1|yoghurt_500g|0.9": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.665,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9015111076714951
+  },
+  "P0|S1|yoghurt_500g|0.95": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.825,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9505069349730028
+  },
+  "P0|S1|yoghurt_500g|0.98": {
+   "policy": "P0",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806272758790459
+  },
+  "P0|S2|bagged_salad_150g|0.9": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.715,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9002781986888098
+  },
+  "P0|S2|bagged_salad_150g|0.95": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9509154833839742
+  },
+  "P0|S2|bagged_salad_150g|0.98": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.981508018910291
+  },
+  "P0|S2|daily_bread|0.9": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.595,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9005617720802442
+  },
+  "P0|S2|daily_bread|0.95": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.78,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9518334314972262
+  },
+  "P0|S2|daily_bread|0.98": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.980331445112405
+  },
+  "P0|S2|milk_1l|0.9": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9183991734934535
+  },
+  "P0|S2|milk_1l|0.95": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.62,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951228290366238
+  },
+  "P0|S2|milk_1l|0.98": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800368147323051
+  },
+  "P0|S2|strawberries_250g|0.9": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.765,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023215257592289
+  },
+  "P0|S2|strawberries_250g|0.95": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.9,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9509735223380926
+  },
+  "P0|S2|strawberries_250g|0.98": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9814795968644715
+  },
+  "P0|S2|tomatoes_kg|0.9": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9027420168444795
+  },
+  "P0|S2|tomatoes_kg|0.95": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.93,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512150000792812
+  },
+  "P0|S2|tomatoes_kg|0.98": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9805952189447499
+  },
+  "P0|S2|yoghurt_500g|0.9": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9282785650662718
+  },
+  "P0|S2|yoghurt_500g|0.95": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.615,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9507597018987366
+  },
+  "P0|S2|yoghurt_500g|0.98": {
+   "policy": "P0",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800857151812912
+  },
+  "P0|S3|bagged_salad_150g|0.9": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.805,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008572905356972
+  },
+  "P0|S3|bagged_salad_150g|0.95": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504985661597944
+  },
+  "P0|S3|bagged_salad_150g|0.98": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.981284204900902
+  },
+  "P0|S3|daily_bread|0.9": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.77,
+   "attainable": true,
+   "achieved_calibration_fill": 0.900488197858862
+  },
+  "P0|S3|daily_bread|0.95": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.89,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9520863017286421
+  },
+  "P0|S3|daily_bread|0.98": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.965,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806763849835716
+  },
+  "P0|S3|milk_1l|0.9": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.705,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9007606321578066
+  },
+  "P0|S3|milk_1l|0.95": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9507484526949168
+  },
+  "P0|S3|milk_1l|0.98": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9809867816172436
+  },
+  "P0|S3|strawberries_250g|0.9": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.82,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023802358520611
+  },
+  "P0|S3|strawberries_250g|0.95": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.93,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951177553508077
+  },
+  "P0|S3|strawberries_250g|0.98": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9838677881711321
+  },
+  "P0|S3|tomatoes_kg|0.9": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.85,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9021904450098787
+  },
+  "P0|S3|tomatoes_kg|0.95": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.935,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9502461564547099
+  },
+  "P0|S3|tomatoes_kg|0.98": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9811346034940993
+  },
+  "P0|S3|yoghurt_500g|0.9": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.74,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008682945696883
+  },
+  "P0|S3|yoghurt_500g|0.95": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.865,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504215634714653
+  },
+  "P0|S3|yoghurt_500g|0.98": {
+   "policy": "P0",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.95,
+   "attainable": true,
+   "achieved_calibration_fill": 0.980193247289958
+  },
+  "P1|S1|bagged_salad_150g|0.9": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.685,
+   "attainable": true,
+   "achieved_calibration_fill": 0.900763757686493
+  },
+  "P1|S1|bagged_salad_150g|0.95": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9502046514284387
+  },
+  "P1|S1|bagged_salad_150g|0.98": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806226561490112
+  },
+  "P1|S1|daily_bread|0.9": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9082943006653625
+  },
+  "P1|S1|daily_bread|0.95": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.72,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503845147635068
+  },
+  "P1|S1|daily_bread|0.98": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.91,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9805937652882579
+  },
+  "P1|S1|milk_1l|0.9": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9304819434816737
+  },
+  "P1|S1|milk_1l|0.95": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.625,
+   "attainable": true,
+   "achieved_calibration_fill": 0.950345774371348
+  },
+  "P1|S1|milk_1l|0.98": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.865,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800713815235937
+  },
+  "P1|S1|strawberries_250g|0.9": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.75,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9000662968824205
+  },
+  "P1|S1|strawberries_250g|0.95": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9532090750572474
+  },
+  "P1|S1|strawberries_250g|0.98": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9805750397602164
+  },
+  "P1|S1|tomatoes_kg|0.9": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.75,
+   "attainable": true,
+   "achieved_calibration_fill": 0.900424697575216
+  },
+  "P1|S1|tomatoes_kg|0.95": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.895,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501355131241271
+  },
+  "P1|S1|tomatoes_kg|0.98": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.975,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9808564891453557
+  },
+  "P1|S1|yoghurt_500g|0.9": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9195987527356123
+  },
+  "P1|S1|yoghurt_500g|0.95": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.695,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503974518471594
+  },
+  "P1|S1|yoghurt_500g|0.98": {
+   "policy": "P1",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.91,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9807491605103156
+  },
+  "P1|S2|bagged_salad_150g|0.9": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.61,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9002893454663944
+  },
+  "P1|S2|bagged_salad_150g|0.95": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501826937223093
+  },
+  "P1|S2|bagged_salad_150g|0.98": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9813179788360006
+  },
+  "P1|S2|daily_bread|0.9": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9277078153493226
+  },
+  "P1|S2|daily_bread|0.95": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.64,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503163347688032
+  },
+  "P1|S2|daily_bread|0.98": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.875,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800013464803887
+  },
+  "P1|S2|milk_1l|0.9": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.950441088791322
+  },
+  "P1|S2|milk_1l|0.95": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.950441088791322
+  },
+  "P1|S2|milk_1l|0.98": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.775,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800624433131411
+  },
+  "P1|S2|strawberries_250g|0.9": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.685,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9009554776916048
+  },
+  "P1|S2|strawberries_250g|0.95": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951102518148168
+  },
+  "P1|S2|strawberries_250g|0.98": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9824380198889255
+  },
+  "P1|S2|tomatoes_kg|0.9": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.76,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9016992936554832
+  },
+  "P1|S2|tomatoes_kg|0.95": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.905,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503220415084468
+  },
+  "P1|S2|tomatoes_kg|0.98": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.975,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9804819144225587
+  },
+  "P1|S2|yoghurt_500g|0.9": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512148891116379
+  },
+  "P1|S2|yoghurt_500g|0.95": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512148891116379
+  },
+  "P1|S2|yoghurt_500g|0.98": {
+   "policy": "P1",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.795,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9802114715727281
+  },
+  "P1|S3|bagged_salad_150g|0.9": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.71,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9001823731907163
+  },
+  "P1|S3|bagged_salad_150g|0.95": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.9,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9508346626756234
+  },
+  "P1|S3|bagged_salad_150g|0.98": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.98020367439414
+  },
+  "P1|S3|daily_bread|0.9": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.52,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9005391875279868
+  },
+  "P1|S3|daily_bread|0.95": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.77,
+   "attainable": true,
+   "achieved_calibration_fill": 0.95039604248895
+  },
+  "P1|S3|daily_bread|0.98": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.980732419671956
+  },
+  "P1|S3|milk_1l|0.9": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9166442170932486
+  },
+  "P1|S3|milk_1l|0.95": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.685,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9511014363399996
+  },
+  "P1|S3|milk_1l|0.98": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.895,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800555634758318
+  },
+  "P1|S3|strawberries_250g|0.9": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.74,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008881658215092
+  },
+  "P1|S3|strawberries_250g|0.95": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.905,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9518305999994129
+  },
+  "P1|S3|strawberries_250g|0.98": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9810479575398227
+  },
+  "P1|S3|tomatoes_kg|0.9": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.785,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9010481508401099
+  },
+  "P1|S3|tomatoes_kg|0.95": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.915,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504188287857953
+  },
+  "P1|S3|tomatoes_kg|0.98": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9827444860029645
+  },
+  "P1|S3|yoghurt_500g|0.9": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9055138328967053
+  },
+  "P1|S3|yoghurt_500g|0.95": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.75,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9511277233005955
+  },
+  "P1|S3|yoghurt_500g|0.98": {
+   "policy": "P1",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800243399546723
+  },
+  "P2a|S1|bagged_salad_150g|0.9": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.78,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9019976075245649
+  },
+  "P2a|S1|bagged_salad_150g|0.95": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.91,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501773291858343
+  },
+  "P2a|S1|bagged_salad_150g|0.98": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9822108829876594
+  },
+  "P2a|S1|daily_bread|0.9": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.715,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9013183153932689
+  },
+  "P2a|S1|daily_bread|0.95": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.85,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504032618144256
+  },
+  "P2a|S1|daily_bread|0.98": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.95,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9818320383980947
+  },
+  "P2a|S1|milk_1l|0.9": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.59,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9005246761659026
+  },
+  "P2a|S1|milk_1l|0.95": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.785,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9510866542640546
+  },
+  "P2a|S1|milk_1l|0.98": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9804840373167745
+  },
+  "P2a|S1|strawberries_250g|0.9": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9042939121593015
+  },
+  "P2a|S1|strawberries_250g|0.95": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503978161936479
+  },
+  "P2a|S1|strawberries_250g|0.98": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9831506666859287
+  },
+  "P2a|S1|tomatoes_kg|0.9": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.83,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023585911330477
+  },
+  "P2a|S1|tomatoes_kg|0.95": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.952187948629106
+  },
+  "P2a|S1|tomatoes_kg|0.98": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9809124902839785
+  },
+  "P2a|S1|yoghurt_500g|0.9": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.665,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9015111076714951
+  },
+  "P2a|S1|yoghurt_500g|0.95": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.825,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9505069349730028
+  },
+  "P2a|S1|yoghurt_500g|0.98": {
+   "policy": "P2a",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806272758790459
+  },
+  "P2a|S2|bagged_salad_150g|0.9": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.715,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9002781986888098
+  },
+  "P2a|S2|bagged_salad_150g|0.95": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9509154833839742
+  },
+  "P2a|S2|bagged_salad_150g|0.98": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.981508018910291
+  },
+  "P2a|S2|daily_bread|0.9": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.595,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9005617720802442
+  },
+  "P2a|S2|daily_bread|0.95": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.78,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9518334314972262
+  },
+  "P2a|S2|daily_bread|0.98": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.980331445112405
+  },
+  "P2a|S2|milk_1l|0.9": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9183991734934535
+  },
+  "P2a|S2|milk_1l|0.95": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.62,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951228290366238
+  },
+  "P2a|S2|milk_1l|0.98": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800368147323051
+  },
+  "P2a|S2|strawberries_250g|0.9": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.765,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023215257592289
+  },
+  "P2a|S2|strawberries_250g|0.95": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.9,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9509735223380926
+  },
+  "P2a|S2|strawberries_250g|0.98": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9814795968644715
+  },
+  "P2a|S2|tomatoes_kg|0.9": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9027420168444795
+  },
+  "P2a|S2|tomatoes_kg|0.95": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.93,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512150000792812
+  },
+  "P2a|S2|tomatoes_kg|0.98": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9805952189447499
+  },
+  "P2a|S2|yoghurt_500g|0.9": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9282785650662718
+  },
+  "P2a|S2|yoghurt_500g|0.95": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.615,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9507597018987366
+  },
+  "P2a|S2|yoghurt_500g|0.98": {
+   "policy": "P2a",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800857151812912
+  },
+  "P2a|S3|bagged_salad_150g|0.9": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.805,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008572905356972
+  },
+  "P2a|S3|bagged_salad_150g|0.95": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504985661597944
+  },
+  "P2a|S3|bagged_salad_150g|0.98": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.981284204900902
+  },
+  "P2a|S3|daily_bread|0.9": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.77,
+   "attainable": true,
+   "achieved_calibration_fill": 0.900488197858862
+  },
+  "P2a|S3|daily_bread|0.95": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.89,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9520863017286421
+  },
+  "P2a|S3|daily_bread|0.98": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.965,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806763849835716
+  },
+  "P2a|S3|milk_1l|0.9": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.705,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9007606321578066
+  },
+  "P2a|S3|milk_1l|0.95": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9507484526949168
+  },
+  "P2a|S3|milk_1l|0.98": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9809867816172436
+  },
+  "P2a|S3|strawberries_250g|0.9": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.82,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023802358520611
+  },
+  "P2a|S3|strawberries_250g|0.95": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.93,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951177553508077
+  },
+  "P2a|S3|strawberries_250g|0.98": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9838677881711321
+  },
+  "P2a|S3|tomatoes_kg|0.9": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.85,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9021904450098787
+  },
+  "P2a|S3|tomatoes_kg|0.95": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.935,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9502461564547099
+  },
+  "P2a|S3|tomatoes_kg|0.98": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9811346034940993
+  },
+  "P2a|S3|yoghurt_500g|0.9": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.74,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008682945696883
+  },
+  "P2a|S3|yoghurt_500g|0.95": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.865,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504215634714653
+  },
+  "P2a|S3|yoghurt_500g|0.98": {
+   "policy": "P2a",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.95,
+   "attainable": true,
+   "achieved_calibration_fill": 0.980193247289958
+  },
+  "P2b|S1|bagged_salad_150g|0.9": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.78,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9019976075245649
+  },
+  "P2b|S1|bagged_salad_150g|0.95": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.91,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501773291858343
+  },
+  "P2b|S1|bagged_salad_150g|0.98": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9822108829876594
+  },
+  "P2b|S1|daily_bread|0.9": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.5994905524856922
+  },
+  "P2b|S1|daily_bread|0.95": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.5994905524856922
+  },
+  "P2b|S1|daily_bread|0.98": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.5994905524856922
+  },
+  "P2b|S1|milk_1l|0.9": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.59,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9005246761659026
+  },
+  "P2b|S1|milk_1l|0.95": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.785,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9510866542640546
+  },
+  "P2b|S1|milk_1l|0.98": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9804840373167745
+  },
+  "P2b|S1|strawberries_250g|0.9": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9042939121593015
+  },
+  "P2b|S1|strawberries_250g|0.95": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503978161936479
+  },
+  "P2b|S1|strawberries_250g|0.98": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9831506666859287
+  },
+  "P2b|S1|tomatoes_kg|0.9": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.83,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023585911330477
+  },
+  "P2b|S1|tomatoes_kg|0.95": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.952187948629106
+  },
+  "P2b|S1|tomatoes_kg|0.98": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9809124902839785
+  },
+  "P2b|S1|yoghurt_500g|0.9": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.665,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9015111076714951
+  },
+  "P2b|S1|yoghurt_500g|0.95": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.825,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9505069349730028
+  },
+  "P2b|S1|yoghurt_500g|0.98": {
+   "policy": "P2b",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806272758790459
+  },
+  "P2b|S2|bagged_salad_150g|0.9": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.715,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9002781986888098
+  },
+  "P2b|S2|bagged_salad_150g|0.95": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9509154833839742
+  },
+  "P2b|S2|bagged_salad_150g|0.98": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.981508018910291
+  },
+  "P2b|S2|daily_bread|0.9": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.6012497349359688
+  },
+  "P2b|S2|daily_bread|0.95": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.6012497349359688
+  },
+  "P2b|S2|daily_bread|0.98": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.6012497349359688
+  },
+  "P2b|S2|milk_1l|0.9": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9183991734934535
+  },
+  "P2b|S2|milk_1l|0.95": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.62,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951228290366238
+  },
+  "P2b|S2|milk_1l|0.98": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800368147323051
+  },
+  "P2b|S2|strawberries_250g|0.9": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.765,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023215257592289
+  },
+  "P2b|S2|strawberries_250g|0.95": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.9,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9509735223380926
+  },
+  "P2b|S2|strawberries_250g|0.98": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9814795968644715
+  },
+  "P2b|S2|tomatoes_kg|0.9": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9027420168444795
+  },
+  "P2b|S2|tomatoes_kg|0.95": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.93,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512150000792812
+  },
+  "P2b|S2|tomatoes_kg|0.98": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9805952189447499
+  },
+  "P2b|S2|yoghurt_500g|0.9": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9282785650662718
+  },
+  "P2b|S2|yoghurt_500g|0.95": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.615,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9507597018987366
+  },
+  "P2b|S2|yoghurt_500g|0.98": {
+   "policy": "P2b",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800857151812912
+  },
+  "P2b|S3|bagged_salad_150g|0.9": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.805,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008572905356972
+  },
+  "P2b|S3|bagged_salad_150g|0.95": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504985661597944
+  },
+  "P2b|S3|bagged_salad_150g|0.98": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.981284204900902
+  },
+  "P2b|S3|daily_bread|0.9": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.5897752285810476
+  },
+  "P2b|S3|daily_bread|0.95": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.5897752285810476
+  },
+  "P2b|S3|daily_bread|0.98": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.5897752285810476
+  },
+  "P2b|S3|milk_1l|0.9": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.705,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9007606321578066
+  },
+  "P2b|S3|milk_1l|0.95": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9507484526949168
+  },
+  "P2b|S3|milk_1l|0.98": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.94,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9809867816172436
+  },
+  "P2b|S3|strawberries_250g|0.9": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.82,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9023802358520611
+  },
+  "P2b|S3|strawberries_250g|0.95": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.93,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951177553508077
+  },
+  "P2b|S3|strawberries_250g|0.98": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9838677881711321
+  },
+  "P2b|S3|tomatoes_kg|0.9": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.85,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9021904450098787
+  },
+  "P2b|S3|tomatoes_kg|0.95": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.935,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9502461564547099
+  },
+  "P2b|S3|tomatoes_kg|0.98": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9811346034940993
+  },
+  "P2b|S3|yoghurt_500g|0.9": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.74,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008682945696883
+  },
+  "P2b|S3|yoghurt_500g|0.95": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.865,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504215634714653
+  },
+  "P2b|S3|yoghurt_500g|0.98": {
+   "policy": "P2b",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.95,
+   "attainable": true,
+   "achieved_calibration_fill": 0.980193247289958
+  },
+  "P3|S1|bagged_salad_150g|0.9": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.685,
+   "attainable": true,
+   "achieved_calibration_fill": 0.900763757686493
+  },
+  "P3|S1|bagged_salad_150g|0.95": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9502046514284387
+  },
+  "P3|S1|bagged_salad_150g|0.98": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9806226561490112
+  },
+  "P3|S1|daily_bread|0.9": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8574597650347963
+  },
+  "P3|S1|daily_bread|0.95": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8574597650347963
+  },
+  "P3|S1|daily_bread|0.98": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8574597650347963
+  },
+  "P3|S1|milk_1l|0.9": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9304819434816737
+  },
+  "P3|S1|milk_1l|0.95": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.625,
+   "attainable": true,
+   "achieved_calibration_fill": 0.950345774371348
+  },
+  "P3|S1|milk_1l|0.98": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.865,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800713815235937
+  },
+  "P3|S1|strawberries_250g|0.9": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.75,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9000662968824205
+  },
+  "P3|S1|strawberries_250g|0.95": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.92,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9532090750572474
+  },
+  "P3|S1|strawberries_250g|0.98": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9805750397602164
+  },
+  "P3|S1|tomatoes_kg|0.9": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.75,
+   "attainable": true,
+   "achieved_calibration_fill": 0.900424697575216
+  },
+  "P3|S1|tomatoes_kg|0.95": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.895,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501355131241271
+  },
+  "P3|S1|tomatoes_kg|0.98": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.975,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9808564891453557
+  },
+  "P3|S1|yoghurt_500g|0.9": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9195987527356123
+  },
+  "P3|S1|yoghurt_500g|0.95": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.695,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503974518471594
+  },
+  "P3|S1|yoghurt_500g|0.98": {
+   "policy": "P3",
+   "store": "S1",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.91,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9807491605103156
+  },
+  "P3|S2|bagged_salad_150g|0.9": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.61,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9002893454663944
+  },
+  "P3|S2|bagged_salad_150g|0.95": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.835,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9501826937223093
+  },
+  "P3|S2|bagged_salad_150g|0.98": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.98,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9813179788360006
+  },
+  "P3|S2|daily_bread|0.9": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8483231409633626
+  },
+  "P3|S2|daily_bread|0.95": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8483231409633626
+  },
+  "P3|S2|daily_bread|0.98": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8483231409633626
+  },
+  "P3|S2|milk_1l|0.9": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.950441088791322
+  },
+  "P3|S2|milk_1l|0.95": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.950441088791322
+  },
+  "P3|S2|milk_1l|0.98": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.775,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800624433131411
+  },
+  "P3|S2|strawberries_250g|0.9": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.685,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9009554776916048
+  },
+  "P3|S2|strawberries_250g|0.95": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.88,
+   "attainable": true,
+   "achieved_calibration_fill": 0.951102518148168
+  },
+  "P3|S2|strawberries_250g|0.98": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9824380198889255
+  },
+  "P3|S2|tomatoes_kg|0.9": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.76,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9016992936554832
+  },
+  "P3|S2|tomatoes_kg|0.95": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.905,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9503220415084468
+  },
+  "P3|S2|tomatoes_kg|0.98": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.975,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9804819144225587
+  },
+  "P3|S2|yoghurt_500g|0.9": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512148891116379
+  },
+  "P3|S2|yoghurt_500g|0.95": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9512148891116379
+  },
+  "P3|S2|yoghurt_500g|0.98": {
+   "policy": "P3",
+   "store": "S2",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.795,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9802114715727281
+  },
+  "P3|S3|bagged_salad_150g|0.9": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.9,
+   "alpha": 0.71,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9001823731907163
+  },
+  "P3|S3|bagged_salad_150g|0.95": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.95,
+   "alpha": 0.9,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9508346626756234
+  },
+  "P3|S3|bagged_salad_150g|0.98": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "bagged_salad_150g",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.98020367439414
+  },
+  "P3|S3|daily_bread|0.9": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.9,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8603069870100002
+  },
+  "P3|S3|daily_bread|0.95": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.95,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8603069870100002
+  },
+  "P3|S3|daily_bread|0.98": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "daily_bread",
+   "target": 0.98,
+   "alpha": 0.995,
+   "attainable": false,
+   "achieved_calibration_fill": 0.8603069870100002
+  },
+  "P3|S3|milk_1l|0.9": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9166442170932486
+  },
+  "P3|S3|milk_1l|0.95": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.95,
+   "alpha": 0.685,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9511014363399996
+  },
+  "P3|S3|milk_1l|0.98": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "milk_1l",
+   "target": 0.98,
+   "alpha": 0.895,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800555634758318
+  },
+  "P3|S3|strawberries_250g|0.9": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.9,
+   "alpha": 0.74,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9008881658215092
+  },
+  "P3|S3|strawberries_250g|0.95": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.95,
+   "alpha": 0.905,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9518305999994129
+  },
+  "P3|S3|strawberries_250g|0.98": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "strawberries_250g",
+   "target": 0.98,
+   "alpha": 0.99,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9810479575398227
+  },
+  "P3|S3|tomatoes_kg|0.9": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.9,
+   "alpha": 0.785,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9010481508401099
+  },
+  "P3|S3|tomatoes_kg|0.95": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.95,
+   "alpha": 0.915,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9504188287857953
+  },
+  "P3|S3|tomatoes_kg|0.98": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "tomatoes_kg",
+   "target": 0.98,
+   "alpha": 0.985,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9827444860029645
+  },
+  "P3|S3|yoghurt_500g|0.9": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.9,
+   "alpha": 0.5,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9055138328967053
+  },
+  "P3|S3|yoghurt_500g|0.95": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.95,
+   "alpha": 0.75,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9511277233005955
+  },
+  "P3|S3|yoghurt_500g|0.98": {
+   "policy": "P3",
+   "store": "S3",
+   "sku": "yoghurt_500g",
+   "target": 0.98,
+   "alpha": 0.925,
+   "attainable": true,
+   "achieved_calibration_fill": 0.9800243399546723
+  }
+ },
+ "sha256": "9d29f8bc519cbbc92cfc20eaeb35d74d8fd83ae9b76f4fe7d20af138f162d321"
+}

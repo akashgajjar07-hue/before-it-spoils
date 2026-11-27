@@ -1,0 +1,49 @@
+{
+ "id": "DEC-018",
+ "title": "Manual authorization conditions reduced to explicit authorization",
+ "issue": "Stage B originally required six manual conditions (C3–C8). Akash Gajjar decided to reduce the manual authorization conditions to C8 (explicit authorization) only, keeping the automatic checks C1 (validate completed) and C2 (all dataset gates passed) and the evidence-hash binding unchanged.",
+ "options": {
+  "A": {
+   "manual_conditions": [
+    "C8_explicit_authorization"
+   ],
+   "text": "Manual conditions reduced to C8 only. C3–C7 are recorded as deferred follow-ups in every authorization record and are NOT completed."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [],
+ "status": "ACCEPTED",
+ "version": 1,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T16:43:31Z",
+ "deferred_followups": [
+  {
+   "key": "C3_results_reviewed",
+   "item": "Gate report review (frn_acceptance.md / .json reviewed by a named reviewer)",
+   "status": "DEFERRED — not completed"
+  },
+  {
+   "key": "C4_excel_rebuilt",
+   "item": "Excel FEFO rebuild (FEFO ledger rebuilt from a blank sheet, reproducing AT-01 and AT-02)",
+   "status": "DEFERRED — not completed"
+  },
+  {
+   "key": "C5_date_marking_sources",
+   "item": "UAE date-marking sources (ADAFSA CoP 5/2019; GSO 150) read and classified binding vs guidance",
+   "status": "DEFERRED — not completed"
+  },
+  {
+   "key": "C6_practitioner_contacts",
+   "item": "Two practitioner contacts requested and outcomes recorded",
+   "status": "DEFERRED — not completed"
+  },
+  {
+   "key": "C7_last_dose_scope_split",
+   "item": "Last Dose scope split agreed in writing with Project 05",
+   "status": "DEFERRED — not completed"
+  }
+ ],
+ "followups_completed": false,
+ "consequence": "The five deferred follow-ups are NOT completed. Research results produced under this authorization have not had the gate report independently reviewed, the FEFO ledger reproduced in Excel, UAE date-marking sources verified, practitioner input, or the Last Dose scope split agreed."
+}

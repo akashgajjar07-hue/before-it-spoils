@@ -1,0 +1,27 @@
+{
+ "id": "DEC-017",
+ "title": "Contradiction: protection period R+E[L] vs the frozen event timing",
+ "issue": "Frozen formula S = mu*(R+E[L]) + z*sigma_RL. Under the frozen event order (order at END of day t, arrival at START of day t+L), the order must cover demand on days t+1..t+L+R-1, i.e. R+E[L]-1 days. The extra day is harmless for long-life stock but makes the 'competent' baseline systematically overstock short-life products (synthetic smoke test: 1-day bread ordered at two days of demand every day -> ~60% waste at alpha 0.90). The Rev-03 workbook also uses R+L, so option A reproduces it; option B fixes the timing.",
+ "options": {
+  "A": {
+   "protection_days": "R_plus_EL",
+   "text": "As written: protection = R + E[L] days (reproduces workbook S = 155). Baseline overstocks 1-day products; flag every result as affected."
+  },
+  "B": {
+   "protection_days": "R_plus_EL_minus_1",
+   "text": "Timing-consistent: protection = R + E[L] - 1 days for ALL policies (P0-P3 identically), sigma_RL = sqrt(prot*sigma^2 + mu^2*Var(L)). The workbook remains a teaching artefact for the frozen-as-written formula."
+  }
+ },
+ "proposed_option": "B",
+ "blocks": [
+  "calibrate",
+  "run-holdout",
+  "run-stress-tests"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "B",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:52Z",
+ "consequence": "Changing this after calibration invalidates calibrated alpha values; it must be decided before calibration."
+}

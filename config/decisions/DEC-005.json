@@ -1,0 +1,24 @@
+{
+ "id": "DEC-005",
+ "title": "Matching tolerance for 'matched service' comparisons",
+ "issue": "The brief forbids calling policies matched outside an agreed tolerance; the package never defines one.",
+ "options": {
+  "A": {
+   "tolerance_pp": 0.5,
+   "text": "Matched iff |network holdout mean achieved fill(policy) - fill(P0)| <= 0.5 percentage points. Otherwise the comparison is labelled NOT MATCHED and the hypothesis verdict is INCONCLUSIVE."
+  },
+  "B": {
+   "tolerance_pp": 1.0,
+   "text": "As A with a 1.0 pp tolerance."
+  }
+ },
+ "proposed_option": "A",
+ "blocks": [
+  "analyze:verdicts"
+ ],
+ "status": "ACCEPTED",
+ "version": 2,
+ "accepted_option": "A",
+ "accepted_by": "Akash Gajjar",
+ "accepted_on": "2026-11-27T15:40:51Z"
+}

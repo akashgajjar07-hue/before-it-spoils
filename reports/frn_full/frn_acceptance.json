@@ -1,0 +1,925 @@
+{
+ "acceptance": {
+  "passed": true,
+  "failed_gates": []
+ },
+ "run": {
+  "scope": "FULL",
+  "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "licence": "cc-by-4.0",
+  "utc": "2026-11-27T15:07:23Z",
+  "seconds": 32.5,
+  "python": "3.12.16",
+  "pyarrow": "26.0.1",
+  "numpy": "2.5.5",
+  "script_version": "3.0.0",
+  "script_sha256": "3f174d44e2a591ea89a1ed5b8a07e1cfd84959675c136b0cbb969382c4f5ac40",
+  "thresholds": {
+   "G09": 0.001,
+   "G10": 0.001,
+   "G13": 0.001,
+   "G14": 0.999,
+   "G15": 0.5,
+   "G17": 0.01
+  },
+  "tolerances": {
+   "abs": 1e-06,
+   "rel": 0.0001
+  }
+ },
+ "gates": {
+  "G01_SNAPSHOT_VERIFIED": {
+   "passed": true,
+   "criterion": "manifest complete; every file present with matching size and sha256; no extra files",
+   "detail": {
+    "passed": true,
+    "problems": [],
+    "checked": [
+     "data/eval.parquet",
+     "data/train.parquet"
+    ],
+    "n_manifest_files": 2
+   }
+  },
+  "G02_REVISION_PINNED": {
+   "passed": true,
+   "criterion": "revision is a 40-hex commit SHA",
+   "detail": "c374e85975c82816c495acfa904cc55ab14a47d3"
+  },
+  "G03_FULL_SCOPE": {
+   "passed": true,
+   "criterion": "all manifest files inspected (no --max-files)",
+   "detail": "FULL"
+  },
+  "G04_SCHEMA": {
+   "passed": true,
+   "criterion": "all required columns present in every file with identical types across files",
+   "detail": {
+    "missing_required": {},
+    "type_conflicts": {}
+   }
+  },
+  "G05_SPLITS_PRESENT": {
+   "passed": true,
+   "criterion": "exactly train and eval splits identified; no unclassified parquet files",
+   "detail": {
+    "present": [
+     "eval",
+     "train"
+    ],
+    "unclassified_files": []
+   }
+  },
+  "G06_KEYS_UNIQUE": {
+   "passed": true,
+   "criterion": "0 duplicate store\u2013product\u2013date keys",
+   "detail": {
+    "train": {
+     "distinct": 4500000,
+     "duplicate_keys": 0,
+     "max_rows_per_key": 1
+    },
+    "eval": {
+     "distinct": 350000,
+     "duplicate_keys": 0,
+     "max_rows_per_key": 1
+    }
+   }
+  },
+  "G07_NO_SPLIT_KEY_OVERLAP": {
+   "passed": true,
+   "criterion": "0 store\u2013product\u2013date keys present in both splits",
+   "detail": {
+    "overlapping_keys": 0
+   }
+  },
+  "G08_TEMPORAL_ORDER": {
+   "passed": true,
+   "criterion": "max(train dt) < min(eval dt)",
+   "detail": {
+    "train": [
+     "2024-03-28",
+     "2024-06-25"
+    ],
+    "eval": [
+     "2024-06-26",
+     "2024-07-02"
+    ]
+   }
+  },
+  "G09_NO_COLD_START": {
+   "passed": true,
+   "criterion": "eval-only series \u2264 0.1% of eval series",
+   "detail": {
+    "numerator": 0,
+    "denominator": 50000,
+    "value": 0.0
+   }
+  },
+  "G10_ROW_VALIDITY": {
+   "passed": true,
+   "criterion": "rows excluded from analysis \u2264 0.1% of rows (per split)",
+   "detail": {
+    "train": {
+     "numerator": 0,
+     "denominator": 4500000,
+     "value": 0.0
+    },
+    "eval": {
+     "numerator": 0,
+     "denominator": 350000,
+     "value": 0.0
+    }
+   }
+  },
+  "G11_NO_NONFINITE_REQUIRED": {
+   "passed": true,
+   "criterion": "0 NaN/\u00b1inf values in required numeric fields",
+   "detail": {
+    "train": {
+     "sale_amount": 0,
+     "stock_hour6_22_cnt": 0,
+     "hours_sale_rows": 0,
+     "hours_stock_status_rows": 0
+    },
+    "eval": {
+     "sale_amount": 0,
+     "stock_hour6_22_cnt": 0,
+     "hours_sale_rows": 0,
+     "hours_stock_status_rows": 0
+    }
+   }
+  },
+  "G12_FLAGS_BINARY": {
+   "passed": true,
+   "criterion": "0 stock-status cells outside {0,1}",
+   "detail": {
+    "nonbinary_cells": 0
+   }
+  },
+  "G13_HOURLY_DAILY_RECON": {
+   "passed": true,
+   "criterion": "hourly-vs-daily sales mismatch \u2264 0.1% of reconcilable rows",
+   "detail": {
+    "train": {
+     "numerator": 0,
+     "denominator": 4500000,
+     "value": 0.0,
+     "max_abs_diff": 7.105427357601002e-15
+    },
+    "eval": {
+     "numerator": 0,
+     "denominator": 350000,
+     "value": 0.0,
+     "max_abs_diff": 7.105427357601002e-15
+    }
+   }
+  },
+  "G14_STOCKOUT_COUNT_RECON": {
+   "passed": true,
+   "criterion": "stock_hour6_22_cnt matches flags under one window definition for \u2265 99.9% of rows",
+   "detail": {
+    "train": {
+     "best_definition": "06:00\u201321:59",
+     "match_share": 1.0
+    },
+    "eval": {
+     "best_definition": "06:00\u201321:59",
+     "match_share": 1.0
+    }
+   }
+  },
+  "G15_FLAG_POLARITY": {
+   "passed": true,
+   "criterion": "P(sale>0 | flag=1) < 0.5 \u00d7 P(sale>0 | flag=0)",
+   "detail": {
+    "train": {
+     "p1": 0.02873993113066763,
+     "p0": 0.28635873094185815,
+     "passed": true
+    },
+    "eval": {
+     "p1": 0.03099737855221856,
+     "p0": 0.30859504527176546,
+     "passed": true
+    }
+   }
+  },
+  "G16_NONNEGATIVE": {
+   "passed": true,
+   "criterion": "0 negative daily or hourly sales",
+   "detail": {
+    "train": {
+     "daily_rows": 0,
+     "hourly_cells": 0
+    },
+    "eval": {
+     "daily_rows": 0,
+     "hourly_cells": 0
+    }
+   }
+  },
+  "G17_COVERAGE": {
+   "passed": true,
+   "criterion": "series with missing days inside their split's calendar \u2264 1% (each split)",
+   "detail": {
+    "train": {
+     "numerator": 0,
+     "denominator": 50000,
+     "value": 0.0
+    },
+    "eval": {
+     "numerator": 0,
+     "denominator": 50000,
+     "value": 0.0
+    }
+   }
+  },
+  "G18_KEY_RANGE": {
+   "passed": true,
+   "criterion": "store_id and product_id integers in [0, 100000); dt parseable and non-null",
+   "detail": {
+    "rows_with_bad_key_or_date": {
+     "train": 0,
+     "eval": 0
+    }
+   }
+  }
+ },
+ "files": [
+  {
+   "split": "eval",
+   "path": "data/eval.parquet"
+  },
+  {
+   "split": "train",
+   "path": "data/train.parquet"
+  }
+ ],
+ "schema_by_file": {
+  "data/eval.parquet": {
+   "city_id": "int64",
+   "store_id": "int64",
+   "management_group_id": "int64",
+   "first_category_id": "int64",
+   "second_category_id": "int64",
+   "third_category_id": "int64",
+   "product_id": "int64",
+   "dt": "string",
+   "sale_amount": "double",
+   "hours_sale": "list<element: double>",
+   "stock_hour6_22_cnt": "int32",
+   "hours_stock_status": "list<element: int64>",
+   "discount": "double",
+   "holiday_flag": "int32",
+   "activity_flag": "int32",
+   "precpt": "double",
+   "avg_temperature": "double",
+   "avg_humidity": "double",
+   "avg_wind_level": "double"
+  },
+  "data/train.parquet": {
+   "city_id": "int64",
+   "store_id": "int64",
+   "management_group_id": "int64",
+   "first_category_id": "int64",
+   "second_category_id": "int64",
+   "third_category_id": "int64",
+   "product_id": "int64",
+   "dt": "string",
+   "sale_amount": "double",
+   "hours_sale": "list<element: double>",
+   "stock_hour6_22_cnt": "int32",
+   "hours_stock_status": "list<element: int64>",
+   "discount": "double",
+   "holiday_flag": "int32",
+   "activity_flag": "int32",
+   "precpt": "double",
+   "avg_temperature": "double",
+   "avg_humidity": "double",
+   "avg_wind_level": "double"
+  }
+ },
+ "column_quality_all_rows": {
+  "store_id": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "product_id": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "dt": {
+   "null": 0
+  },
+  "sale_amount": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "hours_sale": {
+   "null": 0
+  },
+  "hours_stock_status": {
+   "null": 0
+  },
+  "stock_hour6_22_cnt": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "discount": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "holiday_flag": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "activity_flag": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "precpt": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "avg_temperature": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "avg_humidity": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "avg_wind_level": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "city_id": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "first_category_id": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "second_category_id": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  },
+  "third_category_id": {
+   "null": 0,
+   "nan": 0,
+   "inf": 0
+  }
+ },
+ "splits": {
+  "train": {
+   "rows": 4500000,
+   "analysable_rows": 4500000,
+   "excluded_rows": {
+    "numerator": 0,
+    "denominator": 4500000,
+    "value": 0.0
+   },
+   "exclusion_reasons_row_counts": {},
+   "date_range": [
+    "2024-03-28",
+    "2024-06-25"
+   ],
+   "calendar_span_days": 90,
+   "keys": {
+    "distinct": 4500000,
+    "duplicate_keys": 0,
+    "max_rows_per_key": 1
+   },
+   "series": 50000,
+   "coverage": {
+    "days_per_series_min": 90,
+    "days_per_series_max": 90,
+    "series_with_missing_days": {
+     "numerator": 0,
+     "denominator": 50000,
+     "value": 0.0
+    }
+   },
+   "nonfinite_required": {
+    "sale_amount": 0,
+    "stock_hour6_22_cnt": 0,
+    "hours_sale_rows": 0,
+    "hours_stock_status_rows": 0
+   },
+   "flag_nonbinary_cells": 0,
+   "negative_values": {
+    "daily_rows": 0,
+    "hourly_cells": 0
+   },
+   "hourly_vs_daily_mismatch": {
+    "numerator": 0,
+    "denominator": 4500000,
+    "value": 0.0,
+    "max_abs_diff": 7.105427357601002e-15,
+    "examples": []
+   },
+   "stockout_count_recon": {
+    "match_06_21": {
+     "numerator": 4500000,
+     "denominator": 4500000,
+     "value": 1.0
+    },
+    "match_06_22": {
+     "numerator": 2613667,
+     "denominator": 4500000,
+     "value": 0.5808148888888889
+    },
+    "examples_matching_neither": []
+   },
+   "polarity": {
+    "p_sale_pos_given_flag1": {
+     "numerator": 772426,
+     "denominator": 26876404,
+     "value": 0.02873993113066763
+    },
+    "p_sale_pos_given_flag0": {
+     "numerator": 23230450,
+     "denominator": 81123596,
+     "value": 0.28635873094185815
+    }
+   },
+   "positive_sales_in_flagged_hours_by_hour": [
+    0.04609906258533934,
+    0.029532687408923546,
+    0.018262781128459502,
+    0.013975274773491598,
+    0.010544300138530345,
+    0.03829066116008546,
+    0.03415906963167581,
+    0.01272933162057282,
+    0.023640308809886948,
+    0.03751415804737189,
+    0.035831504029980886,
+    0.027306879208624485,
+    0.026266582894179116,
+    0.03190412448198256,
+    0.03623949709663783,
+    0.030463723715359978,
+    0.02614062408806121,
+    0.02584495601495075,
+    0.02399873474932883,
+    0.02600055806194976,
+    0.031494604366058894,
+    0.033846185540853155,
+    0.03893268049702783,
+    0.026180184270305645
+   ],
+   "stockouts_window_06_21": {
+    "days_any_stockout": {
+     "numerator": 1992006,
+     "denominator": 4500000,
+     "value": 0.442668
+    },
+    "days_fully_out_of_stock": {
+     "numerator": 181791,
+     "denominator": 4500000,
+     "value": 0.040398
+    },
+    "hourly_stockout_share_by_hour": [
+     0.4109411111111111,
+     0.39954222222222224,
+     0.3745322222222222,
+     0.32920044444444446,
+     0.26676866666666665,
+     0.174014,
+     0.062426888888888886,
+     0.04964911111111111,
+     0.05653244444444445,
+     0.071416,
+     0.09404511111111111,
+     0.12256577777777777,
+     0.14784311111111112,
+     0.16617844444444443,
+     0.17979155555555557,
+     0.19947222222222222,
+     0.23987355555555556,
+     0.29340777777777777,
+     0.335814,
+     0.363958,
+     0.38747377777777775,
+     0.40989355555555557,
+     0.4191851111111111,
+     0.4180091111111111
+    ],
+    "first_stockout_hour_distribution": {
+     "6": 280921,
+     "7": 14139,
+     "8": 33105,
+     "9": 67990,
+     "10": 103833,
+     "11": 130215,
+     "12": 118588,
+     "13": 101626,
+     "14": 101762,
+     "15": 127186,
+     "16": 187253,
+     "17": 226633,
+     "18": 180595,
+     "19": 121853,
+     "20": 100241,
+     "21": 96066
+    },
+    "episodes_per_stockout_day": {
+     "1": 1865717,
+     "2": 123311,
+     "3": 2879,
+     "4": 95,
+     "5": 4
+    },
+    "episode_length_hours": {
+     "1": 229285,
+     "2": 148191,
+     "3": 165631,
+     "4": 220758,
+     "5": 257187,
+     "6": 206056,
+     "7": 137558,
+     "8": 105941,
+     "9": 96405,
+     "10": 101050,
+     "11": 104498,
+     "12": 80501,
+     "13": 51075,
+     "14": 24762,
+     "15": 10687,
+     "16": 181791
+    },
+    "stockout_days_with_episode_touching_window_edge": {
+     "numerator": 1896979,
+     "denominator": 1992006,
+     "value": 0.9522958264181935
+    },
+    "series_stockout_day_rate_quantiles": {
+     "p10": 0.2778,
+     "p25": 0.3444,
+     "p50": 0.4222,
+     "p75": 0.5222,
+     "p90": 0.6444
+    }
+   },
+   "zero_sales_while_fully_available": {
+    "numerator": 46944,
+    "denominator": 2507994,
+    "value": 0.01871774812858404
+   },
+   "noninteger_daily_sales": {
+    "numerator": 4036741,
+    "denominator": 4500000,
+    "value": 0.8970535555555555
+   },
+   "discount_outside_(0,1]": {
+    "numerator": 16073,
+    "denominator": 4500000,
+    "value": 0.003571777777777778
+   },
+   "category_rows": {
+    "first_category_id": {
+     "4": 979920,
+     "16": 645930,
+     "20": 497970,
+     "29": 314640,
+     "8": 259650,
+     "21": 255870,
+     "10": 255420,
+     "18": 211410,
+     "28": 179820,
+     "31": 172080,
+     "5": 148500,
+     "24": 124470,
+     "7": 91620,
+     "15": 62280,
+     "30": 60300
+    },
+    "second_category_id": {
+     "28": 756270,
+     "25": 404730,
+     "29": 239130,
+     "50": 238500,
+     "53": 223650,
+     "27": 205650,
+     "80": 202500,
+     "76": 199350,
+     "64": 179820,
+     "33": 178470,
+     "79": 159390,
+     "72": 123840,
+     "78": 115290,
+     "68": 113220,
+     "58": 95760
+    },
+    "third_category_id": {
+     "60": 181080,
+     "113": 160020,
+     "81": 135720,
+     "103": 123570,
+     "77": 116730,
+     "123": 110340,
+     "154": 98910,
+     "168": 82440,
+     "65": 79290,
+     "94": 78480,
+     "105": 74340,
+     "104": 72000,
+     "82": 70560,
+     "181": 68220,
+     "179": 67140
+    }
+   }
+  },
+  "eval": {
+   "rows": 350000,
+   "analysable_rows": 350000,
+   "excluded_rows": {
+    "numerator": 0,
+    "denominator": 350000,
+    "value": 0.0
+   },
+   "exclusion_reasons_row_counts": {},
+   "date_range": [
+    "2024-06-26",
+    "2024-07-02"
+   ],
+   "calendar_span_days": 7,
+   "keys": {
+    "distinct": 350000,
+    "duplicate_keys": 0,
+    "max_rows_per_key": 1
+   },
+   "series": 50000,
+   "coverage": {
+    "days_per_series_min": 7,
+    "days_per_series_max": 7,
+    "series_with_missing_days": {
+     "numerator": 0,
+     "denominator": 50000,
+     "value": 0.0
+    }
+   },
+   "nonfinite_required": {
+    "sale_amount": 0,
+    "stock_hour6_22_cnt": 0,
+    "hours_sale_rows": 0,
+    "hours_stock_status_rows": 0
+   },
+   "flag_nonbinary_cells": 0,
+   "negative_values": {
+    "daily_rows": 0,
+    "hourly_cells": 0
+   },
+   "hourly_vs_daily_mismatch": {
+    "numerator": 0,
+    "denominator": 350000,
+    "value": 0.0,
+    "max_abs_diff": 7.105427357601002e-15,
+    "examples": []
+   },
+   "stockout_count_recon": {
+    "match_06_21": {
+     "numerator": 350000,
+     "denominator": 350000,
+     "value": 1.0
+    },
+    "match_06_22": {
+     "numerator": 215818,
+     "denominator": 350000,
+     "value": 0.6166228571428571
+    },
+    "examples_matching_neither": []
+   },
+   "polarity": {
+    "p_sale_pos_given_flag1": {
+     "numerator": 59300,
+     "denominator": 1913065,
+     "value": 0.03099737855221856
+    },
+    "p_sale_pos_given_flag0": {
+     "numerator": 2001836,
+     "denominator": 6486935,
+     "value": 0.30859504527176546
+    }
+   },
+   "positive_sales_in_flagged_hours_by_hour": [
+    0.049759549116304716,
+    0.034347222331186304,
+    0.023154835962224132,
+    0.015762266602638342,
+    0.012063920774251632,
+    0.03670987525263084,
+    0.03332326588140542,
+    0.012847555129434324,
+    0.0224517287831163,
+    0.05446786044260636,
+    0.04377910844976713,
+    0.031033085068652783,
+    0.02613178601991192,
+    0.03331552083141388,
+    0.043255742777957254,
+    0.037968964227844945,
+    0.026863773644889524,
+    0.02634760270276105,
+    0.023331166935111662,
+    0.02549901626840705,
+    0.03207051610437554,
+    0.03339892651776759,
+    0.04034818381004904,
+    0.030516484251354184
+   ],
+   "stockouts_window_06_21": {
+    "days_any_stockout": {
+     "numerator": 143438,
+     "denominator": 350000,
+     "value": 0.40982285714285716
+    },
+    "days_fully_out_of_stock": {
+     "numerator": 12541,
+     "denominator": 350000,
+     "value": 0.03583142857142857
+    },
+    "hourly_stockout_share_by_hour": [
+     0.37310857142857146,
+     0.36418,
+     0.34216857142857143,
+     0.30343714285714285,
+     0.25388571428571427,
+     0.16398857142857143,
+     0.05676,
+     0.0447,
+     0.050902857142857146,
+     0.06494,
+     0.08588571428571429,
+     0.11278285714285714,
+     0.13688857142857142,
+     0.15505428571428573,
+     0.16803714285714286,
+     0.18338285714285715,
+     0.21569142857142856,
+     0.26470285714285713,
+     0.3033342857142857,
+     0.3296485714285714,
+     0.3513685714285714,
+     0.3731514285714286,
+     0.38337714285714286,
+     0.38452285714285717
+    ],
+    "first_stockout_hour_distribution": {
+     "6": 19866,
+     "7": 1043,
+     "8": 2411,
+     "9": 5078,
+     "10": 7613,
+     "11": 9723,
+     "12": 8885,
+     "13": 7195,
+     "14": 7152,
+     "15": 8957,
+     "16": 12844,
+     "17": 16249,
+     "18": 12969,
+     "19": 8866,
+     "20": 7228,
+     "21": 7359
+    },
+    "episodes_per_stockout_day": {
+     "1": 134214,
+     "2": 8890,
+     "3": 323,
+     "4": 10,
+     "5": 1
+    },
+    "episode_length_hours": {
+     "1": 17967,
+     "2": 10999,
+     "3": 12334,
+     "4": 16079,
+     "5": 18525,
+     "6": 14266,
+     "7": 9549,
+     "8": 7158,
+     "9": 6827,
+     "10": 7508,
+     "11": 7439,
+     "12": 5564,
+     "13": 3662,
+     "14": 1812,
+     "15": 778,
+     "16": 12541
+    },
+    "stockout_days_with_episode_touching_window_edge": {
+     "numerator": 134888,
+     "denominator": 143438,
+     "value": 0.940392364645352
+    },
+    "series_stockout_day_rate_quantiles": {
+     "p10": 0.0,
+     "p25": 0.1429,
+     "p50": 0.4286,
+     "p75": 0.5714,
+     "p90": 0.7143
+    }
+   },
+   "zero_sales_while_fully_available": {
+    "numerator": 3792,
+    "denominator": 206562,
+    "value": 0.018357684375635404
+   },
+   "noninteger_daily_sales": {
+    "numerator": 312215,
+    "denominator": 350000,
+    "value": 0.8920428571428571
+   },
+   "discount_outside_(0,1]": {
+    "numerator": 1300,
+    "denominator": 350000,
+    "value": 0.0037142857142857142
+   },
+   "category_rows": {
+    "first_category_id": {
+     "4": 76216,
+     "16": 50239,
+     "20": 38731,
+     "29": 24472,
+     "8": 20195,
+     "21": 19901,
+     "10": 19866,
+     "18": 16443,
+     "28": 13986,
+     "31": 13384,
+     "5": 11550,
+     "24": 9681,
+     "7": 7126,
+     "15": 4844,
+     "30": 4690
+    },
+    "second_category_id": {
+     "28": 58821,
+     "25": 31479,
+     "29": 18599,
+     "50": 18550,
+     "53": 17395,
+     "27": 15995,
+     "80": 15750,
+     "76": 15505,
+     "64": 13986,
+     "33": 13881,
+     "79": 12397,
+     "72": 9632,
+     "78": 8967,
+     "68": 8806,
+     "58": 7448
+    },
+    "third_category_id": {
+     "60": 14084,
+     "113": 12446,
+     "81": 10556,
+     "103": 9611,
+     "77": 9079,
+     "123": 8582,
+     "154": 7693,
+     "168": 6412,
+     "65": 6167,
+     "94": 6104,
+     "105": 5782,
+     "104": 5600,
+     "82": 5488,
+     "181": 5306,
+     "179": 5222
+    }
+   }
+  }
+ },
+ "eval_horizon_days_per_series": {
+  "min": 7,
+  "max": 7
+ },
+ "series_selection": {
+  "rule": "TRAIN split only: first_category_id \u00d7 tercile of share of train days with any stockout (06\u201321); smallest sha256('before-it-spoils-v1|series') per stratum; series must exist in eval.",
+  "n_selected": 87,
+  "per_stratum": 1,
+  "strata": 87,
+  "tercile_cutpoints": [
+   0.366667,
+   0.477778
+  ]
+ }
+}

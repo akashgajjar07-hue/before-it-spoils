@@ -1,0 +1,11 @@
+policy,sku,life_days_numerator,units_sold_denominator,mean_remaining_life_at_sale_days
+P0,daily_bread,9327.0,9327.0,1.0
+P1,daily_bread,9402.0,9402.0,1.0
+P2a,daily_bread,9327.0,9327.0,1.0
+P2b,daily_bread,5783.0,5783.0,1.0
+P3,daily_bread,8452.0,8452.0,1.0
+P0,strawberries_250g,30033.0,10407.0,2.89
+P1,strawberries_250g,29541.0,10441.0,2.83
+P2a,strawberries_250g,30033.0,10407.0,2.89
+P2b,strawberries_250g,30033.0,10407.0,2.89
+P3,strawberries_250g,29541.0,10441.0,2.83
