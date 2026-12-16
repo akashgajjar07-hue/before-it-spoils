@@ -1,0 +1,1246 @@
+{
+ "provenance": "SIMULATED \u00b7 read-only diagnostic. v1 = frozen model; v2 = DEC-019 B opening stock (PROPOSED)",
+ "policy": "P0",
+ "sku": "daily_bread",
+ "stores": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "seeds": "calibration 1-30",
+ "note": "Week 19 covers days 127-133; day 133 has no next-day forecast so the last week holds 6 forecast days.",
+ "series": {
+  "v1@0.505": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9106,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2324,
+    "day1_weekday_forecast_vs_expected": 0.0,
+    "other_weekdays_demand_met": 0.8714,
+    "other_weekdays_forecast_vs_expected": 0.9035
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2294,
+    "day1_weekday_forecast_vs_expected": 0.1158,
+    "other_weekdays_demand_met": 0.8383,
+    "other_weekdays_forecast_vs_expected": 0.8889
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2338,
+    "day1_weekday_forecast_vs_expected": 0.1544,
+    "other_weekdays_demand_met": 0.8349,
+    "other_weekdays_forecast_vs_expected": 0.8782
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2357,
+    "day1_weekday_forecast_vs_expected": 0.1736,
+    "other_weekdays_demand_met": 0.8487,
+    "other_weekdays_forecast_vs_expected": 0.8674
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.4409,
+    "day1_weekday_forecast_vs_expected": 0.2315,
+    "other_weekdays_demand_met": 0.8536,
+    "other_weekdays_forecast_vs_expected": 0.8509
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.4532,
+    "day1_weekday_forecast_vs_expected": 0.2875,
+    "other_weekdays_demand_met": 0.8537,
+    "other_weekdays_forecast_vs_expected": 0.8439
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.4772,
+    "day1_weekday_forecast_vs_expected": 0.3438,
+    "other_weekdays_demand_met": 0.8385,
+    "other_weekdays_forecast_vs_expected": 0.8387
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.4725,
+    "day1_weekday_forecast_vs_expected": 0.4003,
+    "other_weekdays_demand_met": 0.8403,
+    "other_weekdays_forecast_vs_expected": 0.8398
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.6079,
+    "day1_weekday_forecast_vs_expected": 0.4553,
+    "other_weekdays_demand_met": 0.8436,
+    "other_weekdays_forecast_vs_expected": 0.8414
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.6259,
+    "day1_weekday_forecast_vs_expected": 0.4943,
+    "other_weekdays_demand_met": 0.8415,
+    "other_weekdays_forecast_vs_expected": 0.8405
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.6385,
+    "day1_weekday_forecast_vs_expected": 0.5347,
+    "other_weekdays_demand_met": 0.8361,
+    "other_weekdays_forecast_vs_expected": 0.842
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.5813,
+    "day1_weekday_forecast_vs_expected": 0.5752,
+    "other_weekdays_demand_met": 0.8277,
+    "other_weekdays_forecast_vs_expected": 0.8433
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.71,
+    "day1_weekday_forecast_vs_expected": 0.6185,
+    "other_weekdays_demand_met": 0.8523,
+    "other_weekdays_forecast_vs_expected": 0.8451
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7292,
+    "day1_weekday_forecast_vs_expected": 0.6448,
+    "other_weekdays_demand_met": 0.8393,
+    "other_weekdays_forecast_vs_expected": 0.842
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7326,
+    "day1_weekday_forecast_vs_expected": 0.6707,
+    "other_weekdays_demand_met": 0.835,
+    "other_weekdays_forecast_vs_expected": 0.8423
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7483,
+    "day1_weekday_forecast_vs_expected": 0.7007,
+    "other_weekdays_demand_met": 0.8356,
+    "other_weekdays_forecast_vs_expected": 0.8439
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7865,
+    "day1_weekday_forecast_vs_expected": 0.7247,
+    "other_weekdays_demand_met": 0.8423,
+    "other_weekdays_forecast_vs_expected": 0.8433
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7524,
+    "day1_weekday_forecast_vs_expected": 0.7417,
+    "other_weekdays_demand_met": 0.8433,
+    "other_weekdays_forecast_vs_expected": 0.8543
+   }
+  ],
+  "v1@0.55": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9106,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2324,
+    "day1_weekday_forecast_vs_expected": 0.0,
+    "other_weekdays_demand_met": 0.8714,
+    "other_weekdays_forecast_vs_expected": 0.9035
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2294,
+    "day1_weekday_forecast_vs_expected": 0.1158,
+    "other_weekdays_demand_met": 0.8445,
+    "other_weekdays_forecast_vs_expected": 0.8889
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2338,
+    "day1_weekday_forecast_vs_expected": 0.1544,
+    "other_weekdays_demand_met": 0.8487,
+    "other_weekdays_forecast_vs_expected": 0.8803
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2357,
+    "day1_weekday_forecast_vs_expected": 0.1736,
+    "other_weekdays_demand_met": 0.8633,
+    "other_weekdays_forecast_vs_expected": 0.8725
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.4434,
+    "day1_weekday_forecast_vs_expected": 0.2315,
+    "other_weekdays_demand_met": 0.8634,
+    "other_weekdays_forecast_vs_expected": 0.8595
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.4557,
+    "day1_weekday_forecast_vs_expected": 0.2882,
+    "other_weekdays_demand_met": 0.8633,
+    "other_weekdays_forecast_vs_expected": 0.855
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.4799,
+    "day1_weekday_forecast_vs_expected": 0.3451,
+    "other_weekdays_demand_met": 0.8502,
+    "other_weekdays_forecast_vs_expected": 0.8506
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.4725,
+    "day1_weekday_forecast_vs_expected": 0.4022,
+    "other_weekdays_demand_met": 0.8556,
+    "other_weekdays_forecast_vs_expected": 0.8512
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.6135,
+    "day1_weekday_forecast_vs_expected": 0.4572,
+    "other_weekdays_demand_met": 0.8582,
+    "other_weekdays_forecast_vs_expected": 0.853
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.6343,
+    "day1_weekday_forecast_vs_expected": 0.497,
+    "other_weekdays_demand_met": 0.8544,
+    "other_weekdays_forecast_vs_expected": 0.8533
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.643,
+    "day1_weekday_forecast_vs_expected": 0.5388,
+    "other_weekdays_demand_met": 0.8504,
+    "other_weekdays_forecast_vs_expected": 0.8556
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.5818,
+    "day1_weekday_forecast_vs_expected": 0.5798,
+    "other_weekdays_demand_met": 0.8401,
+    "other_weekdays_forecast_vs_expected": 0.8576
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7347,
+    "day1_weekday_forecast_vs_expected": 0.6232,
+    "other_weekdays_demand_met": 0.8664,
+    "other_weekdays_forecast_vs_expected": 0.8588
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.751,
+    "day1_weekday_forecast_vs_expected": 0.6543,
+    "other_weekdays_demand_met": 0.8564,
+    "other_weekdays_forecast_vs_expected": 0.8555
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7464,
+    "day1_weekday_forecast_vs_expected": 0.6836,
+    "other_weekdays_demand_met": 0.8468,
+    "other_weekdays_forecast_vs_expected": 0.8569
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.759,
+    "day1_weekday_forecast_vs_expected": 0.716,
+    "other_weekdays_demand_met": 0.8501,
+    "other_weekdays_forecast_vs_expected": 0.8578
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7983,
+    "day1_weekday_forecast_vs_expected": 0.7424,
+    "other_weekdays_demand_met": 0.8571,
+    "other_weekdays_forecast_vs_expected": 0.8578
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.768,
+    "day1_weekday_forecast_vs_expected": 0.7561,
+    "other_weekdays_demand_met": 0.8629,
+    "other_weekdays_forecast_vs_expected": 0.8706
+   }
+  ],
+  "v1@0.7": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9613,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2324,
+    "day1_weekday_forecast_vs_expected": 0.0,
+    "other_weekdays_demand_met": 0.895,
+    "other_weekdays_forecast_vs_expected": 0.9538
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2446,
+    "day1_weekday_forecast_vs_expected": 0.1158,
+    "other_weekdays_demand_met": 0.8873,
+    "other_weekdays_forecast_vs_expected": 0.9259
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.3555,
+    "day1_weekday_forecast_vs_expected": 0.1595,
+    "other_weekdays_demand_met": 0.9047,
+    "other_weekdays_forecast_vs_expected": 0.9195
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.4213,
+    "day1_weekday_forecast_vs_expected": 0.2076,
+    "other_weekdays_demand_met": 0.915,
+    "other_weekdays_forecast_vs_expected": 0.9159
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.4775,
+    "day1_weekday_forecast_vs_expected": 0.3111,
+    "other_weekdays_demand_met": 0.9099,
+    "other_weekdays_forecast_vs_expected": 0.9031
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.5721,
+    "day1_weekday_forecast_vs_expected": 0.3766,
+    "other_weekdays_demand_met": 0.9144,
+    "other_weekdays_forecast_vs_expected": 0.9042
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.6488,
+    "day1_weekday_forecast_vs_expected": 0.459,
+    "other_weekdays_demand_met": 0.9016,
+    "other_weekdays_forecast_vs_expected": 0.9014
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7041,
+    "day1_weekday_forecast_vs_expected": 0.5264,
+    "other_weekdays_demand_met": 0.906,
+    "other_weekdays_forecast_vs_expected": 0.9008
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.7267,
+    "day1_weekday_forecast_vs_expected": 0.5911,
+    "other_weekdays_demand_met": 0.912,
+    "other_weekdays_forecast_vs_expected": 0.9026
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.776,
+    "day1_weekday_forecast_vs_expected": 0.6506,
+    "other_weekdays_demand_met": 0.9024,
+    "other_weekdays_forecast_vs_expected": 0.9047
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8271,
+    "day1_weekday_forecast_vs_expected": 0.6981,
+    "other_weekdays_demand_met": 0.9062,
+    "other_weekdays_forecast_vs_expected": 0.9065
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.792,
+    "day1_weekday_forecast_vs_expected": 0.7433,
+    "other_weekdays_demand_met": 0.8916,
+    "other_weekdays_forecast_vs_expected": 0.9098
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.855,
+    "day1_weekday_forecast_vs_expected": 0.7878,
+    "other_weekdays_demand_met": 0.9139,
+    "other_weekdays_forecast_vs_expected": 0.9116
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8727,
+    "day1_weekday_forecast_vs_expected": 0.8208,
+    "other_weekdays_demand_met": 0.9064,
+    "other_weekdays_forecast_vs_expected": 0.9064
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8774,
+    "day1_weekday_forecast_vs_expected": 0.8452,
+    "other_weekdays_demand_met": 0.9019,
+    "other_weekdays_forecast_vs_expected": 0.9083
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8947,
+    "day1_weekday_forecast_vs_expected": 0.866,
+    "other_weekdays_demand_met": 0.9032,
+    "other_weekdays_forecast_vs_expected": 0.9092
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8873,
+    "day1_weekday_forecast_vs_expected": 0.8686,
+    "other_weekdays_demand_met": 0.9054,
+    "other_weekdays_forecast_vs_expected": 0.9094
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8639,
+    "day1_weekday_forecast_vs_expected": 0.8742,
+    "other_weekdays_demand_met": 0.9124,
+    "other_weekdays_forecast_vs_expected": 0.924
+   }
+  ],
+  "v1@0.875": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9791,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.2324,
+    "day1_weekday_forecast_vs_expected": 0.0,
+    "other_weekdays_demand_met": 0.917,
+    "other_weekdays_forecast_vs_expected": 0.9715
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.4146,
+    "day1_weekday_forecast_vs_expected": 0.1158,
+    "other_weekdays_demand_met": 0.9358,
+    "other_weekdays_forecast_vs_expected": 0.9457
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.543,
+    "day1_weekday_forecast_vs_expected": 0.2167,
+    "other_weekdays_demand_met": 0.95,
+    "other_weekdays_forecast_vs_expected": 0.9493
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.6297,
+    "day1_weekday_forecast_vs_expected": 0.2969,
+    "other_weekdays_demand_met": 0.9623,
+    "other_weekdays_forecast_vs_expected": 0.9495
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.7306,
+    "day1_weekday_forecast_vs_expected": 0.4516,
+    "other_weekdays_demand_met": 0.9598,
+    "other_weekdays_forecast_vs_expected": 0.9441
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8149,
+    "day1_weekday_forecast_vs_expected": 0.5825,
+    "other_weekdays_demand_met": 0.9607,
+    "other_weekdays_forecast_vs_expected": 0.952
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9071,
+    "day1_weekday_forecast_vs_expected": 0.6831,
+    "other_weekdays_demand_met": 0.9514,
+    "other_weekdays_forecast_vs_expected": 0.9481
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.927,
+    "day1_weekday_forecast_vs_expected": 0.7661,
+    "other_weekdays_demand_met": 0.9533,
+    "other_weekdays_forecast_vs_expected": 0.9487
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9218,
+    "day1_weekday_forecast_vs_expected": 0.8329,
+    "other_weekdays_demand_met": 0.9626,
+    "other_weekdays_forecast_vs_expected": 0.9506
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9427,
+    "day1_weekday_forecast_vs_expected": 0.876,
+    "other_weekdays_demand_met": 0.9576,
+    "other_weekdays_forecast_vs_expected": 0.9531
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9515,
+    "day1_weekday_forecast_vs_expected": 0.9035,
+    "other_weekdays_demand_met": 0.9582,
+    "other_weekdays_forecast_vs_expected": 0.9573
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9241,
+    "day1_weekday_forecast_vs_expected": 0.9169,
+    "other_weekdays_demand_met": 0.9488,
+    "other_weekdays_forecast_vs_expected": 0.9613
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9732,
+    "day1_weekday_forecast_vs_expected": 0.9438,
+    "other_weekdays_demand_met": 0.96,
+    "other_weekdays_forecast_vs_expected": 0.9659
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9712,
+    "day1_weekday_forecast_vs_expected": 0.9575,
+    "other_weekdays_demand_met": 0.961,
+    "other_weekdays_forecast_vs_expected": 0.9592
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9559,
+    "day1_weekday_forecast_vs_expected": 0.9651,
+    "other_weekdays_demand_met": 0.9569,
+    "other_weekdays_forecast_vs_expected": 0.9611
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9519,
+    "day1_weekday_forecast_vs_expected": 0.9755,
+    "other_weekdays_demand_met": 0.9577,
+    "other_weekdays_forecast_vs_expected": 0.9628
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9477,
+    "day1_weekday_forecast_vs_expected": 0.9564,
+    "other_weekdays_demand_met": 0.9593,
+    "other_weekdays_forecast_vs_expected": 0.9622
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9293,
+    "day1_weekday_forecast_vs_expected": 0.9472,
+    "other_weekdays_demand_met": 0.9629,
+    "other_weekdays_forecast_vs_expected": 0.9792
+   }
+  ],
+  "v2@0.505": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 1.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9106,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9011,
+    "day1_weekday_forecast_vs_expected": 1.0384,
+    "other_weekdays_demand_met": 0.8714,
+    "other_weekdays_forecast_vs_expected": 0.9035
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8639,
+    "day1_weekday_forecast_vs_expected": 0.9681,
+    "other_weekdays_demand_met": 0.8383,
+    "other_weekdays_forecast_vs_expected": 0.8889
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8843,
+    "day1_weekday_forecast_vs_expected": 0.9361,
+    "other_weekdays_demand_met": 0.8349,
+    "other_weekdays_forecast_vs_expected": 0.8782
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8636,
+    "day1_weekday_forecast_vs_expected": 0.9208,
+    "other_weekdays_demand_met": 0.8487,
+    "other_weekdays_forecast_vs_expected": 0.8674
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8529,
+    "day1_weekday_forecast_vs_expected": 0.8733,
+    "other_weekdays_demand_met": 0.8536,
+    "other_weekdays_forecast_vs_expected": 0.8509
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8519,
+    "day1_weekday_forecast_vs_expected": 0.8693,
+    "other_weekdays_demand_met": 0.8537,
+    "other_weekdays_forecast_vs_expected": 0.8439
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8692,
+    "day1_weekday_forecast_vs_expected": 0.8659,
+    "other_weekdays_demand_met": 0.8385,
+    "other_weekdays_forecast_vs_expected": 0.8387
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8775,
+    "day1_weekday_forecast_vs_expected": 0.8554,
+    "other_weekdays_demand_met": 0.8403,
+    "other_weekdays_forecast_vs_expected": 0.8398
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8395,
+    "day1_weekday_forecast_vs_expected": 0.8529,
+    "other_weekdays_demand_met": 0.8436,
+    "other_weekdays_forecast_vs_expected": 0.8414
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8338,
+    "day1_weekday_forecast_vs_expected": 0.8437,
+    "other_weekdays_demand_met": 0.8415,
+    "other_weekdays_forecast_vs_expected": 0.8405
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8637,
+    "day1_weekday_forecast_vs_expected": 0.835,
+    "other_weekdays_demand_met": 0.8361,
+    "other_weekdays_forecast_vs_expected": 0.842
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8034,
+    "day1_weekday_forecast_vs_expected": 0.8362,
+    "other_weekdays_demand_met": 0.8277,
+    "other_weekdays_forecast_vs_expected": 0.8433
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8621,
+    "day1_weekday_forecast_vs_expected": 0.8424,
+    "other_weekdays_demand_met": 0.8523,
+    "other_weekdays_forecast_vs_expected": 0.8451
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8602,
+    "day1_weekday_forecast_vs_expected": 0.8488,
+    "other_weekdays_demand_met": 0.8393,
+    "other_weekdays_forecast_vs_expected": 0.842
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8509,
+    "day1_weekday_forecast_vs_expected": 0.8558,
+    "other_weekdays_demand_met": 0.835,
+    "other_weekdays_forecast_vs_expected": 0.8423
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8557,
+    "day1_weekday_forecast_vs_expected": 0.8611,
+    "other_weekdays_demand_met": 0.8356,
+    "other_weekdays_forecast_vs_expected": 0.8439
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.837,
+    "day1_weekday_forecast_vs_expected": 0.8513,
+    "other_weekdays_demand_met": 0.8423,
+    "other_weekdays_forecast_vs_expected": 0.8433
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8126,
+    "day1_weekday_forecast_vs_expected": 0.8424,
+    "other_weekdays_demand_met": 0.8433,
+    "other_weekdays_forecast_vs_expected": 0.8543
+   }
+  ],
+  "v2@0.55": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 1.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9106,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9011,
+    "day1_weekday_forecast_vs_expected": 1.0384,
+    "other_weekdays_demand_met": 0.8714,
+    "other_weekdays_forecast_vs_expected": 0.9035
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8665,
+    "day1_weekday_forecast_vs_expected": 0.9681,
+    "other_weekdays_demand_met": 0.8455,
+    "other_weekdays_forecast_vs_expected": 0.8889
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8988,
+    "day1_weekday_forecast_vs_expected": 0.937,
+    "other_weekdays_demand_met": 0.8504,
+    "other_weekdays_forecast_vs_expected": 0.8806
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8819,
+    "day1_weekday_forecast_vs_expected": 0.925,
+    "other_weekdays_demand_met": 0.8637,
+    "other_weekdays_forecast_vs_expected": 0.8731
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8691,
+    "day1_weekday_forecast_vs_expected": 0.8821,
+    "other_weekdays_demand_met": 0.8642,
+    "other_weekdays_forecast_vs_expected": 0.8603
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8711,
+    "day1_weekday_forecast_vs_expected": 0.8822,
+    "other_weekdays_demand_met": 0.8638,
+    "other_weekdays_forecast_vs_expected": 0.8559
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8926,
+    "day1_weekday_forecast_vs_expected": 0.883,
+    "other_weekdays_demand_met": 0.8508,
+    "other_weekdays_forecast_vs_expected": 0.8514
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8891,
+    "day1_weekday_forecast_vs_expected": 0.8745,
+    "other_weekdays_demand_met": 0.8566,
+    "other_weekdays_forecast_vs_expected": 0.8517
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8502,
+    "day1_weekday_forecast_vs_expected": 0.8702,
+    "other_weekdays_demand_met": 0.8586,
+    "other_weekdays_forecast_vs_expected": 0.8537
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8557,
+    "day1_weekday_forecast_vs_expected": 0.8596,
+    "other_weekdays_demand_met": 0.8559,
+    "other_weekdays_forecast_vs_expected": 0.8539
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8812,
+    "day1_weekday_forecast_vs_expected": 0.8515,
+    "other_weekdays_demand_met": 0.8517,
+    "other_weekdays_forecast_vs_expected": 0.8565
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.814,
+    "day1_weekday_forecast_vs_expected": 0.8513,
+    "other_weekdays_demand_met": 0.8411,
+    "other_weekdays_forecast_vs_expected": 0.8586
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8716,
+    "day1_weekday_forecast_vs_expected": 0.8576,
+    "other_weekdays_demand_met": 0.8671,
+    "other_weekdays_forecast_vs_expected": 0.8599
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8784,
+    "day1_weekday_forecast_vs_expected": 0.8637,
+    "other_weekdays_demand_met": 0.8569,
+    "other_weekdays_forecast_vs_expected": 0.8566
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8593,
+    "day1_weekday_forecast_vs_expected": 0.8698,
+    "other_weekdays_demand_met": 0.8477,
+    "other_weekdays_forecast_vs_expected": 0.8577
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8632,
+    "day1_weekday_forecast_vs_expected": 0.8729,
+    "other_weekdays_demand_met": 0.8509,
+    "other_weekdays_forecast_vs_expected": 0.8586
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.845,
+    "day1_weekday_forecast_vs_expected": 0.8621,
+    "other_weekdays_demand_met": 0.8588,
+    "other_weekdays_forecast_vs_expected": 0.8585
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8166,
+    "day1_weekday_forecast_vs_expected": 0.8529,
+    "other_weekdays_demand_met": 0.866,
+    "other_weekdays_forecast_vs_expected": 0.8718
+   }
+  ],
+  "v2@0.7": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 1.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9613,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.915,
+    "day1_weekday_forecast_vs_expected": 1.0384,
+    "other_weekdays_demand_met": 0.897,
+    "other_weekdays_forecast_vs_expected": 0.9538
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.8968,
+    "day1_weekday_forecast_vs_expected": 0.975,
+    "other_weekdays_demand_met": 0.8928,
+    "other_weekdays_forecast_vs_expected": 0.9269
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9282,
+    "day1_weekday_forecast_vs_expected": 0.9518,
+    "other_weekdays_demand_met": 0.9089,
+    "other_weekdays_forecast_vs_expected": 0.9221
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9233,
+    "day1_weekday_forecast_vs_expected": 0.9434,
+    "other_weekdays_demand_met": 0.9171,
+    "other_weekdays_forecast_vs_expected": 0.9188
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9022,
+    "day1_weekday_forecast_vs_expected": 0.9106,
+    "other_weekdays_demand_met": 0.913,
+    "other_weekdays_forecast_vs_expected": 0.9066
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8986,
+    "day1_weekday_forecast_vs_expected": 0.9158,
+    "other_weekdays_demand_met": 0.9183,
+    "other_weekdays_forecast_vs_expected": 0.9079
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9415,
+    "day1_weekday_forecast_vs_expected": 0.9159,
+    "other_weekdays_demand_met": 0.9079,
+    "other_weekdays_forecast_vs_expected": 0.9047
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9413,
+    "day1_weekday_forecast_vs_expected": 0.9119,
+    "other_weekdays_demand_met": 0.9076,
+    "other_weekdays_forecast_vs_expected": 0.9046
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9075,
+    "day1_weekday_forecast_vs_expected": 0.9099,
+    "other_weekdays_demand_met": 0.9138,
+    "other_weekdays_forecast_vs_expected": 0.9063
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9015,
+    "day1_weekday_forecast_vs_expected": 0.9052,
+    "other_weekdays_demand_met": 0.9067,
+    "other_weekdays_forecast_vs_expected": 0.9081
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9122,
+    "day1_weekday_forecast_vs_expected": 0.9014,
+    "other_weekdays_demand_met": 0.9096,
+    "other_weekdays_forecast_vs_expected": 0.9101
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8693,
+    "day1_weekday_forecast_vs_expected": 0.8971,
+    "other_weekdays_demand_met": 0.8946,
+    "other_weekdays_forecast_vs_expected": 0.9126
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9172,
+    "day1_weekday_forecast_vs_expected": 0.9057,
+    "other_weekdays_demand_met": 0.9157,
+    "other_weekdays_forecast_vs_expected": 0.9147
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9129,
+    "day1_weekday_forecast_vs_expected": 0.9089,
+    "other_weekdays_demand_met": 0.9085,
+    "other_weekdays_forecast_vs_expected": 0.9095
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9064,
+    "day1_weekday_forecast_vs_expected": 0.9122,
+    "other_weekdays_demand_met": 0.9035,
+    "other_weekdays_forecast_vs_expected": 0.9109
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9078,
+    "day1_weekday_forecast_vs_expected": 0.9198,
+    "other_weekdays_demand_met": 0.9041,
+    "other_weekdays_forecast_vs_expected": 0.9114
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8984,
+    "day1_weekday_forecast_vs_expected": 0.9048,
+    "other_weekdays_demand_met": 0.9057,
+    "other_weekdays_forecast_vs_expected": 0.911
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.8812,
+    "day1_weekday_forecast_vs_expected": 0.8974,
+    "other_weekdays_demand_met": 0.9139,
+    "other_weekdays_forecast_vs_expected": 0.9256
+   }
+  ],
+  "v2@0.875": [
+   {
+    "week": 1,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 1.0,
+    "day1_weekday_forecast_vs_expected": null,
+    "other_weekdays_demand_met": 0.9791,
+    "other_weekdays_forecast_vs_expected": 0.9933
+   },
+   {
+    "week": 2,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.929,
+    "day1_weekday_forecast_vs_expected": 1.0384,
+    "other_weekdays_demand_met": 0.9223,
+    "other_weekdays_forecast_vs_expected": 0.9715
+   },
+   {
+    "week": 3,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9281,
+    "day1_weekday_forecast_vs_expected": 0.982,
+    "other_weekdays_demand_met": 0.936,
+    "other_weekdays_forecast_vs_expected": 0.9484
+   },
+   {
+    "week": 4,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9636,
+    "day1_weekday_forecast_vs_expected": 0.967,
+    "other_weekdays_demand_met": 0.9512,
+    "other_weekdays_forecast_vs_expected": 0.9512
+   },
+   {
+    "week": 5,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.9681,
+    "day1_weekday_forecast_vs_expected": 0.9636,
+    "other_weekdays_demand_met": 0.9643,
+    "other_weekdays_forecast_vs_expected": 0.9512
+   },
+   {
+    "week": 6,
+    "in_measurement": false,
+    "day1_weekday_demand_met": 0.945,
+    "day1_weekday_forecast_vs_expected": 0.9418,
+    "other_weekdays_demand_met": 0.9605,
+    "other_weekdays_forecast_vs_expected": 0.9462
+   },
+   {
+    "week": 7,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.95,
+    "day1_weekday_forecast_vs_expected": 0.9546,
+    "other_weekdays_demand_met": 0.9639,
+    "other_weekdays_forecast_vs_expected": 0.953
+   },
+   {
+    "week": 8,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9769,
+    "day1_weekday_forecast_vs_expected": 0.9596,
+    "other_weekdays_demand_met": 0.9567,
+    "other_weekdays_forecast_vs_expected": 0.9498
+   },
+   {
+    "week": 9,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9771,
+    "day1_weekday_forecast_vs_expected": 0.9553,
+    "other_weekdays_demand_met": 0.9559,
+    "other_weekdays_forecast_vs_expected": 0.9514
+   },
+   {
+    "week": 10,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.966,
+    "day1_weekday_forecast_vs_expected": 0.951,
+    "other_weekdays_demand_met": 0.9662,
+    "other_weekdays_forecast_vs_expected": 0.9536
+   },
+   {
+    "week": 11,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9586,
+    "day1_weekday_forecast_vs_expected": 0.9499,
+    "other_weekdays_demand_met": 0.9584,
+    "other_weekdays_forecast_vs_expected": 0.9567
+   },
+   {
+    "week": 12,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9581,
+    "day1_weekday_forecast_vs_expected": 0.9472,
+    "other_weekdays_demand_met": 0.9615,
+    "other_weekdays_forecast_vs_expected": 0.9604
+   },
+   {
+    "week": 13,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9373,
+    "day1_weekday_forecast_vs_expected": 0.9456,
+    "other_weekdays_demand_met": 0.9509,
+    "other_weekdays_forecast_vs_expected": 0.9638
+   },
+   {
+    "week": 14,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9758,
+    "day1_weekday_forecast_vs_expected": 0.964,
+    "other_weekdays_demand_met": 0.9608,
+    "other_weekdays_forecast_vs_expected": 0.9684
+   },
+   {
+    "week": 15,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9719,
+    "day1_weekday_forecast_vs_expected": 0.9672,
+    "other_weekdays_demand_met": 0.9624,
+    "other_weekdays_forecast_vs_expected": 0.961
+   },
+   {
+    "week": 16,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9567,
+    "day1_weekday_forecast_vs_expected": 0.971,
+    "other_weekdays_demand_met": 0.9584,
+    "other_weekdays_forecast_vs_expected": 0.963
+   },
+   {
+    "week": 17,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9519,
+    "day1_weekday_forecast_vs_expected": 0.9801,
+    "other_weekdays_demand_met": 0.9591,
+    "other_weekdays_forecast_vs_expected": 0.9643
+   },
+   {
+    "week": 18,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9477,
+    "day1_weekday_forecast_vs_expected": 0.9575,
+    "other_weekdays_demand_met": 0.9594,
+    "other_weekdays_forecast_vs_expected": 0.9635
+   },
+   {
+    "week": 19,
+    "in_measurement": true,
+    "day1_weekday_demand_met": 0.9293,
+    "day1_weekday_forecast_vs_expected": 0.9476,
+    "other_weekdays_demand_met": 0.9637,
+    "other_weekdays_forecast_vs_expected": 0.9806
+   }
+  ]
+ }
+}

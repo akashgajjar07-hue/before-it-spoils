@@ -1,0 +1,687 @@
+{
+ "provenance": "SIMULATED \u00b7 DEC-020 DIAGNOSTIC (not a frozen result). Calibration seeds 1-30, 3 stores, common random numbers across arms and alphas.",
+ "decision": "config/decisions/DEC-020.json",
+ "arms": {
+  "A_v1": {
+   "policy": "P0",
+   "safeguard": false,
+   "rows": [
+    {
+     "alpha": 0.3,
+     "demand_met": 0.6434208781902646,
+     "waste": 0.05833135344895858,
+     "profit_per_seed_3_stores": 14233.523333333334,
+     "no_order_days_per_run": 12.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -2036.813333333333,
+      "lo95": -2138.120764876497,
+      "hi95": -1935.5059017901692,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.35,
+     "demand_met": 0.6523791872857487,
+     "waste": 0.06302945519546126,
+     "profit_per_seed_3_stores": 14290.466666666667,
+     "no_order_days_per_run": 12.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -1979.8700000000003,
+      "lo95": -2087.8402913136833,
+      "hi95": -1871.8997086863174,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.4,
+     "demand_met": 0.6633829453924638,
+     "waste": 0.06995789553540947,
+     "profit_per_seed_3_stores": 14317.07,
+     "no_order_days_per_run": 12.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -1953.266666666667,
+      "lo95": -2052.232957942786,
+      "hi95": -1854.300375390548,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.45,
+     "demand_met": 0.6752119177166729,
+     "waste": 0.07707470414201184,
+     "profit_per_seed_3_stores": 14344.756666666666,
+     "no_order_days_per_run": 12.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -1925.5800000000004,
+      "lo95": -2024.9953578147388,
+      "hi95": -1826.164642185262,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.5,
+     "demand_met": 0.6810479408876058,
+     "waste": 0.08032151991231275,
+     "profit_per_seed_3_stores": 14362.826666666666,
+     "no_order_days_per_run": 12.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -1907.510000000001,
+      "lo95": -2014.2111101898577,
+      "hi95": -1800.8088898101441,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.505,
+     "demand_met": 0.8129225840839175,
+     "waste": 0.10214857757590247,
+     "profit_per_seed_3_stores": 16270.336666666666,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": null
+    },
+    {
+     "alpha": 0.55,
+     "demand_met": 0.8262558813423124,
+     "waste": 0.11150388408833029,
+     "profit_per_seed_3_stores": 16143.25,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -127.08666666666686,
+      "lo95": -182.68418937940567,
+      "hi95": -71.48914395392804,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.6,
+     "demand_met": 0.8421892797909096,
+     "waste": 0.1247497469351029,
+     "profit_per_seed_3_stores": 15871.34,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -398.9966666666666,
+      "lo95": -475.91940896614585,
+      "hi95": -322.0739243671874,
+      "n": 30
+     }
+    }
+   ],
+   "highest_profit_alpha": 0.505,
+   "highest_is_interior": true,
+   "vs_left_neighbour": {
+    "mean": 1907.510000000001,
+    "lo95": 1800.8088898101441,
+    "hi95": 2014.2111101898577,
+    "n": 30
+   },
+   "vs_right_neighbour": {
+    "mean": 127.08666666666686,
+    "lo95": 71.48914395392804,
+    "hi95": 182.68418937940567,
+    "n": 30
+   },
+   "meets_interior_maximum_rule": true
+  },
+  "B_v1_guard": {
+   "policy": "P0",
+   "safeguard": true,
+   "rows": [
+    {
+     "alpha": 0.3,
+     "demand_met": 0.7052605377149953,
+     "waste": 0.05071197057431079,
+     "profit_per_seed_3_stores": 15845.916666666666,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -709.4199999999997,
+      "lo95": -866.9073094642432,
+      "hi95": -551.9326905357563,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.35,
+     "demand_met": 0.7263589654789895,
+     "waste": 0.056302727784027,
+     "profit_per_seed_3_stores": 16135.663333333332,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -419.67333333333346,
+      "lo95": -561.3730227159958,
+      "hi95": -277.9736439506711,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.4,
+     "demand_met": 0.7473004672606405,
+     "waste": 0.0636551630619025,
+     "profit_per_seed_3_stores": 16348.063333333332,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -207.27333333333354,
+      "lo95": -319.9023985640208,
+      "hi95": -94.64426810264624,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.45,
+     "demand_met": 0.7623680671859654,
+     "waste": 0.07088732812345434,
+     "profit_per_seed_3_stores": 16420.02,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -135.31666666666635,
+      "lo95": -244.7987810143228,
+      "hi95": -25.834552319009916,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.5,
+     "demand_met": 0.7735639243400315,
+     "waste": 0.07538322230127417,
+     "profit_per_seed_3_stores": 16496.566666666666,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -58.76999999999977,
+      "lo95": -172.54040108308644,
+      "hi95": 55.0004010830869,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.505,
+     "demand_met": 0.8329712311384438,
+     "waste": 0.10490769007123128,
+     "profit_per_seed_3_stores": 16555.336666666666,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": null
+    },
+    {
+     "alpha": 0.55,
+     "demand_met": 0.8482931593799801,
+     "waste": 0.11509694899946375,
+     "profit_per_seed_3_stores": 16416.2,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -139.13666666666614,
+      "lo95": -198.22098003824618,
+      "hi95": -80.05235329508609,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.6,
+     "demand_met": 0.8660149729032118,
+     "waste": 0.1303355522347507,
+     "profit_per_seed_3_stores": 16061.966666666667,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 1.0,
+     "paired_vs_0505": {
+      "mean": -493.36999999999983,
+      "lo95": -577.2687576954769,
+      "hi95": -409.4712423045228,
+      "n": 30
+     }
+    }
+   ],
+   "highest_profit_alpha": 0.505,
+   "highest_is_interior": true,
+   "vs_left_neighbour": {
+    "mean": 58.76999999999977,
+    "lo95": -55.0004010830869,
+    "hi95": 172.54040108308644,
+    "n": 30
+   },
+   "vs_right_neighbour": {
+    "mean": 139.13666666666614,
+    "lo95": 80.05235329508609,
+    "hi95": 198.22098003824618,
+    "n": 30
+   },
+   "meets_interior_maximum_rule": false
+  },
+  "C_v2": {
+   "policy": "P0",
+   "safeguard": false,
+   "rows": [
+    {
+     "alpha": 0.3,
+     "demand_met": 0.7414130373023883,
+     "waste": 0.05822937072550435,
+     "profit_per_seed_3_stores": 16404.736666666668,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -117.4,
+      "lo95": -233.09636726414078,
+      "hi95": -1.7036327358592445,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.35,
+     "demand_met": 0.7539346484452153,
+     "waste": 0.0640366787585651,
+     "profit_per_seed_3_stores": 16479.85,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -42.286666666666434,
+      "lo95": -159.51376866028005,
+      "hi95": 74.94043532694717,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.4,
+     "demand_met": 0.7683014926907665,
+     "waste": 0.071099116781158,
+     "profit_per_seed_3_stores": 16540.15,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 18.013333333333502,
+      "lo95": -93.9603736376513,
+      "hi95": 129.9870403043183,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.45,
+     "demand_met": 0.7840076190270048,
+     "waste": 0.07933532439473852,
+     "profit_per_seed_3_stores": 16571.3,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 49.163333333333505,
+      "lo95": -57.46911066083113,
+      "hi95": 155.79577732749814,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.5,
+     "demand_met": 0.7909069510093317,
+     "waste": 0.08291764705882353,
+     "profit_per_seed_3_stores": 16580.7,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 58.56333333333332,
+      "lo95": -45.15677588921615,
+      "hi95": 162.2834425558828,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.505,
+     "demand_met": 0.8410880922941226,
+     "waste": 0.10944223221703384,
+     "profit_per_seed_3_stores": 16522.136666666665,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": null
+    },
+    {
+     "alpha": 0.55,
+     "demand_met": 0.8557850222266714,
+     "waste": 0.11999833069025957,
+     "profit_per_seed_3_stores": 16342.19,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -179.94666666666683,
+      "lo95": -246.14112696033482,
+      "hi95": -113.75220637299884,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.6,
+     "demand_met": 0.8724570550404355,
+     "waste": 0.13396089595530966,
+     "profit_per_seed_3_stores": 16010.71,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -511.42666666666634,
+      "lo95": -593.5977803157278,
+      "hi95": -429.2555530176048,
+      "n": 30
+     }
+    }
+   ],
+   "highest_profit_alpha": 0.5,
+   "highest_is_interior": true,
+   "vs_left_neighbour": {
+    "mean": 9.399999999999817,
+    "lo95": -30.372126150858183,
+    "hi95": 49.17212615085782,
+    "n": 30
+   },
+   "vs_right_neighbour": {
+    "mean": 58.56333333333332,
+    "lo95": -45.15677588921615,
+    "hi95": 162.2834425558828,
+    "n": 30
+   },
+   "meets_interior_maximum_rule": false
+  },
+  "D_v2_guard": {
+   "policy": "P0",
+   "safeguard": true,
+   "rows": [
+    {
+     "alpha": 0.3,
+     "demand_met": 0.7414130373023883,
+     "waste": 0.05822937072550435,
+     "profit_per_seed_3_stores": 16404.736666666668,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -117.4,
+      "lo95": -233.09636726414078,
+      "hi95": -1.7036327358592445,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.35,
+     "demand_met": 0.7539346484452153,
+     "waste": 0.0640366787585651,
+     "profit_per_seed_3_stores": 16479.85,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -42.286666666666434,
+      "lo95": -159.51376866028005,
+      "hi95": 74.94043532694717,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.4,
+     "demand_met": 0.7683014926907665,
+     "waste": 0.071099116781158,
+     "profit_per_seed_3_stores": 16540.15,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 18.013333333333502,
+      "lo95": -93.9603736376513,
+      "hi95": 129.9870403043183,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.45,
+     "demand_met": 0.7840076190270048,
+     "waste": 0.07933532439473852,
+     "profit_per_seed_3_stores": 16571.3,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 49.163333333333505,
+      "lo95": -57.46911066083113,
+      "hi95": 155.79577732749814,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.5,
+     "demand_met": 0.7909069510093317,
+     "waste": 0.08291764705882353,
+     "profit_per_seed_3_stores": 16580.7,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 58.56333333333332,
+      "lo95": -45.15677588921615,
+      "hi95": 162.2834425558828,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.505,
+     "demand_met": 0.8410880922941226,
+     "waste": 0.10944223221703384,
+     "profit_per_seed_3_stores": 16522.136666666665,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": null
+    },
+    {
+     "alpha": 0.55,
+     "demand_met": 0.8557850222266714,
+     "waste": 0.11999833069025957,
+     "profit_per_seed_3_stores": 16342.19,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -179.94666666666683,
+      "lo95": -246.14112696033482,
+      "hi95": -113.75220637299884,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.6,
+     "demand_met": 0.8724570550404355,
+     "waste": 0.13396089595530966,
+     "profit_per_seed_3_stores": 16010.71,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -511.42666666666634,
+      "lo95": -593.5977803157278,
+      "hi95": -429.2555530176048,
+      "n": 30
+     }
+    }
+   ],
+   "highest_profit_alpha": 0.5,
+   "highest_is_interior": true,
+   "vs_left_neighbour": {
+    "mean": 9.399999999999817,
+    "lo95": -30.372126150858183,
+    "hi95": 49.17212615085782,
+    "n": 30
+   },
+   "vs_right_neighbour": {
+    "mean": 58.56333333333332,
+    "lo95": -45.15677588921615,
+    "hi95": 162.2834425558828,
+    "n": 30
+   },
+   "meets_interior_maximum_rule": false
+  },
+  "E_P1_v1": {
+   "policy": "P1",
+   "safeguard": false,
+   "rows": [
+    {
+     "alpha": 0.3,
+     "demand_met": 0.8471026864104805,
+     "waste": 0.12253019814467084,
+     "profit_per_seed_3_stores": 16063.466666666667,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 1653.7099999999998,
+      "lo95": 1543.8425212793477,
+      "hi95": 1763.577478720652,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.35,
+     "demand_met": 0.8658715750227949,
+     "waste": 0.1358095701015338,
+     "profit_per_seed_3_stores": 15802.903333333332,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 1393.1466666666665,
+      "lo95": 1298.8112642688563,
+      "hi95": 1487.4820690644767,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.4,
+     "demand_met": 0.8810473997635287,
+     "waste": 0.14897553836504285,
+     "profit_per_seed_3_stores": 15438.626666666667,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 1028.8700000000001,
+      "lo95": 956.4640164634121,
+      "hi95": 1101.2759835365882,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.45,
+     "demand_met": 0.895270846128663,
+     "waste": 0.16235982077310585,
+     "profit_per_seed_3_stores": 15004.463333333335,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 594.7066666666667,
+      "lo95": 525.8827781109575,
+      "hi95": 663.5305552223759,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.5,
+     "demand_met": 0.9064748201438849,
+     "waste": 0.17595002090660894,
+     "profit_per_seed_3_stores": 14466.640000000001,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": 56.883333333333454,
+      "lo95": 36.26006819997098,
+      "hi95": 77.50659846669592,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.505,
+     "demand_met": 0.9077599898268673,
+     "waste": 0.17737158268971437,
+     "profit_per_seed_3_stores": 14409.756666666666,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": null
+    },
+    {
+     "alpha": 0.55,
+     "demand_met": 0.9174650501486739,
+     "waste": 0.18882376862904576,
+     "profit_per_seed_3_stores": 13923.66,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -486.09666666666686,
+      "lo95": -526.8077264849786,
+      "hi95": -445.3856068483551,
+      "n": 30
+     }
+    },
+    {
+     "alpha": 0.6,
+     "demand_met": 0.9274514949905439,
+     "waste": 0.20244997673336435,
+     "profit_per_seed_3_stores": 13281.036666666665,
+     "no_order_days_per_run": 0.0,
+     "safeguard_fired_decisions_per_run": 0.0,
+     "paired_vs_0505": {
+      "mean": -1128.7200000000003,
+      "lo95": -1205.9703144442153,
+      "hi95": -1051.4696855557852,
+      "n": 30
+     }
+    }
+   ],
+   "highest_profit_alpha": 0.3,
+   "highest_is_interior": false,
+   "vs_left_neighbour": null,
+   "vs_right_neighbour": null,
+   "meets_interior_maximum_rule": false
+  }
+ },
+ "reproduces_published_v1": [
+  {
+   "alpha": 0.5,
+   "published_fill": 0.6810479408876058,
+   "rerun_fill": 0.6810479408876058,
+   "published_profit": 14362.826666666668,
+   "rerun_profit": 14362.826666666666
+  },
+  {
+   "alpha": 0.55,
+   "published_fill": 0.8262558813423124,
+   "rerun_fill": 0.8262558813423124,
+   "published_profit": 16143.25,
+   "rerun_profit": 16143.25
+  },
+  {
+   "alpha": 0.6,
+   "published_fill": 0.8421892797909096,
+   "rerun_fill": 0.8421892797909096,
+   "published_profit": 15871.340000000002,
+   "rerun_profit": 15871.34
+  }
+ ],
+ "confirmation": {
+  "A_v1": {
+   "alpha": 0.505,
+   "holdout": {
+    "alpha": 0.505,
+    "demand_met": 0.8100183846636061,
+    "waste": 0.10462376965415852,
+    "profit_per_seed_3_stores": 16125.063999999998,
+    "no_order_days_per_run": 0.0,
+    "safeguard_fired_decisions_per_run": 0.0
+   },
+   "holdout_0505": {
+    "alpha": 0.505,
+    "demand_met": 0.8100183846636061,
+    "waste": 0.10462376965415852,
+    "profit_per_seed_3_stores": 16125.063999999998,
+    "no_order_days_per_run": 0.0,
+    "safeguard_fired_decisions_per_run": 0.0
+   },
+   "paired_vs_0505": {
+    "mean": 0.0,
+    "lo95": 0.0,
+    "hi95": 0.0,
+    "n": 100
+   }
+  }
+ },
+ "cpu_seconds": 184.3
+}

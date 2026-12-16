@@ -1,0 +1,72 @@
+{
+ "provenance": "SIMULATED \u00b7 holdout 100 seeds, 3 stores, primary target 95%; pooled over seeds (point estimates only)",
+ "rows": [
+  {
+   "sku": "bagged_salad_150g",
+   "waste_P0": 0.008136450201699999,
+   "waste_P2b": 0.008136450201699999,
+   "waste_P1": 0.00832579598227519,
+   "fill_P0": 0.9515966193904498,
+   "fill_P2b": 0.9515966193904498,
+   "fill_P3": 0.9517861945217195,
+   "profit_diff_P3_minus_P2b_aed_total": -264.88949999958277
+  },
+  {
+   "sku": "daily_bread",
+   "waste_P0": 0.24355956795099146,
+   "waste_P2b": 0.04037632506518862,
+   "waste_P1": 0.24478560765944304,
+   "fill_P0": 0.9513069979312185,
+   "fill_P2b": 0.5939178958926861,
+   "fill_P3": 0.8576157678293527,
+   "profit_diff_P3_minus_P2b_aed_total": 226324.19999999995
+  },
+  {
+   "sku": "milk_1l",
+   "waste_P0": 0.0,
+   "waste_P2b": 0.0,
+   "waste_P1": 0.0,
+   "fill_P0": 0.9464589435743529,
+   "fill_P2b": 0.9464589435743529,
+   "fill_P3": 0.9474149793591508,
+   "profit_diff_P3_minus_P2b_aed_total": 2957.1104000001214
+  },
+  {
+   "sku": "strawberries_250g",
+   "waste_P0": 0.017122965825492355,
+   "waste_P2b": 0.017122965825492355,
+   "waste_P1": 0.01804923245435801,
+   "fill_P0": 0.9503474101595123,
+   "fill_P2b": 0.9503474101595123,
+   "fill_P3": 0.9511495027026232,
+   "profit_diff_P3_minus_P2b_aed_total": -3266.4555000001565
+  },
+  {
+   "sku": "tomatoes_kg",
+   "waste_P0": 1.8208316800434572e-05,
+   "waste_P2b": 1.8208316800434572e-05,
+   "waste_P1": 2.1257890093671376e-05,
+   "fill_P0": 0.9541514615208118,
+   "fill_P2b": 0.9541514615208118,
+   "fill_P3": 0.9534090460692171,
+   "profit_diff_P3_minus_P2b_aed_total": -2840.472800000105
+  },
+  {
+   "sku": "yoghurt_500g",
+   "waste_P0": 0.0,
+   "waste_P2b": 0.0,
+   "waste_P1": 0.0,
+   "fill_P0": 0.9528497470708794,
+   "fill_P2b": 0.9528497470708794,
+   "fill_P3": 0.9516987851565099,
+   "profit_diff_P3_minus_P2b_aed_total": -1772.1091000000015
+  }
+ ],
+ "H2_pooled_waste_diff_pp": -4.913222782948455,
+ "H2_pooled_waste_diff_without_bread_pp": 0.0,
+ "H4_pooled_waste_diff_pp": 0.04809605613666987,
+ "H4_pooled_waste_diff_without_bread_pp": 0.016638763204166296,
+ "H6_profit_diff_total_aed": 221137.38350000023,
+ "H6_profit_diff_bread_aed": 226324.19999999995,
+ "H6_bread_share": 1.02345517712974
+}

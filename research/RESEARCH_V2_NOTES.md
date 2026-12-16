@@ -58,3 +58,42 @@ The text above is kept as written on 16 December. Two of its bread statements ha
 - **Held-out check (separate experiment, never mixed with the sweep):** aiming for 90% instead of 95% earned +33.8% (AED 14,716 at 90.0% met vs AED 10,997 at 95.1%).
 
 No simulation was rerun for this reconciliation; every figure comes from outputs that already existed.
+
+## December diagnostics (16 Dec, final transformation; all SIMULATED, read-only, frozen v1 outputs untouched)
+
+Scripts in `tools/`, outputs in `outputs/research_v2_diagnostic/`. None of them changes the model code; each wraps
+functions locally for the duration of the script.
+
+### Why the 0.50 setting collapses (`trace_alpha_050.py`, `pack_lock_check.py`) - CONFIRMED
+1. v1 opens every store with no stock, so day 1 sells nothing. Day 1's weekday therefore has a recorded sale of 0.
+2. The forecast is the day-of-week mean of recorded (censored) sales. From day 8 the first data-based forecast for
+   that weekday is 0 in all 90 runs (30 seeds x 3 stores).
+3. At alpha = 0.50, z = 0, so the order-up-to level is ceil(0) = 0 and no order is placed. The weekday sells 0 again,
+   and the forecast stays 0 for the whole run (13 zero-order days per run in the measurement window).
+4. At alpha = 0.505, z > 0 gives a level of 1, which rounds up to one case of 10. The weekday escapes.
+5. A second, smaller effect: with z <= 0 the order often equals the censored forecast exactly, there is no rounding
+   headroom, and the store sells out (pack-lock decisions 25.3% at 0.50 vs 7.9% at 0.505 in v1; 24.7% vs 7.3% in v2).
+   This is why v2, which has opening stock, still jumps from 79.1% to 84.1% demand met between 0.50 and 0.505.
+
+Demand met for bread at 0.500 vs 0.505 (calibration seeds, v1): 68.1% vs 81.3%.
+
+### Path dependence (`path_dependence.py`) - CONFIRMED
+Day-1 weekday demand met at alpha 0.505, v1: week 1 0%, week 7 45.3%, week 19 75.2% (other weekdays 84.3%).
+v2 (DEC-019 option B): 100%, 85.2%, 81.3%. The lag outlasts the 42-day warm-up at low settings and fades at higher
+ones (alpha 0.875: v1 and v2 both 92.9% by week 19). v2 reproduces exactly (`bread_curve_v2.json` = DEC-020 arm C).
+
+### DEC-020 bounded bread test below 0.50 (`dec020_bread_low_alpha.py`, plan frozen in DEC-020.json before running)
+184 CPU-seconds, inside the 5-minute budget. Arm A reproduces the published v1 curve exactly.
+Result: **no interior profit maximum established** in any P0 arm. With the zero-forecast defect removed (guard or v2
+opening stock), profit is roughly flat from about 0.35-0.40 to 0.505 (about 75-84% demand met); differences between
+neighbouring settings are inside their paired 95% intervals. P1 profit keeps rising toward the lowest setting tested
+(boundary) and stays below P0's plateau. The earlier conclusion "no stable optimum" stands.
+Flaw in the frozen confirmation rule, reported not fixed: for arm A the best point (0.505) counted as "interior"
+only because its left neighbour is the defective 0.50 setting, so the rule triggered a holdout "confirmation" that
+compared 0.505 with itself (difference 0). That holdout run carries no information and is not used.
+
+### Where the hypothesis effects come from (`hypothesis_by_product.py`)
+H2 waste difference (P2b - P0) -4.91 pp pooled, 0.00 pp without bread: it is a bread-only effect, bought with bread
+availability falling to 59.4%. H6 profit difference (P3 - P2b) is 102% bread; the other five products are slightly
+negative. H4 is an increase in waste of +0.048 pp (+0.017 pp without bread), statistically detectable, below the
+0.5 pp practical threshold.

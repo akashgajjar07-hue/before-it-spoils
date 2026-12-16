@@ -1,0 +1,41 @@
+{
+ "id": "DEC-020",
+ "title": "Bounded bread diagnostic below the tested safety range (alpha 0.30 to 0.60)",
+ "authorised": "Akash Gajjar's implementation brief of 2026-12-16 (section 6) authorises this diagnostic on the private candidate only. It is not a frozen result and does not change any published v1 number, chart or hypothesis test.",
+ "research_question": "For policy P0 on daily bread, does modelled profit have a genuine interior maximum below the lowest reliable tested setting (alpha 0.505), and how much of the lower boundary is caused by the zero-forecast defect rather than by the ordering rule itself?",
+ "mechanism_being_tested": "Confirmed by tools/trace_alpha_050.py (2026-12-16): in v1 every run starts with an empty store, so the weekday of day 1 records zero sales. From day 8 the planner's weekday forecast for that weekday is 0. With alpha 0.500, z = 0 and S = ceil(0 + 0) = 0, so nothing is ordered, sales stay 0 and the forecast stays 0 for the whole run (13 zero-order days in each 91-day window, all 90 runs). Any alpha above 0.5 gives S = ceil(small positive) = 1, which rounds up to one case pack and lets that weekday recover. Below 0.5, z is negative and the same absorbing zero applies.",
+ "arms": {
+  "A_v1": "Frozen v1 model as published: empty store on day 1, no safeguard.",
+  "B_v1_guard": "v1 plus the zero-forecast safeguard below.",
+  "C_v2": "DEC-019 option B opening stock (one review-plus-lead cycle of stock on day 1), no safeguard. DEC-019 remains PROPOSED.",
+  "D_v2_guard": "DEC-019 option B plus the safeguard.",
+  "E_P1_v1": "Existing frozen policy P1 (forecasts from the planner's censoring-corrected M2-v2 demand estimates instead of recorded sales), v1 start, no safeguard. Shows whether correcting censored demand helps as stockouts become more frequent."
+ },
+ "safeguard": {
+  "rule": "If, after the minimum history, the weekday mean forecast for a target weekday is exactly 0 while the trailing 28-day mean of the same input series is positive, that weekday's forecast is replaced by the trailing 28-day mean.",
+  "information_used": "Only the planner's own input series for days up to and including the decision day (recorded sales for P0). No latent demand, no future demand, no evaluation data.",
+  "implementation": "Script-local wrapper around the forecast function in tools/dec020_bread_low_alpha.py. The model source code is not changed; with the safeguard off, results equal the frozen model exactly (checked in the script).",
+  "tested_independently": "tests/test_dec020_guard.py checks the safeguard on hand-built inputs, including that it never fires when the weekday mean is positive or when all history is zero."
+ },
+ "grid": [0.30, 0.35, 0.40, 0.45, 0.50, 0.505, 0.55, 0.60],
+ "grid_note": "0.505 to 0.60 overlap the published v1 curve so the new runs can be checked against it.",
+ "seeds": {
+  "curve": "calibration seeds (30), 3 stores, as in the published v1 bread curve; common random numbers across all arms and alphas",
+  "confirmation": "holdout seeds (100), 3 stores; used only under the confirmation rule"
+ },
+ "evaluation_rules": {
+  "metrics": "demand met = sold / latent demand; waste = wasted / (opening sellable + received); profit = contribution in AED per 91-day window summed over 3 stores, mean per seed; zero-order days per run",
+  "uncertainty": "paired differences per seed against the same arm at alpha 0.505, mean and 95% t-interval over 30 seeds",
+  "interior_maximum_rule": "An interior maximum is reported only if, within one arm, the highest mean profit occurs at a grid point strictly inside 0.30-0.60 AND its paired 95% interval against both neighbouring grid points excludes zero. Otherwise the curve is reported as flat or still rising at the boundary.",
+  "confirmation_rule": "Only if an arm meets the interior-maximum rule on calibration seeds: run that arm at its best alpha and at 0.505 on the 100 holdout seeds and report the paired difference. Run once; no further alphas are added after seeing results."
+ },
+ "compute_budget": "About 2,900 calibration runs plus at most 600 holdout runs (roughly 5 CPU-minutes). Stop and report if it exceeds 30 CPU-minutes.",
+ "p0_p1_definitions_checked": "P0: order-up-to S = ceil(mu*prot + z*sigma_RL), mu and sigma from the day-of-week mean over the trailing 28 days of recorded (censored) sales, prot = R + E[L] - 1 (DEC-017 B), z = NORMSINV(alpha). P1: identical, but the series is the planner's M2-v2 estimate of demand (config/policies_frozen_v1.json; src/before_it_spoils/experiments/simulate.py lines 226-238).",
+ "outputs": "outputs/research_v2_diagnostic/dec020_bread_low_alpha.json",
+ "status": "AUTHORISED_DIAGNOSTIC",
+ "frozen_on": "2026-12-16T12:55:00Z",
+ "version": 1,
+ "blocks": [],
+ "options": {},
+ "proposed_option": null
+}

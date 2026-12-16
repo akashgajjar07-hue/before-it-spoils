@@ -1,0 +1,438 @@
+{
+ "provenance": "SIMULATED \u00b7 v1 frozen model, P0 daily_bread, calibration seeds, 3 stores; read-only trace",
+ "mechanism_checked": "censored-sales weekday forecast reaching zero; S = ceil(mu*prot + z*sigma_RL) with z = 0 at alpha 0.5",
+ "summary": {
+  "0.5": {
+   "demand_met": 0.6810479408876058,
+   "mean_zero_order_days_per_run_in_window": 13.0,
+   "runs_with_a_zero_forecast_after_prior": 90,
+   "runs": 90,
+   "first_zero_forecast_day_counts": {
+    "8": 90
+   }
+  },
+  "0.505": {
+   "demand_met": 0.8129225840839175,
+   "mean_zero_order_days_per_run_in_window": 0.0,
+   "runs_with_a_zero_forecast_after_prior": 90,
+   "runs": 90,
+   "first_zero_forecast_day_counts": {
+    "8": 90
+   }
+  }
+ },
+ "example_run": {
+  "store": "S1",
+  "seed": 1,
+  "alpha": 0.5,
+  "first_zero_forecast_day": 8,
+  "first_16_forecasts": [
+   {
+    "day": 2,
+    "weekday": 1,
+    "forecast": 45.0,
+    "used_prior": true
+   },
+   {
+    "day": 3,
+    "weekday": 2,
+    "forecast": 45.0,
+    "used_prior": true
+   },
+   {
+    "day": 4,
+    "weekday": 3,
+    "forecast": 45.0,
+    "used_prior": true
+   },
+   {
+    "day": 5,
+    "weekday": 4,
+    "forecast": 45.0,
+    "used_prior": true
+   },
+   {
+    "day": 6,
+    "weekday": 5,
+    "forecast": 45.0,
+    "used_prior": true
+   },
+   {
+    "day": 7,
+    "weekday": 6,
+    "forecast": 45.0,
+    "used_prior": true
+   },
+   {
+    "day": 8,
+    "weekday": 0,
+    "forecast": 0.0,
+    "used_prior": false
+   },
+   {
+    "day": 9,
+    "weekday": 1,
+    "forecast": 49.0,
+    "used_prior": false
+   },
+   {
+    "day": 10,
+    "weekday": 2,
+    "forecast": 48.0,
+    "used_prior": false
+   },
+   {
+    "day": 11,
+    "weekday": 3,
+    "forecast": 48.0,
+    "used_prior": false
+   },
+   {
+    "day": 12,
+    "weekday": 4,
+    "forecast": 40.0,
+    "used_prior": false
+   },
+   {
+    "day": 13,
+    "weekday": 5,
+    "forecast": 38.0,
+    "used_prior": false
+   },
+   {
+    "day": 14,
+    "weekday": 6,
+    "forecast": 41.0,
+    "used_prior": false
+   },
+   {
+    "day": 15,
+    "weekday": 0,
+    "forecast": 0.0,
+    "used_prior": false
+   },
+   {
+    "day": 16,
+    "weekday": 1,
+    "forecast": 45.0,
+    "used_prior": false
+   },
+   {
+    "day": 17,
+    "weekday": 2,
+    "forecast": 46.0,
+    "used_prior": false
+   }
+  ],
+  "window_rows": [
+   {
+    "decision_day": 36,
+    "for_day": 37,
+    "weekday_of_for_day": 1,
+    "forecast_for_day": 41.25,
+    "order_up_to_S": 42,
+    "order": 50,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 55,
+    "sold_that_day": 50
+   },
+   {
+    "decision_day": 37,
+    "for_day": 38,
+    "weekday_of_for_day": 2,
+    "forecast_for_day": 38.25,
+    "order_up_to_S": 39,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 35,
+    "sold_that_day": 35
+   },
+   {
+    "decision_day": 38,
+    "for_day": 39,
+    "weekday_of_for_day": 3,
+    "forecast_for_day": 34.75,
+    "order_up_to_S": 35,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 49,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 39,
+    "for_day": 40,
+    "weekday_of_for_day": 4,
+    "forecast_for_day": 40.0,
+    "order_up_to_S": 40,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 40,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 40,
+    "for_day": 41,
+    "weekday_of_for_day": 5,
+    "forecast_for_day": 38.25,
+    "order_up_to_S": 39,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 51,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 41,
+    "for_day": 42,
+    "weekday_of_for_day": 6,
+    "forecast_for_day": 38.5,
+    "order_up_to_S": 39,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 41,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 42,
+    "for_day": 43,
+    "weekday_of_for_day": 0,
+    "forecast_for_day": 0.0,
+    "order_up_to_S": 0,
+    "order": 0,
+    "reason": "NO_NEED",
+    "latent_demand_that_day": 44,
+    "sold_that_day": 0
+   },
+   {
+    "decision_day": 43,
+    "for_day": 44,
+    "weekday_of_for_day": 1,
+    "forecast_for_day": 43.5,
+    "order_up_to_S": 44,
+    "order": 50,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 65,
+    "sold_that_day": 50
+   },
+   {
+    "decision_day": 44,
+    "for_day": 45,
+    "weekday_of_for_day": 2,
+    "forecast_for_day": 36.0,
+    "order_up_to_S": 36,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 52,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 45,
+    "for_day": 46,
+    "weekday_of_for_day": 3,
+    "forecast_for_day": 37.25,
+    "order_up_to_S": 38,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 51,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 46,
+    "for_day": 47,
+    "weekday_of_for_day": 4,
+    "forecast_for_day": 40.0,
+    "order_up_to_S": 40,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 28,
+    "sold_that_day": 28
+   },
+   {
+    "decision_day": 47,
+    "for_day": 48,
+    "weekday_of_for_day": 5,
+    "forecast_for_day": 38.25,
+    "order_up_to_S": 39,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 45,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 48,
+    "for_day": 49,
+    "weekday_of_for_day": 6,
+    "forecast_for_day": 36.0,
+    "order_up_to_S": 36,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 62,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 49,
+    "for_day": 50,
+    "weekday_of_for_day": 0,
+    "forecast_for_day": 0.0,
+    "order_up_to_S": 0,
+    "order": 0,
+    "reason": "NO_NEED",
+    "latent_demand_that_day": 39,
+    "sold_that_day": 0
+   },
+   {
+    "decision_day": 50,
+    "for_day": 51,
+    "weekday_of_for_day": 1,
+    "forecast_for_day": 48.0,
+    "order_up_to_S": 48,
+    "order": 50,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 54,
+    "sold_that_day": 50
+   },
+   {
+    "decision_day": 51,
+    "for_day": 52,
+    "weekday_of_for_day": 2,
+    "forecast_for_day": 35.0,
+    "order_up_to_S": 35,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 33,
+    "sold_that_day": 33
+   },
+   {
+    "decision_day": 52,
+    "for_day": 53,
+    "weekday_of_for_day": 3,
+    "forecast_for_day": 39.5,
+    "order_up_to_S": 40,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 34,
+    "sold_that_day": 34
+   },
+   {
+    "decision_day": 53,
+    "for_day": 54,
+    "weekday_of_for_day": 4,
+    "forecast_for_day": 37.0,
+    "order_up_to_S": 37,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 32,
+    "sold_that_day": 32
+   },
+   {
+    "decision_day": 54,
+    "for_day": 55,
+    "weekday_of_for_day": 5,
+    "forecast_for_day": 38.25,
+    "order_up_to_S": 39,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 39,
+    "sold_that_day": 39
+   },
+   {
+    "decision_day": 55,
+    "for_day": 56,
+    "weekday_of_for_day": 6,
+    "forecast_for_day": 40.0,
+    "order_up_to_S": 40,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 63,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 56,
+    "for_day": 57,
+    "weekday_of_for_day": 0,
+    "forecast_for_day": 0.0,
+    "order_up_to_S": 0,
+    "order": 0,
+    "reason": "NO_NEED",
+    "latent_demand_that_day": 52,
+    "sold_that_day": 0
+   },
+   {
+    "decision_day": 57,
+    "for_day": 58,
+    "weekday_of_for_day": 1,
+    "forecast_for_day": 50.0,
+    "order_up_to_S": 50,
+    "order": 50,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 34,
+    "sold_that_day": 34
+   },
+   {
+    "decision_day": 58,
+    "for_day": 59,
+    "weekday_of_for_day": 2,
+    "forecast_for_day": 36.5,
+    "order_up_to_S": 37,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 55,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 59,
+    "for_day": 60,
+    "weekday_of_for_day": 3,
+    "forecast_for_day": 38.0,
+    "order_up_to_S": 38,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 32,
+    "sold_that_day": 32
+   },
+   {
+    "decision_day": 60,
+    "for_day": 61,
+    "weekday_of_for_day": 4,
+    "forecast_for_day": 35.0,
+    "order_up_to_S": 35,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 42,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 61,
+    "for_day": 62,
+    "weekday_of_for_day": 5,
+    "forecast_for_day": 39.75,
+    "order_up_to_S": 40,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 58,
+    "sold_that_day": 40
+   },
+   {
+    "decision_day": 62,
+    "for_day": 63,
+    "weekday_of_for_day": 6,
+    "forecast_for_day": 40.0,
+    "order_up_to_S": 40,
+    "order": 40,
+    "reason": "PACK_ROUND_UP",
+    "latent_demand_that_day": 34,
+    "sold_that_day": 34
+   },
+   {
+    "decision_day": 63,
+    "for_day": 64,
+    "weekday_of_for_day": 0,
+    "forecast_for_day": 0.0,
+    "order_up_to_S": 0,
+    "order": 0,
+    "reason": "NO_NEED",
+    "latent_demand_that_day": 60,
+    "sold_that_day": 0
+   }
+  ]
+ }
+}
