@@ -123,7 +123,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <h2>Every extra point of bread availability costs more waste than the last</h2>
  <p class="lede">The same ordering rule, run at different availability targets. Waste climbs steeply above about 85%, and profit peaks before it. A smarter "age-aware" rule landed on the same waste curve: it cut waste by selling less bread, not by ordering better.</p>
  <div class="charts">
-  <div class="chart"><h3>Bread thrown away</h3><p>Share of loaves delivered, by availability</p><svg class="c" id="cWaste" role="img" aria-label="Bread waste rises from 8 percent at 68 percent availability to 32 percent at 98 percent availability"></svg></div>
+  <div class="chart"><h3>Bread thrown away</h3><p>Share of loaves delivered, by availability</p><svg class="c" id="cWaste" role="img" aria-label="Bread waste rises from 11 percent at 83 percent availability to 32 percent at 98 percent availability"></svg></div>
   <div class="chart"><h3>Bread profit</h3><p>AED per 91 days, three stores, by availability</p><svg class="c" id="cProfit" role="img" aria-label="Bread profit peaks at about 16,100 dirhams at 83 percent availability and falls to about 5,100 at 98 percent"></svg></div>
  </div>
  <p class="small">Simulated. Model v1, as published: every run starts with an empty store. Curve: standard rule, 30 calibration runs; marked policies: 100 holdout runs. Bread sells for AED 5, costs AED 3 and costs AED 0.30 to dispose of (assumed). The model doesn't count shoppers who stop coming after finding an empty shelf, so the profit peak is an upper bound.</p>
@@ -136,11 +136,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="ctrl">
    <label for="target">Bread availability target</label>
    <output id="tOut" for="target">95%</output>
-   <input type="range" id="target" min="0" max="9" step="1" value="7" aria-describedby="tSay">
-   <div class="ticks"><span>68%</span><span>98%</span></div>
+   <input type="range" id="target" min="0" max="8" step="1" value="6" aria-describedby="tSay">
+   <div class="ticks"><span>83%</span><span>98%</span></div>
    <div class="presets" role="group" aria-label="Presets">
-    <button type="button" data-i="7">Study setting, 95%</button>
-    <button type="button" data-i="1">Best profit, 83%</button>
+    <button type="button" data-i="6">Study setting, 95%</button>
+    <button type="button" data-i="0">Best profit, 83%</button>
    </div>
    <div class="out">
     <div class="w"><strong id="oW">24</strong><span>loaves binned per 100 delivered</span></div>
@@ -162,7 +162,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 {
-const pts=[[0.681,0.080,14363],[0.826,0.112,16143],[0.842,0.125,15871],[0.867,0.143,15505],[0.890,0.161,14986],[0.910,0.181,14259],[0.927,0.206,13080],[0.945,0.237,11376],[0.963,0.274,8962],[0.979,0.324,5055]];
+const pts=[[0.826,0.112,16143],[0.842,0.125,15871],[0.867,0.143,15505],[0.890,0.161,14986],[0.910,0.181,14259],[0.927,0.206,13080],[0.945,0.237,11376],[0.963,0.274,8962],[0.979,0.324,5055]];
 const prods=[["Bread",.2436],["Strawberries",.0171],["Bagged salad",.0081],["Milk",0],["Yoghurt",0],["Tomatoes",0]];
 const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
 const loaves=(el,binned)=>{el.innerHTML=Array.from({length:20},(_,i)=>`<div class="loaf${i>=20-binned?' bin':''}"></div>`).join('')};
@@ -170,7 +170,7 @@ loaves(document.getElementById('heroShelf'),5);
 document.getElementById('bars').innerHTML=prods.map(([n,w])=>`<div class="bar${w>.1?' hot':''}"><span>${n}</span><div class="t"><div class="f" style="width:${Math.max(w/.25*100,w?1.5:0)}%"></div></div><b>${w?pct(w,1):'0%'}</b></div>`).join('');
 
 const NS='http://www.w3.org/2000/svg';
-let sel=7;
+let sel=6;
 function chart(svg,yi,fmt,ymax,ticks,extra){
  const W=svg.clientWidth,H=280,l=46,r=12,t=14,b=34;
  const x=v=>l+(v-.55)/(1-.55)*(W-l-r), y=v=>t+(1-v/ymax)*(H-t-b);
@@ -186,9 +186,9 @@ function draw(){
  chart(document.getElementById('cWaste'),1,v=>pct(v),.35,[0,.1,.2,.3],(x,y)=>
   `<rect x="${x(.858)-6}" y="${y(.131)-6}" width="12" height="12" fill="none" stroke="var(--ink)" stroke-width="2" transform="rotate(45 ${x(.858)} ${y(.131)})"/><text class="lab" x="${x(.858)-12}" y="${y(.131)-14}" text-anchor="end">Age-aware rule (P3)</text>`+
   `<rect x="${x(.594)-6}" y="${y(.040)-6}" width="12" height="12" fill="none" stroke="var(--ink)" stroke-width="2" transform="rotate(45 ${x(.594)} ${y(.040)})"/><text class="lab" x="${x(.594)}" y="${y(.040)-14}" text-anchor="start">Freshness cap</text>`+
-  `<text class="lab" x="${x(pts[7][0])-10}" y="${y(pts[7][1])-12}" text-anchor="end">Study setting</text>`);
+  `<text class="lab" x="${x(pts[6][0])-10}" y="${y(pts[6][1])-12}" text-anchor="end">Study setting</text>`);
  chart(document.getElementById('cProfit'),2,v=>(v/1000)+'k',18000,[0,6000,12000,18000],(x,y)=>
-  `<text class="lab" x="${x(pts[1][0])}" y="${y(pts[1][2])-14}" text-anchor="middle">Peak</text><text class="lab" x="${x(pts[7][0])-10}" y="${y(pts[7][2])+22}" text-anchor="end">Study setting</text>`);
+  `<text class="lab" x="${x(pts[0][0])}" y="${y(pts[0][2])-14}" text-anchor="middle">Peak</text><text class="lab" x="${x(pts[6][0])-10}" y="${y(pts[6][2])+22}" text-anchor="end">Study setting</text>`);
 }
 const ro=new ResizeObserver(draw);ro.observe(document.getElementById('cWaste'));ro.observe(document.getElementById('cProfit'));
 
@@ -204,9 +204,9 @@ function upd(){
  loaves(shelf,binned);
  shop.innerHTML=Array.from({length:20},(_,i)=>`<i class="${i>=20-Math.round((1-f)*20)?'no':''}"></i>`).join('');
  document.getElementById('pTitle').textContent=`20 loaves delivered: ${binned} binned · 20 shoppers: ${Math.round((1-f)*20)} leave without bread`;
- const d=Math.round((c/pts[7][2]-1)*100),bw=Math.round(pts[7][1]*100);
- document.getElementById('tSay').textContent= sel==7?'This is where the study set every product. It keeps shelves full, but a quarter of the bread is thrown away.'
-  : `Compared with 95%, profit is ${d>=0?d+'% higher':(-d)+'% lower'} and ${Math.abs(Math.round(w*100)-bw)} ${Math.round(w*100)<bw?'fewer':'more'} loaves per 100 are binned${f<pts[7][0]?', but more shoppers find the shelf empty':''}.`;
+ const d=Math.round((c/pts[6][2]-1)*100),bw=Math.round(pts[6][1]*100);
+ document.getElementById('tSay').textContent= sel==6?'This is where the study set every product. It keeps shelves full, but a quarter of the bread is thrown away.'
+  : `Compared with 95%, profit is ${d>=0?d+'% higher':(-d)+'% lower'} and ${Math.abs(Math.round(w*100)-bw)} ${Math.round(w*100)<bw?'fewer':'more'} loaves per 100 are binned${f<pts[6][0]?', but more shoppers find the shelf empty':''}.`;
  document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i==sel));
  draw();
 }
