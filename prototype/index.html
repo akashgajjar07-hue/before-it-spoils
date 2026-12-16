@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before It Spoils prototype</title>
+<meta name="claude:search" content="A one-page website prototype for a supply chain portfolio project about fresh food waste. It opens with the main finding, a shelf of loaves that shows how much bread is thrown away, a chart of waste and profit against bread availability, and a slider that lets the reader pick a bread availability target and see waste, empty shelves and profit change. Deep green, wheat and tomato colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14231b,#eef3ef);--mute:light-dark(#4d5e55,#a9b8b0);
+--green:#17402f;--green2:light-dark(#e7f0eb,#16261e);--wheat:#e9b949;--crust:#b9772c;--tomato:#e8452c;
+--line:light-dark(#d5ded9,#2b3b33);--card:light-dark(#f6f8f7,#142019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--green);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;font-size:14px}
+.top b{font-family:Archivo,sans-serif;font-size:17px;letter-spacing:.01em}
+.top span{color:#cfe0d6}
+.hero{background:var(--green);color:#fff;padding-bottom:44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--wheat);color:#2a1d05;border-radius:999px;padding:3px 12px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:17px;color:#dbe8e0;max-width:56ch;margin:18px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.figs div{border-top:2px solid #4f7a64;padding-top:10px}
+.figs strong{display:block;font-family:Archivo,sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1}
+.figs .hot strong{color:#ffb4a5}
+.figs span{font-size:14px;color:#cfe0d6;display:block;margin-top:6px}
+.shelfbox{background:#0f2d20;border-radius:18px;padding:22px 20px 18px}
+.shelfbox h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:4px}
+.shelfbox p{font-size:14px;color:#cfe0d6;margin:0 0 14px}
+.shelf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px 6px;padding-bottom:10px;border-bottom:8px solid #6b4a2a}
+.loaf{aspect-ratio:1.35;border-radius:46% 46% 18% 18%;background:var(--wheat);box-shadow:inset 0 -6px 0 var(--crust);position:relative;transition:background .3s,box-shadow .3s,opacity .3s}
+.loaf::after{content:"";position:absolute;left:22%;right:22%;top:28%;height:2px;background:var(--crust);border-radius:2px;box-shadow:0 7px 0 var(--crust)}
+.loaf.bin{background:#5f6d66;box-shadow:inset 0 -6px 0 #3f4a44;opacity:.75}
+.loaf.bin::after{background:#3f4a44;box-shadow:0 7px 0 #3f4a44}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#cfe0d6;margin-top:12px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:5px 5px 2px 2px;margin-right:6px;vertical-align:middle}
+section{padding:56px 0}
+section h2{font-size:clamp(28px,3.6vw,40px);max-width:24ch}
+.lede{color:var(--mute);max-width:66ch;margin:12px 0 26px;font-size:17px}
+.bars{display:grid;gap:10px;max-width:760px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.2em;align-items:center;gap:12px;font-size:15px}
+.bar .t{height:22px;background:var(--green2);border-radius:6px;overflow:hidden}
+.bar .f{height:100%;background:#3c7a5c;border-radius:6px}
+.bar.hot .f{background:var(--tomato)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+.band{background:var(--card);border-block:1px solid var(--line)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.chart h3{font-size:18px;margin-bottom:4px}
+.chart p{margin:0 0 8px;color:var(--mute);font-size:14px}
+svg.c{width:100%;height:280px;display:block;overflow:visible}
+svg.c text{font:12px Inter,sans-serif;fill:var(--mute)}
+svg.c .lab{fill:var(--ink);font-weight:600}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.ctrl label{display:block;font-weight:600;margin-bottom:6px}
+.ctrl output{font-family:Archivo,sans-serif;font-size:44px;line-height:1;display:block;color:var(--green)}
+:root[data-theme=dark] .ctrl output{color:var(--wheat)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ctrl output{color:var(--wheat)}}
+input[type=range]{width:100%;height:44px;accent-color:var(--tomato);margin:10px 0 2px}
+input[type=range]:focus-visible{outline:3px solid var(--wheat);outline-offset:2px;border-radius:6px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.presets button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--green);color:#fff}
+.presets button:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.out div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.out strong{display:block;font-family:Archivo,sans-serif;font-size:30px;line-height:1.05}
+.out span{font-size:14px;color:var(--mute)}
+.out .w strong{color:var(--tomato)}
+.say{font-size:17px;margin-top:20px}
+.panel{background:var(--green);border-radius:18px;padding:22px 20px 18px;color:#fff}
+.panel .shelf{grid-template-columns:repeat(10,minmax(0,1fr))}
+.panel h3{font-size:16px;font-weight:600;margin-bottom:12px}
+.shoppers{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-top:18px}
+.shoppers i{aspect-ratio:.55;border-radius:40% 40% 20% 20%;background:#bfe0cf;transition:background .3s}
+.shoppers i.no{background:#ffb4a5}
+.panel .key{margin-top:10px}
+footer{background:var(--green);color:#cfe0d6;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.charts,.play{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.figs,.out{grid-template-columns:minmax(0,1fr)}.figs div{display:flex;gap:12px;align-items:baseline}.figs span{margin:0}.bar{grid-template-columns:7.2em minmax(0,1fr) 3.8em;font-size:14px}.top span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><b>Before It Spoils</b><span>Akash Gajjar · The Intelligent Chain</span></div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="tag">Simulated study · assumed prices</span>
+  <h1>Most fresh food is easy to stock. Bread is where the waste is.</h1>
+  <p>I simulated three grocery stores ordering six fresh products for 91 days, repeated 100 times. With a standard ordering rule set to keep 95% of shoppers served, five products wasted under 2%. Bread wasted nearly a quarter of every delivery.</p>
+  <div class="figs">
+   <div class="hot"><strong>24%</strong><span>of bread delivered was thrown away</span></div>
+   <div><strong>0–1.7%</strong><span>waste for the other five products</span></div>
+   <div><strong>+42%</strong><span>bread profit at 84% availability (upper bound)</span></div>
+  </div>
+ </div>
+ <div class="shelfbox" aria-label="Twenty loaves on a shelf, five of them greyed out as thrown away">
+  <h3>Every 20 loaves delivered at 95% availability</h3>
+  <p>Bread lasts one day, so whatever isn't sold by closing goes in the bin.</p>
+  <div class="shelf" id="heroShelf"></div>
+  <div class="key"><span><i style="background:var(--wheat)"></i>Sold</span><span><i style="background:#5f6d66"></i>Thrown away</span></div>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>Waste is a one-product problem</h2>
+ <p class="lede">Share of each product thrown away when stores aim to serve 95% of shoppers. Milk, yoghurt and tomatoes last long enough to sell almost everything. Bread lasts one day.</p>
+ <div class="bars" id="bars"></div>
+ <p class="small">Standard order-up-to rule, tuned per store and product to reach 95% availability. Average of 100 simulated runs.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Every extra point of bread availability costs more waste than the last</h2>
+ <p class="lede">The same ordering rule, run at different availability targets. Waste climbs steeply above about 85%, and profit peaks before it. A smarter "age-aware" rule landed on the same waste curve: it cut waste by selling less bread, not by ordering better.</p>
+ <div class="charts">
+  <div class="chart"><h3>Bread thrown away</h3><p>Share of loaves delivered, by availability</p><svg class="c" id="cWaste" role="img" aria-label="Bread waste rises from 8.5 percent at 69 percent availability to 33 percent at 98 percent availability"></svg></div>
+  <div class="chart"><h3>Bread profit</h3><p>AED per 91 days, three stores, by availability</p><svg class="c" id="cProfit" role="img" aria-label="Bread profit peaks at about 16,100 dirhams at 84 percent availability and falls to about 5,100 at 98 percent"></svg></div>
+ </div>
+ <p class="small">Simulated. Bread sells for AED 5, costs AED 3 and costs AED 0.30 to dispose of (assumed). The model doesn't count shoppers who stop coming after finding an empty shelf, so the profit peak is an upper bound.</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Set the bread target yourself</h2>
+ <p class="lede">Store managers choose how often bread should be on the shelf. Move the slider to see what each choice means for waste, empty shelves and profit.</p>
+ <div class="play">
+  <div class="ctrl">
+   <label for="target">Bread availability target</label>
+   <output id="tOut" for="target">95%</output>
+   <input type="range" id="target" min="0" max="9" step="1" value="7" aria-describedby="tSay">
+   <div class="ticks"><span>69%</span><span>98%</span></div>
+   <div class="presets" role="group" aria-label="Presets">
+    <button type="button" data-i="7">Study setting, 95%</button>
+    <button type="button" data-i="1">Best profit, 84%</button>
+   </div>
+   <div class="out">
+    <div class="w"><strong id="oW">25</strong><span>loaves binned per 100 delivered</span></div>
+    <div><strong id="oS">5</strong><span>shoppers per 100 find no bread</span></div>
+    <div><strong id="oP">11,376</strong><span>AED profit per 91 days</span></div>
+   </div>
+   <p class="say" id="tSay"></p>
+  </div>
+  <div class="panel">
+   <h3 id="pTitle">20 loaves delivered</h3>
+   <div class="shelf" id="playShelf"></div>
+   <div class="shoppers" id="shop" aria-hidden="true"></div>
+   <div class="key"><span><i style="background:var(--wheat)"></i>Loaf sold</span><span><i style="background:#5f6d66"></i>Loaf binned</span><span><i style="background:#bfe0cf"></i>Shopper served</span><span><i style="background:#ffb4a5"></i>No bread left</span></div>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span>Before It Spoils · a perishable inventory study by Akash Gajjar</span><span>All figures simulated · prototype for review</span></div></footer>
+
+<script>
+{
+const pts=[[.686,.085,14363],[.838,.119,16143],[.855,.132,15871],[.878,.151,15505],[.899,.169,14986],[.917,.189,14259],[.933,.214,13080],[.949,.245,11376],[.966,.282,8962],[.981,.331,5055]];
+const prods=[["Bread",.2436],["Strawberries",.0171],["Bagged salad",.0081],["Milk",0],["Yoghurt",0],["Tomatoes",0]];
+const pct=(v,d=0)=>(v*100).toFixed(d)+'%';
+const loaves=(el,binned)=>{el.innerHTML=Array.from({length:20},(_,i)=>`<div class="loaf${i>=20-binned?' bin':''}"></div>`).join('')};
+loaves(document.getElementById('heroShelf'),5);
+document.getElementById('bars').innerHTML=prods.map(([n,w])=>`<div class="bar${w>.1?' hot':''}"><span>${n}</span><div class="t"><div class="f" style="width:${Math.max(w/.25*100,w?1.5:0)}%"></div></div><b>${w?pct(w,1):'0%'}</b></div>`).join('');
+
+const NS='http://www.w3.org/2000/svg';
+let sel=7;
+function chart(svg,yi,fmt,ymax,ticks,extra){
+ const W=svg.clientWidth,H=280,l=46,r=12,t=14,b=34;
+ const x=v=>l+(v-.55)/(1-.55)*(W-l-r), y=v=>t+(1-v/ymax)*(H-t-b);
+ let s='';
+ ticks.forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`});
+ [.6,.7,.8,.9,1].forEach(v=>{s+=`<text x="${x(v)}" y="${H-12}" text-anchor="middle">${pct(v)}</text>`});
+ s+=`<polyline fill="none" stroke="${yi==1?'var(--tomato)':'#3c7a5c'}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>x(p[0])+','+y(p[yi])).join(' ')}"/>`;
+ pts.forEach((p,i)=>{s+=`<circle cx="${x(p[0])}" cy="${y(p[yi])}" r="${i==sel?7:4}" fill="${i==sel?'var(--ink)':(yi==1?'var(--tomato)':'#3c7a5c')}" stroke="var(--bg)" stroke-width="2"/>`});
+ s+=extra(x,y);
+ svg.innerHTML=s;
+}
+function draw(){
+ chart(document.getElementById('cWaste'),1,v=>pct(v),.35,[0,.1,.2,.3],(x,y)=>
+  `<rect x="${x(.855)-6}" y="${y(.130)-6}" width="12" height="12" fill="none" stroke="var(--ink)" stroke-width="2" transform="rotate(45 ${x(.855)} ${y(.130)})"/><text class="lab" x="${x(.855)-12}" y="${y(.130)-14}" text-anchor="end">Age-aware rule</text>`+
+  `<rect x="${x(.594)-6}" y="${y(.040)-6}" width="12" height="12" fill="none" stroke="var(--ink)" stroke-width="2" transform="rotate(45 ${x(.594)} ${y(.040)})"/><text class="lab" x="${x(.594)}" y="${y(.040)-14}" text-anchor="start">Freshness cap</text>`+
+  `<text class="lab" x="${x(.949)-10}" y="${y(.245)-12}" text-anchor="end">Study setting</text>`);
+ chart(document.getElementById('cProfit'),2,v=>(v/1000)+'k',18000,[0,6000,12000,18000],(x,y)=>
+  `<text class="lab" x="${x(.838)}" y="${y(16143)-14}" text-anchor="middle">Peak</text><text class="lab" x="${x(.949)-10}" y="${y(11376)+22}" text-anchor="end">Study setting</text>`);
+}
+const ro=new ResizeObserver(draw);ro.observe(document.getElementById('cWaste'));ro.observe(document.getElementById('cProfit'));
+
+const rng=document.getElementById('target'),shelf=document.getElementById('playShelf'),shop=document.getElementById('shop');
+function upd(){
+ sel=+rng.value;const [f,w,c]=pts[sel];
+ const binned=Math.round(w*20),noBread=Math.round((1-f)*100);
+ document.getElementById('tOut').textContent=pct(f);
+ rng.setAttribute('aria-valuetext',pct(f)+' availability');
+ document.getElementById('oW').textContent=Math.round(w*100);
+ document.getElementById('oS').textContent=noBread;
+ document.getElementById('oP').textContent=c.toLocaleString('en-US');
+ loaves(shelf,binned);
+ shop.innerHTML=Array.from({length:20},(_,i)=>`<i class="${i>=20-Math.round((1-f)*20)?'no':''}"></i>`).join('');
+ document.getElementById('pTitle').textContent=`20 loaves delivered: ${binned} binned · 20 shoppers: ${Math.round((1-f)*20)} leave without bread`;
+ const d=Math.round((c/11376-1)*100);
+ document.getElementById('tSay').textContent= sel==7?'This is where the study set every product. It keeps shelves full, but a quarter of the bread is thrown away.'
+  : `Compared with 95%, profit is ${d>=0?d+'% higher':(-d)+'% lower'} and ${Math.abs(Math.round(w*100)-25)} ${Math.round(w*100)<25?'fewer':'more'} loaves per 100 are binned${f<.949?', but more shoppers find the shelf empty':''}.`;
+ document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i==sel));
+ draw();
+}
+rng.addEventListener('input',upd);
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{rng.value=b.dataset.i;upd()}));
+upd();
+}
+</script>
+</body>
+</html>
