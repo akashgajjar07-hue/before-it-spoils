@@ -28,4 +28,21 @@ v1 (the published Nov 27 run) is unchanged and still reproduces exactly: every h
 1. For five of six products a well-calibrated standard policy already keeps waste at 0-1.8% at 95% fill; age-aware ordering changes almost nothing.
 2. Waste is a one-product problem: one-day bread throws away about 1 in 4 units supplied at 95% fill.
 3. Every policy that cut bread waste did it by selling less bread, on the same trade-off curve as simply lowering the standard policy's target (calibration seeds: P3 at 85.5% fill wastes 13.0%; P0 tuned to the same fill wastes 13.3% and earns within 1% of P3). The lever is the service target, not a smarter algorithm.
-4. At the assumed bread prices (AED 5 price, 3 cost, 0.30 disposal), P0's contribution peaks at about 82-85% fill, 43% above its 95% setting (AED 16,270 vs 11,376 per 91-day quarter across the three stores, calibration seeds). The model does not charge for customers who find an empty shelf and shop elsewhere, so this is an upper bound on the gain.
+4. At the assumed bread prices (AED 5 price, 3 cost, 0.30 disposal), P0's bread contribution peaks at about 83% fill, 42% above its 95% setting (AED 16,143 vs 11,376 per 91-day window across the three stores, mean of 30 calibration seeds; `tools/bread_curve.py`, output `outputs/research_v2_diagnostic/bread_curve_v1.json`). The model does not charge for customers who find an empty shelf and shop elsewhere, so this is an upper bound on the gain.
+
+## Which version produced which number
+
+| Finding | Model version | Seeds | Source |
+|---|---|---|---|
+| Waste by product at 95% (bread 24.4%, others 0-1.7%) | v1, published (empty store on day 1) | holdout 1001-1100 | `outputs/research/` (unchanged), reproduced in `research_v2_diagnostic/summary.json` rows `variant=v1` |
+| Bread curve and profit peak (+42% at ~83% fill) | v1 | calibration 1-30 | `bread_curve_v1.json` |
+| P3 85.8% fill / 13.1% waste, P2b 59.4% / 4.0% | v1 | holdout | `summary.json`, `variant=v1` |
+| P2b bread 68.9% fill after fix; P0 bread 95.6% / 25.0% | v2 (DEC-019 B, PROPOSED, exploratory) | holdout | `summary.json`, `variant=v2` |
+
+Nothing on the site or in the prototype uses v2 numbers. v2 lives only in `outputs/research_v2_diagnostic/` rows marked `variant=v2`.
+
+Fill and waste here are pooled (total sold / total demand, total wasted / total supplied), the same as the published holdout tables. Earlier working figures for the bread curve (for example 83.8% / 11.9% at alpha 0.55) were means of per-run ratios, the calibration step's own measure; they differ by up to 1.2 pp but give the same contribution and the same peak.
+
+## Open verification (not run, needs approval)
+
+The cold-start defect matters most at low alphas, which is exactly where the profit peak sits. A targeted v2 run of the same P0 bread curve (`tools/bread_curve.py --variant v2`: 10 alphas x 3 stores x 30 calibration seeds, about 20 seconds on 4 cores) would show whether the peak and the +42% hold with opening stock. At the 95% end v2 already shows the same picture (P0 bread 95.6% fill, 25.0% waste).

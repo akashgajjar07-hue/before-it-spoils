@@ -1,0 +1,74 @@
+{
+ "provenance": "SIMULATED \u00b7 v1 published model (empty store on day 1)",
+ "policy": "P0",
+ "sku": "daily_bread",
+ "stores": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "seeds": "calibration 1-30",
+ "prices_assumed": "see config (bread price 5, cost 3, disposal 0.30 AED)",
+ "rows": [
+  {
+   "alpha": 0.5,
+   "fill": 0.6810479408876058,
+   "waste_rate": 0.08032151991231275,
+   "contribution_per_seed_3_stores": 14362.826666666668
+  },
+  {
+   "alpha": 0.55,
+   "fill": 0.8262558813423124,
+   "waste_rate": 0.11150388408833029,
+   "contribution_per_seed_3_stores": 16143.25
+  },
+  {
+   "alpha": 0.6,
+   "fill": 0.8421892797909096,
+   "waste_rate": 0.1247497469351029,
+   "contribution_per_seed_3_stores": 15871.340000000002
+  },
+  {
+   "alpha": 0.65,
+   "fill": 0.8674733022908487,
+   "waste_rate": 0.14268410075405102,
+   "contribution_per_seed_3_stores": 15504.890000000003
+  },
+  {
+   "alpha": 0.7,
+   "fill": 0.8899110121455299,
+   "waste_rate": 0.16098158257231773,
+   "contribution_per_seed_3_stores": 14985.586666666666
+  },
+  {
+   "alpha": 0.75,
+   "fill": 0.9104304371470856,
+   "waste_rate": 0.1808962780847594,
+   "contribution_per_seed_3_stores": 14258.526666666667
+  },
+  {
+   "alpha": 0.8,
+   "fill": 0.9271998722947178,
+   "waste_rate": 0.20577083526467044,
+   "contribution_per_seed_3_stores": 13079.806666666667
+  },
+  {
+   "alpha": 0.85,
+   "fill": 0.9448351059656224,
+   "waste_rate": 0.23659496327387197,
+   "contribution_per_seed_3_stores": 11375.72
+  },
+  {
+   "alpha": 0.9,
+   "fill": 0.9628247759069916,
+   "waste_rate": 0.2738419785332408,
+   "contribution_per_seed_3_stores": 8962.176666666664
+  },
+  {
+   "alpha": 0.95,
+   "fill": 0.9789205115787024,
+   "waste_rate": 0.32388391605778033,
+   "contribution_per_seed_3_stores": 5055.466666666668
+  }
+ ]
+}
