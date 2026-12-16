@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence room · Before It Spoils</title>
+<meta name="description" content="Data provenance, method, assumptions, full results, limits and model versions for the Before It Spoils research project.">
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fresh.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23204B3D'/%3E%3Cpath d='M9 19c2-7 12-9 15-9-1 6-5 13-13 12' fill='%23D99A45'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Before It Spoils, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#204B3D"/><path d="M9 19c2-7 12-9 15-9-1 6-5 13-13 12" fill="#D99A45"/></svg>
+      Before It Spoils
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="nav" id="nav">
+      <li><a href="index.html#order">Tomorrow's order</a></li>
+      <li><a href="index.html#sweet">The sweet spot</a></li>
+      <li><a href="index.html#findings">Findings</a></li>
+      <li><a href="#data" aria-current="true">Evidence room</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<section style="padding-top:64px">
+<div class="wrap">
+<div class="doc">
+  <p class="kicker">The evidence room</p>
+  <h1 style="font-size:clamp(2.2rem,4.4vw,3.2rem)">How every number on this site was produced.</h1>
+  <p class="lede" style="margin-top:18px">This page separates what was measured in real data, what was assumed, and what the simulation produced. Each label below means one thing only.</p>
+  <table aria-label="Labels used on this site">
+    <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag real">Verified</span></td><td>Checked against a primary source or the code itself.</td></tr>
+      <tr><td><span class="tag assumed">Assumed</span></td><td>A planning value chosen for the model: prices, shelf lives, demand levels. Not measured.</td></tr>
+      <tr><td><span class="tag sim">Simulated</span></td><td>An outcome produced by running the model. It describes a fictional network, not a real retailer.</td></tr>
+      <tr><td><span class="tag v2">Version 2 check</span></td><td>A diagnostic run with a proposed model change. Not part of the published results.</td></tr>
+      <tr><td><span class="tag demo">Teaching demo</span></td><td>Arithmetic for illustration, using days from the model's run.</td></tr>
+    </tbody>
+  </table>
+  <nav class="toc" aria-label="On this page">
+    <a href="#data">Data</a><a href="#method">Method</a><a href="#rules">Ordering rules</a><a href="#assumptions">Assumptions</a><a href="#results">Results</a><a href="#tests">Planned tests</a><a href="#limits">Limits</a><a href="#versions">Versions</a><a href="#context">UAE context</a><a href="#repro">Reproduce</a><a href="#sources">Sources</a><a href="#skills">Skills</a>
+  </nav>
+
+  <h2 id="data">Data and provenance</h2>
+  <p><span class="tag real">Verified</span> Customer patterns come from <b>FreshRetailNet-50K</b>, released by Dingdong with the paper by Wang and colleagues (arXiv 2505.16319, 2025). It holds 50,000 store-product series from 898 stores and 863 perishable products across 18 cities, with hourly sales and hourly in-stock flags. Licence: CC BY 4.0.</p>
+  <p>Before using it, the project pinned one exact dataset revision and ran 18 automated quality gates: file checksums, schema, no duplicate keys, no overlap between training and test periods, hourly sales adding up to daily sales, stock-flag consistency and more. All 18 passed on 4.85 million store-product days.</p>
+  <div class="callout">
+    <p style="margin:0"><b>What the dataset does not give.</b> Product categories are anonymised numbers and sales are rescaled, so nothing in it identifies bread, milk or strawberries, and its volumes cannot be read as real units. The model therefore uses the dataset only for <i>shape</i>: how demand varies by weekday and through the day, and how often shelves run empty. The six products, their prices and their shelf lives are assumptions.</p>
+  </div>
+
+  <h2 id="method">Method</h2>
+  <ul>
+    <li><b>Network.</b> Three fictional Abu Dhabi stores. Store 2 sees 0.6 times and Store 3 1.4 times the demand of Store 1.</li>
+    <li><b>One day in the model.</b> Deliveries arrive, customers buy hour by hour (30% of them reach for the freshest pack), expired stock is removed, then the planner orders for tomorrow in whole cases. Unmet demand is lost, not carried over.</li>
+    <li><b>Forecast.</b> Average of the same weekday over the last 4 weeks, with spread from recent errors.</li>
+    <li><b>Run length.</b> 42 days of warm-up, then 91 days measured.</li>
+    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that served at least 90%, 95% or 98% of customers.</li>
+    <li><b>Held-out test.</b> The chosen settings were then run on 100 fresh runs (seeds 1001–1100) that played no part in tuning. Headline comparisons use these.</li>
+    <li><b>Fair comparison rule, fixed in advance.</b> Two rules are compared only if their share of customers served differs by at most 0.5 points. Effects are judged against practical thresholds of 1 point of waste or 1% of profit, with bootstrap intervals and a Holm correction across the three planned tests.</li>
+  </ul>
+  <h3>Measures in plain words</h3>
+  <table>
+    <tbody>
+      <tr><th scope="row">Customers served (fill rate)</th><td>Units sold divided by units customers wanted. This is the <i>achieved</i> share. The <i>targeted</i> share is what the rule was tuned for.</td></tr>
+      <tr><th scope="row">Food thrown away (waste rate)</th><td>Units that expired unsold divided by all units that were on the shelf (opening stock plus deliveries). It is not a share of food <i>sold</i>.</td></tr>
+      <tr><th scope="row">Sales missed</th><td>Units customers wanted when the shelf was empty. Different from expiry losses, which are units bought and thrown away.</td></tr>
+      <tr><th scope="row">Profit (contribution)</th><td>Revenue minus cost of goods, write-offs, disposal and a small holding cost. Revenue alone would reward over-ordering. Lost customers carry no charge.</td></tr>
+      <tr><th scope="row">Pooled figures</th><td>Totals across stores and runs are added first, then divided. The tuning step used the average of each run's ratio, which differs slightly.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="rules">The five ordering rules</h2>
+  <table>
+    <thead><tr><th scope="col">Rule</th><th scope="col">How it orders</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">P0 Baseline</th><td>Order up to the forecast for the delivery window plus a safety buffer, minus stock on hand and on order. A competent standard practice.</td></tr>
+      <tr><th scope="row">P1 Demand-adjusted</th><td>Same as P0, but the forecast is corrected for hours when the shelf was empty, since sales then understate demand.</td></tr>
+      <tr><th scope="row">P2a Outdating-adjusted</th><td>Adds the stock expected to expire before the next delivery. Under the counting method fixed in advance, this is zero for one-day deliveries, so it orders exactly like P0 here.</td></tr>
+      <tr><th scope="row">P2b Freshness cap</th><td>Never orders more than the store expects to sell while the product is still fresh.</td></tr>
+      <tr><th scope="row">P3 Combined</th><td>P1's corrected forecast with P2b's freshness cap.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="assumptions">Assumptions</h2>
+  <p><span class="tag assumed">Assumed</span> Values frozen on 27 November 2026 and awaiting a practitioner review. They are reasonable for the exercise, not measured from a retailer.</p>
+  <div class="table-scroll"><table id="assume-table"></table></div>
+  <p class="small muted">Disposal costs AED 0.30 per unit thrown away. Holding cost is 0.05% of cost per day. Demand per store follows a negative binomial distribution with the weekday and hourly shapes measured in FreshRetailNet-50K.</p>
+
+  <h2 id="results">Results by product</h2>
+  <p><span class="tag sim">Simulated</span> Held-out test, 100 runs, every rule tuned to serve 95% of customers. Version 1 model. Profit is AED per 91 days for the three stores together.</p>
+  <div class="table-scroll"><table id="results-table"></table></div>
+  <p class="small muted">P2a is identical to P0 and is not repeated. Rows marked “cannot reach target” are rules whose most generous setting still fell short; they ran at that setting.</p>
+
+  <h2 id="tests">Planned tests</h2>
+  <div class="table-scroll"><table id="tests-table"></table></div>
+  <p>Two further checks were descriptive only. H1 confirmed that the inventory engine reproduces hand-worked reference cases exactly. H5 found that ranking the rules by forecast accuracy and ranking them by profit give different orders (rank correlation −0.29 across store-product cells), so the most accurate forecast is not automatically the most profitable plan.</p>
+
+  <h2 id="limits">Limits and uncertainty</h2>
+  <ul>
+    <li><b>The network is fictional.</b> No result describes a real retailer, in the UAE or elsewhere.</li>
+    <li><b>Prices and shelf lives are assumed.</b> Bread's result depends on its AED 2 margin against AED 3.30 lost per unsold loaf. Different numbers would move the best setting.</li>
+    <li><b>Lost customers cost nothing in the model.</b> In a real store an empty bread shelf may cost the whole basket or the customer. That would push the best bread setting higher.</li>
+    <li><b>The empty-store start.</b> Version 1 begins every run with no stock, which distorts the lowest safety setting. That point is left out of every chart.</li>
+    <li><b>The best bread setting is at the edge.</b> Profit was still rising at the lowest reliable setting, so the curve shows the best <i>tested</i> point, not a proven optimum.</li>
+    <li><b>The +48% bread figure is the cautious one.</b> It sets the best tuning-run setting (runs 1–30) against the held-out result at 95% (runs 1001–1100). Comparing inside the tuning runs alone, against the setting nearest 95% served, gives about +58%. I quote the smaller figure.</li>
+    <li><b>Interval widths.</b> With 100 runs the statistical intervals are narrow (a few hundredths of a point). The larger uncertainty is in the assumptions, not the sampling.</li>
+    <li><b>Two of three planned tests are inconclusive</b> because the freshness rules could not match the baseline's service on bread.</li>
+  </ul>
+
+  <h2 id="versions">Model version history</h2>
+  <table>
+    <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Version 1</th><td>Published model and all headline results on this site. Every run starts with an empty store on day 1.</td><td>Published 27 Nov 2026</td></tr>
+      <tr><th scope="row">Version 2 check</th><td>Decision DEC-019 option B: one day's worth of opening stock. Run only as a diagnostic: all rules on the 100 held-out runs at the 95% target, plus the bread curve.</td><td>Proposed, not adopted</td></tr>
+    </tbody>
+  </table>
+  <h3>Which version produced which claim</h3>
+  <table>
+    <tbody>
+      <tr><th scope="row">Bread throws away about a quarter of stock at 95%</th><td>Version 1 (25% in the version 2 check)</td></tr>
+      <tr><th scope="row">Bread profit is over 40% higher around 79–87% served</th><td>Both versions (v1 up to +48%, v2 up to +56%)</td></tr>
+      <tr><th scope="row">Best tested bread setting near 81%</th><td>Version 1 only; in version 2 the best point moves to the edge of the tested range</td></tr>
+      <tr><th scope="row">H2 and H6 inconclusive</th><td>Version 1; the version 2 check does not change either verdict</td></tr>
+      <tr><th scope="row">Freshness cap reaches 59% on bread</th><td>Version 1 (69% in the version 2 check, still far from target)</td></tr>
+    </tbody>
+  </table>
+  <p>A full version 2 rerun of every setting would take about 15 CPU-hours. It is not needed for the claims above and has not been run.</p>
+
+  <h2 id="context">Why this matters in the UAE</h2>
+  <ul>
+    <li><span class="tag real">Verified</span> The UN Environment Programme's Food Waste Index Report 2024 estimates 1.05 billion tonnes of food waste in 2022, almost a fifth of food available to consumers. Retail accounts for 12% of it, households 60% and food service 28%.</li>
+    <li><span class="tag real">Verified</span> In November 2023 the UAE launched a roadmap under <i>ne'ma</i>, the National Food Loss and Waste Initiative, to cut food loss and waste by 50% by 2030 (as reported by Gulf Business).</li>
+    <li><span class="tag real">Verified</span> Gulf standards GSO 150-1 (mandatory expiration dates) and GSO 150-2 (voluntary expiration dates) govern date marking on food in the region. This project does not model their specific rules; its shelf lives are assumptions.</li>
+  </ul>
+  <p>These facts frame the question. They are not inputs to the model, and nothing here estimates waste for any UAE retailer.</p>
+
+  <h2 id="repro">Reproduce it</h2>
+  <p>The full pipeline, tests and decision records are in the <a href="https://github.com/akashgajjar07-hue/before-it-spoils">GitHub repository</a>. A planning workbook in Excel with worked examples, including a newsvendor sheet, sits in <code>deliverables/</code>, and SQL queries in <code>sql/</code>.</p>
+<pre><code>./bis setup && ./bis test        # environment and validation suite
+./bis inspect-data               # pin the dataset and run the 18 gates
+./bis run-all                    # calibrate, held-out test, stress tests, analysis
+python tools/bread_curve.py --variant v1   # bread curve, about 16 seconds
+python tools/build_fresh_data.py           # data for this site</code></pre>
+
+  <h2 id="sources">Sources</h2>
+  <ol class="small">
+    <li>Wang, Y., Gu, J., Long, L., Li, X., Shen, L., Fu, Z., Zhou, X. and Jiang, X. (2025). <i>FreshRetailNet-50K: A Stockout-Annotated Censored Demand Dataset for Latent Demand Recovery and Forecasting in Fresh Retail.</i> <a href="https://arxiv.org/abs/2505.16319">arXiv:2505.16319</a>.</li>
+    <li>Dingdong-Inc. <i>FreshRetailNet-50K</i> dataset, Hugging Face, CC BY 4.0, revision c374e85 pinned by this project. <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K</a>.</li>
+    <li>Nahmias, S. (1982). Perishable Inventory Theory: A Review. <i>Operations Research</i> 30(4), 680–708. <a href="https://doi.org/10.1287/opre.30.4.680">doi:10.1287/opre.30.4.680</a>.</li>
+    <li>UN Environment Programme (27 March 2024). World squanders over 1 billion meals a day, UN report. <a href="https://www.unep.org/index.php/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report">unep.org</a>.</li>
+    <li>Gulf Business (20 November 2023). UAE targets reducing food loss, waste by 50% by 2030. <a href="https://gulfbusiness.com/en/2023/food-industry/uae-to-reduce-food-loss-waste-by-50-by-2030">gulfbusiness.com</a>.</li>
+    <li>GCC Standardization Organization. GSO 150-2:2013, Expiration dates for food products, Part 2: Voluntary expiration dates; and GSO 150-1:2013, Part 1: Mandatory expiration dates. <a href="https://www.gso.org.sa/store/standards/GSO:611525/?lang=en">gso.org.sa</a>.</li>
+  </ol>
+
+  <h2 id="skills">Skills and contributions</h2>
+  <p>Research question, model design, experiments and analysis by Akash Gajjar.</p>
+  <ul>
+    <li><b>Inventory planning:</b> order-up-to policies, safety stock, case-pack rounding, first-expiry-first-out stock rotation.</li>
+    <li><b>Forecasting:</b> weekday forecasts and correcting sales for empty-shelf hours.</li>
+    <li><b>Experiment design:</b> separate tuning and test runs, pre-registered fairness rule, bootstrap intervals, multiple-testing correction.</li>
+    <li><b>Data engineering:</b> 18 automated quality gates on a 4.85-million-row public dataset.</li>
+    <li><b>Tools:</b> Python, SQL, Excel, JavaScript.</li>
+  </ul>
+</div>
+</div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Before It Spoils · a research project by Akash Gajjar · <a href="https://github.com/akashgajjar07-hue/before-it-spoils">Code on GitHub</a></p>
+    <p><a href="index.html">Back to the story</a></p>
+  </div>
+</footer>
+<script type="module" src="js/evidence.js"></script>
+</body>
+</html>
