@@ -1,10 +1,11 @@
-# Deploys the committed ./site directory (built locally with ./bis build) to GitHub Pages.
+# Deploys the committed ./site_fresh directory (the December 2026 site) to GitHub Pages.
+# The November site in ./site is kept in the repository but no longer deployed.
 # The research pipeline runs on your Mac, never in CI; CI only publishes the static site you reviewed.
 name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site_fresh/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +25,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site_fresh
       - id: deployment
         uses: actions/deploy-pages@v4
