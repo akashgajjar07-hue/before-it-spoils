@@ -1,5 +1,12 @@
 import { load, esc, pct, num, aed, badge, pendingPanel, svg, el, text, marker, POLICY_LABEL, POLICY_SHAPE } from "./util.js";
 
+function hyResult(k, h) {
+  if (k === "H3") { const s = h.share_of_days_P2a_orders_more || {}; return s.denominator ? `P2a ordered more on ${pct(s.value)} of ${s.denominator} days` : "Not testable in this run: expected outdating before arrival was zero on every traced day (DEC-001 option A)"; }
+  if (k === "H5") return h.spearman_accuracy_vs_contribution === null || h.spearman_accuracy_vs_contribution === undefined ? "—" : `Rank correlation ${num(h.spearman_accuracy_vs_contribution, 2)}: ${h.interpretation || ""}`;
+  if (k === "H7") { const r = h.P2b_minus_P2a_waste_rate_by_rsl_shift || {}; return Object.entries(r).map(([s, v]) => `life ${s === "0" ? "as planned" : s + " d"}: ${v.mean_difference === null ? "n/a" : (v.mean_difference * 100).toFixed(1) + " pp"}`).join(" · "); }
+  return "";
+}
+
 export async function renderFrontier(view) {
   const f = await load("frontier.json");
   view.innerHTML = `<p class="eyebrow">Workspace 05</p><h2 id="h-frontier">Waste–Availability Frontier</h2>
@@ -17,7 +24,7 @@ export async function renderFrontier(view) {
     const t = el("title", {}, m); t.textContent = `${p.policy} α=${p.alpha}: fill ${pct(p.fill)}, waste ${pct(p.waste_rate)}${p.non_dominated ? " (non-dominated)" : ""}`; });
   const hp = f.holdout_policy;
   const H2 = f.hypotheses;
-  const hyRow = (k) => { const h = H2[k]; if (!h) return ""; return `<tr><th scope="row">${k}</th><td>${esc(h.type)}</td><td>${h.estimate === undefined || h.estimate === null ? "—" : num(h.estimate, 4)}</td><td>${h.ci95_unadjusted ? `[${num(h.ci95_unadjusted[0], 4)}, ${num(h.ci95_unadjusted[1], 4)}]` : "—"}</td><td>${h.p_holm ?? "—"}</td><td>${h.matched === undefined ? "—" : h.matched === null ? "undecided" : h.matched ? "yes" : "no"}</td><td>${esc(h.verdict || JSON.stringify(h.share_of_days_P2a_orders_more || h.spearman_accuracy_vs_contribution || h.P2b_minus_P2a_waste_rate_by_rsl_shift || ""))}</td></tr>`; };
+  const hyRow = (k) => { const h = H2[k]; if (!h) return ""; return `<tr><th scope="row">${k}</th><td>${esc(h.type)}</td><td>${h.estimate === undefined || h.estimate === null ? "—" : num(h.estimate, 4)}</td><td>${h.ci95_unadjusted ? `[${num(h.ci95_unadjusted[0], 4)}, ${num(h.ci95_unadjusted[1], 4)}]` : "—"}</td><td>${h.p_holm === undefined || h.p_holm === null ? "—" : num(h.p_holm, 4)}</td><td>${h.matched === undefined ? "—" : h.matched === null ? "undecided" : h.matched ? "yes" : "no"}</td><td>${esc(h.verdict || hyResult(k, h))}</td></tr>`; };
   view.insertAdjacentHTML("beforeend", `<div class="panel">${s.outerHTML}
   <div class="legend">${Object.keys(colors).map(p => `<span>${badge("info", `${p} — ${POLICY_SHAPE[p]}`)}</span>`).join("")}<span>filled = non-dominated</span></div></div>
   <div class="panel"><h3>Holdout at the primary target (frozen α, all holdout seeds) <span class="prov">SIMULATED</span></h3><div class="table-wrap"><table><thead><tr><th>Policy</th><th>Unit fill rate</th><th>Waste rate</th><th>Contribution (sum over seeds)</th><th>Remaining life at sale</th></tr></thead><tbody>

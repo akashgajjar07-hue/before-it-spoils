@@ -1,4 +1,4 @@
-import { load, esc, pct, num, aed, badge, svg, el, defs, text, lifeStyle, SKU_LABEL, POLICY_LABEL, REDUCED, pendingPanel } from "./util.js";
+import { load, esc, pct, num, aed, badge, svg, el, defs, text, lifeStyle, SKU_LABEL, POLICY_LABEL, REDUCED, pendingPanel, reasonText } from "./util.js";
 
 export async function renderClock(view) {
   view.innerHTML = `<p class="eyebrow">Workspace 03 · Signature interaction</p><h2 id="h-clock">The Freshness Clock</h2>
@@ -68,11 +68,11 @@ export async function renderClock(view) {
       </tbody></table></div>`;
     const dec = tr.decisions.find(x => x.day === d.day);
     $("#c-decision").innerHTML = dec ? `<h3>End-of-day decision</h3><dl class="kv">
-      <dt>Standard proposal</dt><dd>${dec.standard_proposal} <small>${esc(dec.standard_reason)}</small></dd>
+      <dt>Standard proposal</dt><dd>${dec.standard_proposal} <small>${esc(reasonText(dec.standard_reason))}</small></dd>
       <dt>Age-adjusted proposal</dt><dd>${dec.age_adjusted_proposal}</dd>
       <dt>Expected outdating before arrival</dt><dd>${num(dec.expected_outdating, 1)}</dd>
       <dt>Freshness cap</dt><dd>${dec.freshness_cap === null ? "—" : num(dec.freshness_cap, 1)}</dd>
-      <dt>Final order</dt><dd><strong>${dec.final_qty}</strong> ${badge(dec.requires_human_review ? "warn" : "info", dec.reason)}</dd>
+      <dt>Final order</dt><dd><strong>${dec.final_qty}</strong> ${badge(dec.requires_human_review ? "warn" : "info", reasonText(dec.reason))}</dd>
       <dt>Arrives</dt><dd>day ${dec.planned_arrival_day} (planned)</dd></dl>` : "<p>No decision recorded for this day.</p>";
     const hrs = d.hourly_demand.map((dm, h) => `<div style="background:${d.hourly_available[h] ? "#E9F2D8" : "#F4D9D6"}" title="${String(h).padStart(2, "0")}:00 demand ${dm}, sold ${d.hourly_sold[h]}, ${d.hourly_available[h] ? "in stock" : "OUT OF STOCK"}"><span aria-hidden="true">${d.hourly_available[h] ? "" : "✕"}</span><br>${dm || ""}</div>`).join("");
     $("#c-hours").innerHTML = `<h3>Hours of day ${d.day}</h3><p><small>Cell = hour; number = demand units; ✕ = out of stock at the start of that hour.</small></p><div class="hours" role="img" aria-label="Hourly availability: out of stock in ${d.hourly_available.filter(a => !a).length} of 24 hours">${hrs}</div>`;

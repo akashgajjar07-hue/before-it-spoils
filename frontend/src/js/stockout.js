@@ -21,6 +21,7 @@ export async function renderStockout(view) {
   const row = (k) => c[k]?.n_days ? `<tr><th scope="row">${esc(k.replace("_", "-"))}</th>${["M0", "M1", "M2"].map(m => `<td>${pct(c[k][m].relative_bias.value)}</td><td>${pct(c[k][m].wape.value)}</td>`).join("")}<td>${num(c[k].n_days)}</td></tr>` : "";
   view.insertAdjacentHTML("beforeend", `
   <div class="panel"><h3>When do shelves empty? <span class="prov">REAL · DERIVED</span></h3>${s.outerHTML}
+  <div class="legend"><span class="ramp" aria-hidden="true"></span><span>lighter = rarely out of stock (0%)</span><span>darker = often (40% or more)</span></div>
   <p><small>Darker cells = larger share of store-product-days flagged out of stock in that hour. ${num(ob.n_series)} selected series (train split).</small></p></div>
   <div class="grid2">
     <div class="panel"><h3>Data quirks we report, not hide</h3><dl class="kv">

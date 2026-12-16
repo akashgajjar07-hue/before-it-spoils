@@ -46,6 +46,10 @@ export function text(s, x, y, str, attrs = {}) { const t = el("text", { x, y, "f
 export const SKU_LABEL = { strawberries_250g: "Strawberries 250 g", milk_1l: "Milk 1 L", bagged_salad_150g: "Bagged salad 150 g", yoghurt_500g: "Yoghurt 500 g", tomatoes_kg: "Tomatoes (kg)", daily_bread: "Daily bread" };
 export const SKU_ART = { strawberries_250g: "strawberry", milk_1l: "milk", bagged_salad_150g: "salad", yoghurt_500g: "yoghurt", tomatoes_kg: "tomato", daily_bread: "bread" };
 export const POLICY_LABEL = { P0: "P0 Competent baseline", P1: "P1 Demand-adjusted", P2a: "P2a Outdating-adjusted", P2b: "P2b Freshness-constrained", P3: "P3 Combined" };
+export const REASON_LABEL = { NO_NEED: "No order needed", PACK_ROUND_UP: "Rounded up to a full case", MOQ_ROUND_UP: "Raised to the minimum order",
+  WITHIN_CAP: "Within the freshness cap", WITHIN_CAP_TOLERANCE: "Just over the cap (under half a case)", ROUNDED_DOWN_BY_CAP: "Cut back to the freshness cap",
+  CAP_OVERRIDE_FOR_AVAILABILITY: "Cap overridden to avoid an empty shelf", DEFERRED_BY_CAP: "Held back by the freshness cap" };
+export const reasonText = code => REASON_LABEL[code] || code;
 export const POLICY_SHAPE = { P0: "circle", P1: "square", P2a: "diamond", P2b: "triangle", P3: "star" };
 export const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 export function marker(s, shape, x, y, r, attrs) {
