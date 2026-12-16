@@ -108,17 +108,19 @@ addEventListener("scroll", () => $(".site-head").classList.toggle("scrolled", sc
     "Planned-test differences by product, held-out runs, 95% target");
   const SC = D.stockout_cost;
   table("#cost-all-table", ["Product", ...SC.multiples.map((m) => (m ? `${m}× margin` : "None (published)"))],
-    ORDER.map((s) => [NAMES[s], ...SC.products[s].map((r) => `${pct(r.best_fill)}${r.at_edge ? " (edge)" : ""}`)]),
-    "Demand met at the highest-profit tested setting, by invented extra cost per unserved unit");
+    ORDER.map((s) => [NAMES[s], ...SC.products[s].map((r) => r.best_is_reference ? `${pct(r.best_fill)} (stores' own 95% settings)` : `${pct(r.best_fill)} (shared ${r.best_alpha.toFixed(3)}${r.at_edge ? ", edge" : ""})`)]),
+    "Demand met by the highest adjusted-profit candidate at each invented extra cost per unserved unit. Candidates: every tested shared setting plus the stores' own 95% settings, calibration runs 1–30, version 1. Hypothetical.");
   // claim ledger
   {
     const t = $("#ledger-table"); t.innerHTML = "";
     const tr = t.createTHead().insertRow();
-    ["Claim", "Shown as", "Unit", "Denominator", "Version", "Runs", "Source", "Method", "Status", "Main limit"].forEach((h) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; tr.appendChild(th); });
+    ["ID", "Claim", "Shown as", "Unrounded value", "Unit", "Compared with", "Version", "Runs", "Scenario", "Horizon", "Source", "Method", "Status", "Main limit"].forEach((h) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; tr.appendChild(th); });
     const tb = t.createTBody();
+    const raw = (v) => (v == null ? "-" : Array.isArray(v) ? v.map(raw).join(" and ") : typeof v === "number" ? String(+v.toPrecision(8)) : String(v));
     D.ledger.forEach((r) => {
-      const row = tb.insertRow(), th = document.createElement("th"); th.scope = "row"; th.textContent = r.claim; row.appendChild(th);
-      [r.displayed, r.unit, r.denominator, r.version, r.runs, r.source, r.method].forEach((v) => (row.insertCell().textContent = v));
+      const row = tb.insertRow(); row.id = r.id; row.insertCell().textContent = r.id;
+      const th = document.createElement("th"); th.scope = "row"; th.textContent = r.claim; row.appendChild(th);
+      [r.displayed, raw(r.value), r.unit, r.denominator, r.version, r.runs, r.scenario, r.horizon, r.source, r.method].forEach((v) => (row.insertCell().textContent = v));
       const st = row.insertCell(), pill = document.createElement("span"); pill.className = `status-pill ${r.status.split(" ")[0]}`; pill.textContent = r.status; st.appendChild(pill);
       row.insertCell().textContent = r.limitation;
     });

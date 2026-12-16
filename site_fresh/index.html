@@ -27,6 +27,7 @@
       <li><a href="#sweet">The sweet spot</a></li>
       <li><a href="#bread">Why bread</a></li>
       <li><a href="#findings">Findings</a></li>
+      <li><a href="#brief">For buyers</a></li>
       <li><a href="evidence.html">Evidence room</a></li>
     </ul>
   </div>
@@ -211,6 +212,7 @@
           <button type="button" class="btn primary" id="game-go">Place order and play the day</button>
           <button type="button" class="btn ghost" id="game-skip" hidden>Skip to closing</button>
           <button type="button" class="btn primary" id="game-next" hidden>Next evening</button>
+          <button type="button" class="btn ghost" id="game-replay" hidden>Replay this week</button>
           <button type="button" class="btn ghost" id="game-new">Start a new week</button>
         </div>
         <div class="vs" id="game-vs" hidden></div>
@@ -255,10 +257,14 @@
     </div>
     <div class="chart-card reveal" id="six-card">
       <div class="chart-title"><h3>Where each product earned most, among the settings tested</h3></div>
-      <p class="small muted" style="margin:6px 0 0">Share of demand met at the highest-profit tested setting, 30 tuning runs, 3 stores together. The dashed line is the 95% target. A filled circle means the best point sits inside the tested range; an open diamond means it sits at the edge, so a better setting may lie beyond it. Simulated; not a recommended target.</p>
+      <p class="small muted" style="margin:6px 0 0">Share of demand met at the highest-profit shared setting (one setting for all three stores), 30 tuning runs, 3 stores together. For strawberries, each store's own 95% settings earned about the same, so the difference there is not meaningful. The dashed line is the 95% target. A filled circle means the best point sits inside the tested range; an open diamond means it sits at the edge, so a better setting may lie beyond it. Simulated; not a recommended target.</p>
       <div class="legend" id="six-legend"></div>
       <div class="chart-holder"><svg id="chart-six" class="chart" role="img" aria-labelledby="chart-six-desc"><desc id="chart-six-desc"></desc></svg><div class="tip" id="tip-six"></div></div>
-      <details class="table-toggle"><summary>Show as a table</summary><div class="table-scroll"><table class="data-table" id="six-table"></table></div></details>
+      <details class="table-toggle"><summary>Show as a table: shelf life, lead time, demand swing, waste, unserved demand and profit</summary><div class="table-scroll"><table class="data-table" id="six-table"></table></div></details>
+      <div class="why-differ">
+        <h4>Why the best settings differ</h4>
+        <p>An extra unit on the shelf pays only if it sells. Bread has one day to sell, earns AED 2 when it does and loses its AED 3 cost plus disposal when it does not, so an extra loaf needs about a 62% chance of selling to pay for itself. That pushes its best setting down. Milk, yoghurt and tomatoes keep for several days, so an unsold unit can still sell tomorrow and the cost of carrying a little more is small; their best settings sit at the top of the range tested. Strawberries and salad sit in between. These are differences inside the model, which charges nothing for a shopper who leaves without buying; the lost-customer-cost tool below shows how that changes the picture.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -357,10 +363,31 @@
       </div>
     </div>
     <div class="chart-card reveal" id="cost-card">
-      <div class="chart-title"><h3>What if a missing loaf costs the store more than its own margin?</h3><span class="tag assumed">Hypothetical</span></div>
-      <p class="small muted" style="margin:6px 0 0">The model charges nothing extra when a shopper finds no bread. This illustration adds an invented extra cost for every unserved loaf, from nothing up to five times the loaf's AED 2 margin, and asks which tested setting then earns most. The extra costs are not measured from any store.</p>
-      <div class="table-scroll"><table class="data-table" id="cost-table"></table></div>
-      <p class="small" id="cost-note" style="margin:10px 0 0"></p>
+      <div class="chart-title"><h3>What if a shopper who finds an empty shelf costs the store more than one sale?</h3><span class="tag assumed">Hypothetical</span></div>
+      <p class="small muted" style="margin:6px 0 0">The model already loses the margin on every unserved unit; it charges nothing more. A real store may lose the rest of the basket or a future visit. Move the slider to add an invented extra cost for each unserved unit and see which of the <b>tested</b> settings, including the stores' own 95% settings, then earns most. The extra cost is not measured from any store.</p>
+      <div class="lcc-controls">
+        <div class="lcc-products" role="group" aria-label="Product" id="lcc-products"></div>
+        <label class="lcc-slider" for="lcc-range"><span>Extra cost per unserved <span id="lcc-unit">loaf</span>: <output id="lcc-out" for="lcc-range">AED 0.00</output> <span class="muted" id="lcc-mult"></span></span>
+          <input type="range" id="lcc-range" min="0" max="16" step="0.05" value="0" aria-describedby="lcc-marks">
+        </label>
+        <p class="small muted" id="lcc-marks"></p>
+      </div>
+      <div class="lcc-body">
+        <figure class="lcc-fig">
+          <svg id="chart-lcc" role="img" aria-labelledby="chart-lcc-desc"><desc id="chart-lcc-desc"></desc></svg>
+          <div class="legend" id="lcc-legend"></div>
+        </figure>
+        <div class="lcc-read" aria-live="polite">
+          <p class="eyebrow-s">Highest adjusted profit among tested settings</p>
+          <p class="lcc-winner" id="lcc-winner"></p>
+          <dl class="lcc-stats" id="lcc-stats"></dl>
+          <p class="small" id="lcc-say"></p>
+        </div>
+      </div>
+      <details class="table-toggle"><summary>Which tested setting wins at each extra cost (table)</summary>
+        <div class="table-scroll"><table class="data-table" id="lcc-table"></table></div>
+      </details>
+      <p class="small muted" style="margin:10px 0 0">Adjusted profit = modelled profit − extra cost × unserved units. Calibration runs 1–30, version 1, 3 stores together, AED per 91 days. Only tested settings are shown; nothing between them is estimated, and the best possible setting has not been established. Hypothetical commercial assumption, not a store measurement or a recommended target.</p>
     </div>
     <div class="why">
       <div><h3>What can be said</h3><p id="why-can"></p></div>
@@ -396,6 +423,27 @@
         <p class="note"><span class="tag real">Checked in code</span><span>Code inspection plus automated test, 16 December 2026.</span></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- F2. Decision brief for a fresh-food buyer -->
+<section id="brief" class="brief-sec" aria-labelledby="brief-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">If you run fresh food</p>
+        <h2 id="brief-title">Set the target product by product, not by habit.</h2>
+      </div>
+      <p class="lede">What this research suggests a fresh-food buyer or store manager should weigh. It comes from a simulation of a fictional network, so it is a way of thinking about the decision, not a measured result for any retailer.</p>
+    </div>
+    <ol class="brief-list">
+      <li><h3>One target for everything hides the cost</h3><p>The same 95% target meant <b id="br-bread-waste">–</b> of bread thrown away in the held-out test, and <b id="br-other-waste">–</b> or less for each of the other five products. A single number across a fresh range treats very different products as if they were alike.</p></li>
+      <li><h3>Shelf life decides how forgiving a mistake is</h3><p>A loaf has one day. An extra pot of yoghurt can sell next week. The shorter the life on arrival, the more a generous order turns into waste rather than tomorrow's sales.</p></li>
+      <li><h3>Margin and disposal set the price of a spare unit</h3><p>With the bread prices assumed here, a spare loaf needs about a <b>62%</b> chance of selling to pay for itself. A buyer can work out the same number for any product from its price, cost and disposal cost.</p></li>
+      <li><h3>A lost shopper may cost more than one sale</h3><p>The model charges nothing when a shopper leaves without buying, so it favours low availability. If an empty shelf costs a store about <b id="br-ref-first">–</b> or more per unserved loaf, in lost baskets or goodwill, the stores' own 95% settings become the best tested choice; at much higher costs, even more availability pays. Nobody knows that cost for a real store without measuring it.</p></li>
+      <li><h3>The data a retailer would need</h3><p>Sales and in-stock status by hour, so that missed sales can be told apart from low demand; waste and markdowns recorded by reason; the remaining life of stock on delivery; what shoppers buy when an item is missing; and store-level costs for handling and disposal.</p></li>
+    </ol>
+    <p class="note"><span class="tag assumed">Proposed</span><span>A sensible next step would be a small pilot on bread in a few stores, recording waste, in-stock hours and lost sales before and after a lower target. That has not been done.</span></p>
   </div>
 </section>
 

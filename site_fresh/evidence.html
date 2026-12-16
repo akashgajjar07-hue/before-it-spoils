@@ -170,11 +170,11 @@
   <div class="table-scroll"><table id="byprod-table"></table></div>
 
   <h3>An invented cost for unserved demand</h3>
-  <p><span class="tag assumed">Hypothetical</span> The model charges nothing extra when a shopper finds an empty shelf. This table adds an extra cost per unserved unit, as a multiple of each product's own margin, and shows where the highest-profit tested setting then sits. The costs are invented for illustration and are not calibrated to any store.</p>
+  <p><span class="tag assumed">Hypothetical</span> The model already earns nothing on an unserved unit, so its margin is lost; it charges nothing more. This table adds an extra cost per unserved unit, as a multiple of each product's own margin, and shows which candidate then earns most. Adjusted profit = modelled profit − extra cost × unserved units, using unrounded run averages. The candidates are every tested shared setting and the stores' own 95% settings, so the chosen candidate can never earn less than the reference (checked by a regression test). Three quantities are kept apart: the two-way break-even between bread's 81.3% setting and the reference (AED 3.01 per loaf); the extra cost from which the reference is the highest-profit candidate (AED 6.56 per loaf); and the best possible setting, which has not been established because only tested settings are compared. An earlier version of this table left the reference out of the candidates and showed a shared 95.4% setting losing 10.1% to the reference at 5× margin; that row is corrected. The costs are invented for illustration and are not calibrated to any store.</p>
   <div class="table-scroll"><table id="cost-all-table"></table></div>
 
   <h2 id="ledger">Claim ledger</h2>
-  <p>Every number this site states, generated from the same data file as the charts: its value, how it is shown, its unit and denominator, the model version and runs behind it, the file and method, how far it can be trusted, and its main limit.</p>
+  <p>Every number this site states, generated from the same data file as the charts: an ID, the value before rounding, how it is shown, its unit and denominator, the model version, runs, scenario and time horizon behind it, the file and method, how far it can be trusted, and its main limit.</p>
   <div class="ledger-wrap table-scroll"><table class="data-table" id="ledger-table"></table></div>
 
   <h2 id="versions">Model version history</h2>
@@ -217,6 +217,7 @@ python tools/path_dependence.py            # December: the first day's shadow, w
 python tools/dec020_bread_low_alpha.py     # December: bounded test below 0.50 (about 3 minutes)
 python tools/hypothesis_by_product.py      # December: planned-test effects by product
 python tools/build_fresh_data.py           # data for this site, including the claim ledger</code></pre>
+  <p><a href="data/fresh.json" download>Download the data behind every chart and the claim ledger (fresh.json)</a> and <a href="data/bread_trace.json" download>the day-by-day bread trace used by Tomorrow's Order (bread_trace.json)</a>.</p>
   <p class="small muted">The December scripts only read the frozen model and write to <code>outputs/research_v2_diagnostic/</code>. Rebuilding the site data from the files in the repository reproduces <code>site_fresh/data/fresh.json</code> exactly.</p>
 
   <h2 id="sources">Sources</h2>

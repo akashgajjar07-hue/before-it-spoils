@@ -56,6 +56,7 @@ function legendItem(parent, shape, label, style) {
   s.append(label);
 }
 const C = { forest: "#204B3D", clay: "#B85D45", clayText: "#9C4A34", amber: "#D99A45", amberText: "#8C5A12", charcoal: "#25312B", muted: "#5B655F", grid: "#E7E4DB", line: "#D9D6CC" };
+const C_ = C;
 
 function axes(svg, x, y, W, H, m, yFmt, xFmt, xTicks, yTicks) {
   const g = el("g", { class: "axis" }, svg);
@@ -224,7 +225,7 @@ function hero() {
 // ---------- 60-second summary ----------
 function summary() {
   const h = D.holdout.daily_bread.P0["0.95"], hl = D.recon.headline;
-  $("#sum-bread-waste").textContent = pct(h.waste, 0);
+  $("#sum-bread-waste").textContent = pct(h.waste, 1);
   const others = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
   $("#sum-other-waste").textContent = `${pct(Math.max(...others), 1)} or less`;
   $("#sum-best-fill").textContent = pct(hl.best.fill, 0);
@@ -294,6 +295,7 @@ function orderGame() {
     st.block = pool[Math.floor(Math.random() * pool.length)];
     st.week = measured(st.store).slice(st.block * 7, st.block * 7 + 7); st.i = 0; st.log = []; evening(true);
   }
+  function replayWeek() { clearInterval(st.timer); clearTimeout(st.timer); note = "Same week again: the same shoppers arrive in the same order."; st.i = 0; st.log = []; evening(true); }
   const today = () => st.week[st.i];
   function phase(p) { st.phase = p; $$("#phases li").forEach((li) => { const k = +li.dataset.p; li.classList.toggle("now", k === p); li.classList.toggle("done", k < p); li.setAttribute("aria-current", k === p ? "step" : "false"); }); $("#game-stage").dataset.phase = p; }
   function setQ(q) {
@@ -310,7 +312,7 @@ function orderGame() {
     for (let k = 0; k < 7; k++) el("span", { class: k < st.log.length ? "done" : k === st.i ? "now" : "" }, days);
     $("#game-forecast").innerHTML = `Forecast for tomorrow: <b>${Math.round(r.forecast)} loaves</b>, give or take about ${Math.round(r.sigma)}.${note ? `<br><span class="small muted">${note}</span>` : ""}`;
     $("#decide").hidden = false; $("#receipt").hidden = true; $("#game-vs").hidden = true;
-    $("#game-go").hidden = false; $("#game-next").hidden = true; $("#game-skip").hidden = true;
+    $("#game-go").hidden = false; $("#game-next").hidden = true; $("#game-skip").hidden = true; $("#game-replay").hidden = st.log.length < 7;
     [$("#q-minus"), $("#q-plus"), $("#q-forecast"), $("#q-zero")].forEach((b) => (b.disabled = false));
     if (resetQ) setQ(Math.round(r.forecast / pack) * pack); else setQ(st.q);
     $("#live-clock").textContent = "Tonight: choose the order"; $("#live-counts").textContent = "";
@@ -382,7 +384,7 @@ function orderGame() {
     st.log.push({ day: st.i + 1, you: res, rule });
     receipt(res, rule);
     const done = st.log.length === 7;
-    $("#game-next").hidden = done;
+    $("#game-next").hidden = done; $("#game-replay").hidden = !done;
     if (done) weekEnd();
     tally();
     (done ? $("#game-new") : $("#game-next")).focus({ preventScroll: true });
@@ -406,8 +408,8 @@ function orderGame() {
     vs.innerHTML = `<h4>Week complete</h4>
       <p>${diff >= 0 ? `You made <b>${aed2(diff)}</b> more profit than the store's rule.` : `The store's rule made <b>${aed2(-diff)}</b> more profit than you.`} You ordered ${Y.q} loaves in total; the rule ordered ${M.q}.</p>
       <ul class="why-list">
-        <li><b>${ds === 0 ? "Same sales" : `${Math.abs(ds)} ${ds > 0 ? "more" : "fewer"} loaves sold`}</b> · each sale earns AED 2 above its cost: ${aed2(2 * ds)}</li>
-        <li><b>${dl === 0 ? "Same leftovers" : `${Math.abs(dl)} ${dl > 0 ? "more" : "fewer"} loaves thrown away`}</b> · each costs AED 3.30 with disposal: ${aed2(-3.3 * dl)}</li>
+        <li><b>${ds === 0 ? "Same sales" : `${Math.abs(ds)} ${ds > 0 ? "more" : "fewer"} loaves sold`}</b> · each sale earns AED ${(price - cost).toFixed(2)} above its cost: ${aed2((price - cost) * ds)}</li>
+        <li><b>${dl === 0 ? "Same leftovers" : `${Math.abs(dl)} ${dl > 0 ? "more" : "fewer"} loaves thrown away`}</b> · each costs AED ${(cost + disp).toFixed(2)} with disposal: ${aed2(-(cost + disp) * dl)}</li>
       </ul>
       <p class="small">You met ${pct(Y.d ? Y.sold / Y.d : 0, 0)} of demand and threw away ${pct(Y.q ? Y.left / Y.q : 0, 0)} of your bread; the rule met ${pct(Y.d ? M.sold / Y.d : 0, 0)} and threw away ${pct(M.q ? M.left / M.q : 0, 0)}. The rule carries extra loaves to reach its 95% target, and on bread those extra loaves often end in the bin. One week is a small sample: <a href="#sweet">see the trade-off across 30 runs</a>.</p>`;
   }
@@ -428,6 +430,7 @@ function orderGame() {
   $("#game-go").addEventListener("click", play);
   $("#game-next").addEventListener("click", () => { st.i++; note = ""; evening(true); $("#q-plus").focus({ preventScroll: true }); });
   $("#game-new").addEventListener("click", () => newWeek());
+  $("#game-replay").addEventListener("click", () => { replayWeek(); $("#q-plus").focus({ preventScroll: true }); });
   $$("#store-seg button").forEach((b) => b.addEventListener("click", () => {
     $$("#store-seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); st.store = b.dataset.store; newWeek();
   }));
@@ -627,30 +630,145 @@ function sixProducts() {
   $("#chart-six-desc").textContent = `For each product, the share of demand met at its highest-profit tested setting: ${ORDER.map((s) => `${NAMES[s].split(",")[0]} ${pct(P[s].best.fill)} (${P[s].best_position})`).join("; ")}. Dashed line at the 95% target.`;
   const t = $("#six-table"); clear(t);
   const hd = el("tr", {}, el("thead", {}, t));
-  ["Product", "Margin (AED)", "Life on arrival", "Demand met at 95% target (held-out)", "Thrown away at 95%", "Best tested: demand met", "Position", "Profit vs 95% setting, same 30 runs"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+  ["Product", "Margin (AED)", "Life on arrival", "Average lead time", "Demand swing (CV)", "Demand met at 95% target (held-out)", "Thrown away at 95%", "Best shared setting: demand met", "Thrown away there", "Unserved there (per run)", "Profit there (AED per run)", "Position", "Profit vs each store's 95% setting, same 30 runs"].forEach((h) => el("th", { scope: "col", text: h }, hd));
   const tb = el("tbody", {}, t);
   ORDER.forEach((s) => {
     const p = P[s], g = p.gain_vs_ref95_aed_paired, tr = el("tr", {}, tb);
-    [NAMES[s], p.margin.toFixed(2), lifeText(s), pct(p.holdout95.fill), pct(p.holdout95.waste), pct(p.best.fill), p.best_position,
-      `${signed(p.gain_vs_ref95_pct, 1)} (AED ${int(g.mean)}, 95% interval ${int(g.lo95)} to ${int(g.hi95)})${p.gain_is_clear ? "" : ", not distinguishable"}`]
+    [NAMES[s], p.margin.toFixed(2), lifeText(s), `${p.lead_time_days.toFixed(1)} days`, p.cv.toFixed(2), pct(p.holdout95.fill), pct(p.holdout95.waste), pct(p.best.fill), pct(p.best.waste), `${int(p.best.lost_units)} ${UNIT[s][1]}`, int(p.best.profit), p.best_position,
+      `${signed(p.gain_vs_ref95_pct, 1)} (AED ${int(g.mean)}, 95% interval ${int(g.lo95)} to ${int(g.hi95)})${p.gain_is_clear ? "" : ", not distinguishable: the 95% settings earn about the same"}`]
       .forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
   });
-  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Simulated, version 1. Best tested point: highest average profit among the tested settings, one shared setting for all 3 stores, calibration runs 1–30. Compared with each store's own 95% setting on the same runs (paired). Products are not added together: prices, units and volumes differ." }, t);
+  { const capText = "Simulated, version 1. Best shared setting: highest average profit among the tested settings when one setting is used in all 3 stores, calibration runs 1–30. Demand swing is the coefficient of variation of daily demand in the model. Low modelled waste is not real-world waste: the model has no damage, early spoilage or markdowns. Compared with each store's own 95% setting on the same runs (paired). Products are not added together: prices, units and volumes differ."; el("caption", { class: "sr", text: capText }, t); let note = $("#six-note"); if (!note) { note = el("p", { id: "six-note", class: "small muted", style: "margin:8px 0 0" }); t.closest(".table-scroll").after(note); } note.textContent = capText; }
 }
 
-// ---------- E2. illustrative cost of a missing loaf (hypothetical) ----------
-function costTable() {
-  const rows = D.stockout_cost.products.daily_bread, P = D.products.daily_bread, t = $("#cost-table"); clear(t);
-  const hd = el("tr", {}, el("thead", {}, t));
-  ["Invented extra cost per unserved loaf", "Best tested setting meets", "Its modelled profit vs the 95% setting"].forEach((h) => el("th", { scope: "col", text: h }, hd));
-  const tb = el("tbody", {}, t);
-  rows.forEach((r) => {
-    const tr = el("tr", {}, tb);
-    [r.multiple === 0 ? "None (the published model)" : `AED ${r.extra_cost_aed.toFixed(2)} (${r.multiple}× the margin)`, pct(r.best_fill), signed(r.gain_vs_ref95_pct, 1)]
-      .forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
+// ---------- E2. lost-customer cost: interactive, hypothetical (signature feature) ----------
+// Candidates are the tested settings on the calibration curve plus the stores' own 95% reference (same 30 runs).
+// Adjusted profit = profit - extra cost x unserved units: straight lines in the extra cost, so moving the slider
+// re-scores tested results only. Nothing between tested settings is estimated.
+const UNIT = { daily_bread: ["loaf", "loaves"], strawberries_250g: ["punnet", "punnets"], bagged_salad_150g: ["bag", "bags"], tomatoes_kg: ["kg", "kg"], milk_1l: ["bottle", "bottles"], yoghurt_500g: ["pot", "pots"] };
+const LCC = { sku: "daily_bread", pen: 0, raf: 0, shown: null };
+const lccAdj = (c, p) => c.profit_exact - p * c.lost_exact;
+function lccBest(cands, p) {
+  return cands.reduce((b, c) => { const d = lccAdj(c, p) - lccAdj(b, p); return d > 1e-9 || (Math.abs(d) <= 1e-9 && (c.kind === "reference" || (b.kind !== "reference" && c.fill > b.fill))) ? c : b; });
+}
+const candName = (c) => (c.kind === "reference" ? "The stores' own 95% settings" : `Shared setting ${c.alpha.toFixed(3)}`);
+function lostCustomerCost() {
+  const L = D.lost_customer_cost; if (!L) return;
+  const pg = $("#lcc-products"); clear(pg);
+  ORDER.forEach((s) => {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(s === LCC.sku), text: NAMES[s] }, pg);
+    b.addEventListener("click", () => { LCC.sku = s; LCC.pen = 0; $$("button", pg).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); lccSetup(); });
   });
-  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Hypothetical. Calibration runs 1–30, version 1, 3 stores together. Each store's own 95% setting carries the same extra cost." }, t);
-  $("#cost-note").textContent = `If each unserved loaf cost the store about AED ${P.breakeven_extra_cost_per_unserved_unit_aed.toFixed(2)} on top of its own lost margin, the 95% setting would earn as much as the ${pct(P.best.fill, 0)} setting. Whether a missing loaf costs that much is a question for real store data. For the other five products, any extra cost keeps the best tested setting at 97% of demand met or more.`;
+  const r = $("#lcc-range");
+  if (!LCC.init) { r.addEventListener("input", () => { LCC.pen = +r.value; lccRender(); }); LCC.init = true; }
+  lccSetup();
+}
+function lccSetup() {
+  const P = D.lost_customer_cost.products[LCC.sku], r = $("#lcc-range"), u = UNIT[LCC.sku];
+  r.max = P.max_extra_cost; r.step = (P.margin / 40).toFixed(3); r.value = LCC.pen;
+  $("#lcc-unit").textContent = u[0];
+  const marks = [];
+  if (P.pairwise_breakeven_best0_vs_ref) {
+    const b0 = lccBest(P.candidates, 0);
+    marks.push(`At AED ${P.pairwise_breakeven_best0_vs_ref.toFixed(2)} the ${pct(b0.fill)} setting and the stores' own 95% settings earn the same (a two-way comparison only).`);
+  }
+  if (P.reference_first_best_at !== null && P.reference_first_best_at > 0) {
+    const seg = P.envelope.find((e) => e.winner === "ref95"), upto = seg && seg.to < P.max_extra_cost - 1e-6 ? ` up to AED ${seg.to.toFixed(2)}; above that, a higher shared setting earns more` : "";
+    marks.push(`From AED ${P.reference_first_best_at.toFixed(2)} the stores' own 95% settings are the highest-profit candidate${upto}.`);
+  }
+  else if (P.reference_first_best_at === 0) marks.push("With no extra cost, the stores' own 95% settings already earn most, by a margin inside the run-to-run uncertainty.");
+  $("#lcc-marks").textContent = marks.join(" ") + ` Margin per ${u[0]}: AED ${P.margin.toFixed(2)}.`;
+  // winner table
+  const t = $("#lcc-table"); clear(t);
+  const hd = el("tr", {}, el("thead", {}, t));
+  ["Extra cost per unserved unit (AED)", "Highest adjusted profit", "Demand met", "Thrown away", "Unserved units per run"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+  const tb = el("tbody", {}, t), C = Object.fromEntries(P.candidates.map((c) => [c.id, c]));
+  P.envelope.forEach((g) => {
+    const c = C[g.winner], tr = el("tr", {}, tb);
+    [`${g.from.toFixed(2)} to ${g.to.toFixed(2)}`, candName(c), pct(c.fill), pct(c.waste), int(c.lost_units)].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
+  });
+  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: `${NAMES[LCC.sku]}: ${P.candidates.length - 1} tested shared settings plus the stores' own 95% settings, calibration runs 1–30. Each row holds until the next tested setting overtakes it; the boundaries are where two tested results earn the same.` }, t);
+  LCC.shown = null; lccRender(true);
+}
+function lccRender(instant) {
+  const P = D.lost_customer_cost.products[LCC.sku], C = P.candidates, p = LCC.pen, u = UNIT[LCC.sku];
+  $("#lcc-out").textContent = `AED ${p.toFixed(2)}`;
+  $("#lcc-mult").textContent = p ? `(${(p / P.margin).toFixed(1)}× the margin)` : "(the published model)";
+  const ref = C.find((c) => c.kind === "reference"), w = lccBest(C, p);
+  const st = $("#lcc-stats"); clear(st);
+  const row = (k, v) => { el("dt", { text: k }, st); el("dd", { text: v }, st); };
+  const vs = (txt) => (w === ref ? "" : ` (reference ${txt})`);
+  $("#lcc-winner").textContent = candName(w);
+  row("Demand met", `${pct(w.fill)}${vs(pct(ref.fill))}`);
+  row("Thrown away", `${pct(w.waste)} of stock${vs(pct(ref.waste))}`);
+  row(`Unserved ${u[1]} per run`, `${int(w.lost_units)}${vs(int(ref.lost_units))}`);
+  row(p ? "Adjusted profit per run" : "Modelled profit per run", `${aed(lccAdj(w, p))}${vs(aed(lccAdj(ref, p)))}`);
+  const diff = lccAdj(w, p) - lccAdj(ref, p), rp = lccAdj(ref, p);
+  row("Against the reference", w === ref ? "This is the reference" : `${diff >= 0 ? "+" : "−"}AED ${int(Math.abs(diff))}${rp > 0 ? ` (${signed(diff / rp * 100, 1)})` : ""}`);
+  let say;
+  const lead = p ? "At this extra cost" : "With no extra cost";
+  if (w === ref) say = `${lead} no tested shared setting beats the stores' own 95% settings for ${NAMES[LCC.sku].toLowerCase()}.`;
+  else if (w.fill < ref.fill - .002) say = `${p ? "Even with this extra cost" : "With no extra cost"}, serving fewer customers than the 95% settings earns more in the model: the ${u[1]} saved from the bin outweigh the shoppers turned away.`;
+  else say = `${lead} it pays to serve more customers than the 95% settings: the shoppers kept are worth more than the extra ${u[1]} thrown away.`;
+  if (w.kind === "shared" && (Math.abs(w.alpha - 0.505) < 1e-9 || Math.abs(w.alpha - 0.995) < 1e-9)) say += " This is the edge of the tested range, so a setting beyond it might do better.";
+  $("#lcc-say").textContent = say;
+  lccChart(P, p, w, ref, instant);
+}
+function lccChart(P, p, w, ref, instant) {
+  const svg = $("#chart-lcc"), host = svg.parentElement, W = Math.max(300, host.clientWidth), small = W < 520, H = small ? 270 : 320;
+  const m = { l: small ? 58 : 70, r: 24, t: 22, b: 44 }, C = P.candidates;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  const xs = C.map((c) => c.fill), lo = Math.floor(Math.min(...xs) * 50) / 50, hi = 1;
+  const ys0 = C.flatMap((c) => [lccAdj(c, 0), lccAdj(c, P.max_extra_cost)]);
+  const ylo = Math.min(...ys0), yhi = Math.max(...ys0), pad = (yhi - ylo) * .06;
+  const x = scale(lo, hi, m.l, W - m.r), y = scale(ylo - pad, yhi + pad, H - m.b, m.t);
+  const sig = `${LCC.sku}|${W}`;
+  if (LCC.shown !== sig) {
+    [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
+    axes(svg, x, y, W, H, m, (v) => (Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(0)}k` : v.toFixed(0)), (t) => pct(t, 0), niceTicks(lo, hi, small ? 4 : 6), niceTicks(ylo - pad, yhi + pad, 5));
+    el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Share of demand met" : "Share of demand met (tested settings)" }, svg);
+    el("text", { x: 12, y: m.t - 8, class: "ax-title", text: "Adjusted profit, AED per run" }, svg);
+    el("line", { x1: x(.95), x2: x(.95), y1: m.t, y2: H - m.b, stroke: C_.charcoal, "stroke-dasharray": "5 4", "stroke-width": 1.2 }, svg);
+    el("text", { x: x(.95) - 4, y: H - m.b - 6, "text-anchor": "end", class: "lbl halo", text: "95%" }, svg);
+    el("path", { id: "lcc-path", fill: "none", stroke: C_.forest, "stroke-width": 1.6, "stroke-opacity": .45 }, svg);
+    const g = el("g", { id: "lcc-pts" }, svg);
+    C.forEach((c) => {
+      const n = c.kind === "reference" ? marker(g, "square", 0, 0, 6, { fill: C_.amber, stroke: C_.charcoal, "stroke-width": 1.6 }) : marker(g, "circle", 0, 0, 4.2, { fill: "#fff", stroke: C_.forest, "stroke-width": 1.8 });
+      n.dataset.id = c.id; el("title", { text: `${candName(c)}: ${pct(c.fill)} met` }, n);
+    });
+    el("circle", { id: "lcc-ring", r: 11, fill: "none", stroke: C_.clay, "stroke-width": 2.6 }, svg);
+    el("text", { id: "lcc-wlab", class: "lbl halo", "font-weight": 700 }, svg);
+    el("text", { id: "lcc-rlab", class: "lbl halo" }, svg);
+    const lg = $("#lcc-legend"); clear(lg);
+    legendItem(lg, "circle", "Tested shared setting", { fill: "#fff", stroke: C_.forest });
+    legendItem(lg, "square", "Stores' own 95% settings (reference)", { fill: C_.amber, stroke: C_.charcoal, r: 5 });
+    legendItem(lg, "circle", "Highest adjusted profit", { fill: "none", stroke: C_.clay, r: 6 });
+    LCC.shown = sig; LCC.from = null;
+  }
+  const target = Object.fromEntries(C.map((c) => [c.id, lccAdj(c, p)]));
+  const from = LCC.from || target, t0 = performance.now(), dur = instant || reduced ? 0 : 260;
+  cancelAnimationFrame(LCC.raf);
+  const draw = (k) => {
+    const cur = Object.fromEntries(C.map((c) => [c.id, from[c.id] + (target[c.id] - from[c.id]) * k]));
+    $$("#lcc-pts > *").forEach((n) => {
+      const c = C.find((q) => q.id === n.dataset.id), cx = x(c.fill), cy = y(cur[c.id]);
+      if (n.tagName === "circle") { n.setAttribute("cx", cx); n.setAttribute("cy", cy); } else { n.setAttribute("x", cx - 6); n.setAttribute("y", cy - 6); }
+    });
+    const sh = C.filter((c) => c.kind === "shared").sort((a, b) => a.fill - b.fill);
+    $("#lcc-path").setAttribute("d", sh.map((c, i) => `${i ? "L" : "M"}${x(c.fill).toFixed(1)},${y(cur[c.id]).toFixed(1)}`).join(""));
+    const wx = x(w.fill), wy = y(cur[w.id]);
+    const ring = $("#lcc-ring"); ring.setAttribute("cx", wx); ring.setAttribute("cy", wy);
+    const wl = $("#lcc-wlab"), right = wx < (m.l + W - m.r) / 2;
+    wl.setAttribute("x", right ? wx + 15 : wx - 15); wl.setAttribute("y", wy - 14); wl.setAttribute("text-anchor", right ? "start" : "end");
+    wl.textContent = `Highest: ${pct(w.fill)} met`;
+    const rl = $("#lcc-rlab"), rx = x(ref.fill), ry = y(cur.ref95);
+    rl.setAttribute("x", rx - 10); rl.setAttribute("y", ry + 22); rl.setAttribute("text-anchor", "end");
+    rl.textContent = w === ref ? "" : "Stores' 95%";
+    if (k < 1) LCC.raf = requestAnimationFrame((ts) => draw(Math.min(1, (ts - t0) / dur)));
+  };
+  dur ? (LCC.raf = requestAnimationFrame(() => draw(0))) : draw(1);
+  LCC.from = target;
+  $("#chart-lcc-desc").textContent = `${NAMES[LCC.sku]}: adjusted profit of every tested setting against the share of demand met, with an extra cost of AED ${p.toFixed(2)} per unserved unit. Highest: ${candName(w)}, ${pct(w.fill)} of demand met, ${aed(lccAdj(w, p))} per run. Reference: ${pct(ref.fill)} met, ${aed(lccAdj(ref, p))}.`;
 }
 
 // ---------- E. bread ----------
@@ -659,7 +777,12 @@ function normCdf(z) { const t = 1 / (1 + .2316419 * Math.abs(z)), d = normPdf(z)
 function normInv(p) { let lo = -8, hi = 8; for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; (normCdf(mid) < p ? (lo = mid) : (hi = mid)); } return (lo + hi) / 2; }
 function breadSection() {
   const h = D.holdout.daily_bread.P0["0.95"], hl = D.recon.headline, P = D.skus.daily_bread;
-  $("#bf-waste").textContent = pct(h.waste, 0);
+  $("#bf-waste").textContent = pct(h.waste, 1);
+  if ($("#br-bread-waste")) {
+    $("#br-bread-waste").textContent = pct(h.waste, 1);
+    $("#br-other-waste").textContent = pct(Math.max(...ORDER.filter((s) => s !== "daily_bread").map((s) => D.products[s].holdout95.waste)), 1);
+    $("#br-ref-first").textContent = `AED ${D.lost_customer_cost.products.daily_bread.reference_first_best_at.toFixed(2)}`;
+  }
   const others = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
   $("#bf-waste-p").textContent = `${int(h.wasted_units)} of ${int(h.supplied_units)} loaves received in an average run of the 100-run held-out test (3 stores, 91 days), with ${pct(h.fill)} of demand met. The other five products threw away between ${pct(Math.min(...others), 0)} and ${pct(Math.max(...others), 1)} at the same target.`;
   $("#bf-gain").textContent = `+${hl.holdout90_vs_95_pct.toFixed(1)}%`;
@@ -669,7 +792,7 @@ function breadSection() {
   $("#bf-cr").textContent = cr.toFixed(2);
   $("#bf-cr-p").textContent = `AED ${cu.toFixed(2)} gained per loaf sold, AED ${co.toFixed(2)} lost per loaf left: ${cu.toFixed(0)} ÷ ${(cu + co).toFixed(2)} = ${cr.toFixed(2)}. In the one-day textbook model this is the chance of covering all of a day's demand, not the share of demand met. With average bread demand of ${mu} loaves and typical swings, covering every loaf on ${pct(cr, 0)} of days still meets roughly ${pct(fillTxt, 0)} of demand (a simplified textbook calculation, not a simulation result). It is not advice to meet 38% of demand.`;
   $("#why-can").textContent = `Inside this model, meeting less bread demand than 95% earned clearly more. In the held-out test, aiming for 90% earned ${hl.holdout90_vs_95_pct.toFixed(1)}% more than aiming for 95%. On the tuning runs, meeting a little over 80% earned ${hl.gain_pct.toFixed(0)}% more in version 1 and ${hl.v2_gain_pct.toFixed(0)}% more in the version 2 check, each against 95% on the same runs. Every version 1 setting that met 81–87% of demand earned at least ${hl.band_min_gain_v1.toFixed(0)}% more.`;
-  costTable();
+  lostCustomerCost();
   // marginal loaf bar fill
   const mf = $(".mg-fill"); if (mf) mf.style.setProperty("--to", "62%");
   // versions chart: v1 fine grid (published sweep) vs v2 check (coarse grid)

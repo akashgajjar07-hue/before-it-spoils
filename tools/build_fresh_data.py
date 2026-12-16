@@ -56,7 +56,8 @@ def point(b, n):
     return {"fill": round(b["sold"] / b["demand"], 6), "waste": round(b["wasted"] / sup, 6) if sup else 0.0,
             "profit": round(b["contribution"] / n), "lost_units": round(b["lost"] / n), "wasted_units": round(b["wasted"] / n),
             "sold_units": round(b["sold"] / n), "demand_units": round(b["demand"] / n), "supplied_units": round(sup / n),
-            "lost_margin_memo": round(b["memo_lost_sales_margin"] / n)}
+            "lost_margin_memo": round(b["memo_lost_sales_margin"] / n),
+            "profit_exact": round(b["contribution"] / n, 3), "lost_exact": round(b["lost"] / n, 3)}
 
 curves = {s: {p: [] for p in POL} for s in SKUS}
 for (_, s, p, a), b in sorted(cal.items()):
@@ -247,6 +248,7 @@ def paired_ci(sku, alphas_a, alphas_b):
 def expect(dist):
     return round(sum(float(k) * v for k, v in dist.items()), 2)
 
+PNAME = {"daily_bread": "Bread", "strawberries_250g": "Strawberries", "bagged_salad_150g": "Bagged salad", "milk_1l": "Milk", "tomatoes_kg": "Tomatoes", "yoghurt_500g": "Yoghurt"}
 products = {}
 for s in SKUS:
     c = curves[s]["P0"]; best = max(c, key=lambda x: x["profit"]); ref = cal_ref95[s]["P0"]; cfg = skus_cfg[s]
@@ -269,20 +271,68 @@ for s in SKUS:
         "breakeven_extra_cost_per_unserved_unit_aed": round(dp / dl, 2) if dl > 0 and dp > 0 else None,
     }
 
-# Illustrative stockout-cost sensitivity: charge an extra cost for every unserved unit, as a multiple of the
-# product's own margin (0 = the published model). Hypothetical; not calibrated to any store.
+# Illustrative lost-customer cost. Adjusted profit = modelled profit - P x unserved units, where P is an EXTRA cost per
+# unserved unit on top of the margin the model already does not earn (profit never counts unsold demand as revenue,
+# so P does not double-count). Candidate set: every tested shared setting on the calibration curve PLUS the stores'
+# own 95% reference, all on the same 30 calibration runs. Because the reference is a candidate, the chosen candidate
+# can never earn less than the reference (tests/test_site_figures.py). Hypothetical; not calibrated to any store.
+def lcc_candidates(s):
+    ref = cal_ref95[s]["P0"]; out = []
+    for x in curves[s]["P0"]:
+        out.append({"id": f"a{x['alpha']:.3f}", "kind": "shared", "alpha": x["alpha"], "label": f"Shared setting {x['alpha']:.3f}",
+                    **{k: x[k] for k in ("fill", "waste", "profit", "lost_units", "wasted_units", "sold_units", "demand_units", "profit_exact", "lost_exact")}})
+    out.append({"id": "ref95", "kind": "reference", "alpha": None, "alphas": ref["alphas"], "label": "Each store's own 95% setting (reference)",
+                **{k: ref[k] for k in ("fill", "waste", "profit", "lost_units", "wasted_units", "sold_units", "demand_units", "profit_exact", "lost_exact")}})
+    return out
+
+def lcc_best(cands, pen):
+    # ties go to the reference, then to the higher-service candidate
+    return max(cands, key=lambda c: (round(c["profit_exact"] - pen * c["lost_exact"], 9), c["kind"] == "reference", c["fill"]))
+
+def lcc_envelope(cands, pmax):
+    """Exact winner intervals of max_c(profit_c - P*lost_c) for P in [0, pmax] (straight lines, no interpolation of results)."""
+    segs, p = [], 0.0
+    while p < pmax - 1e-12:
+        w = lcc_best(cands, p + 1e-4)
+        nxt = pmax
+        for c in cands:
+            if c["lost_exact"] < w["lost_exact"]:
+                x = (w["profit_exact"] - c["profit_exact"]) / (w["lost_exact"] - c["lost_exact"])
+                if p + 1e-4 < x < nxt:
+                    nxt = x
+        segs.append({"from": round(p, 4), "to": round(nxt, 4), "winner": w["id"]})
+        p = nxt
+    return segs
+
+LCC_MAX_MULT = 8
+lost_customer_cost = {"label": "HYPOTHETICAL: extra cost per unserved unit on top of the margin the model already does not earn. Not measured; not calibrated.",
+                      "formula": "adjusted profit = modelled profit - extra cost per unserved unit x unserved units",
+                      "basis": "calibration runs 1-30, model version 1, 3 stores together, AED per 91 days",
+                      "products": {}}
+for s in SKUS:
+    cands = lcc_candidates(s); mg = products[s]["margin"]; pmax = round(LCC_MAX_MULT * mg, 2)
+    env = lcc_envelope(cands, pmax)
+    ref = next(c for c in cands if c["id"] == "ref95")
+    b0 = lcc_best(cands, 0)
+    pair = round((b0["profit_exact"] - ref["profit_exact"]) / (b0["lost_exact"] - ref["lost_exact"]), 2) if b0["lost_exact"] > ref["lost_exact"] and b0["profit_exact"] > ref["profit_exact"] else None
+    ref_wins = [g for g in env if g["winner"] == "ref95"]
+    lost_customer_cost["products"][s] = {"margin": mg, "max_extra_cost": pmax, "candidates": cands, "envelope": env,
+                                         "pairwise_breakeven_best0_vs_ref": pair,
+                                         "reference_first_best_at": ref_wins[0]["from"] if ref_wins else None}
+
 MULTS = [0, 1, 2, 5]
 stockout_cost = {"label": "HYPOTHETICAL sensitivity: extra cost per unserved unit, as a multiple of the product's own margin. Not measured; not calibrated.",
                  "multiples": MULTS, "products": {}}
 for s in SKUS:
-    mg = products[s]["margin"]; ref = cal_ref95[s]["P0"]; rows = []
+    mg = products[s]["margin"]; cands = lost_customer_cost["products"][s]["candidates"]; ref = cands[-1]; rows = []
     for m in MULTS:
-        adj = lambda x: x["profit"] - m * mg * x["lost_units"]
-        b = max(curves[s]["P0"], key=adj)
-        rows.append({"multiple": m, "extra_cost_aed": round(m * mg, 2), "best_alpha": b["alpha"], "best_fill": b["fill"],
+        pen = m * mg; adj = lambda x: x["profit_exact"] - pen * x["lost_exact"]
+        b = lcc_best(cands, pen)
+        rows.append({"multiple": m, "extra_cost_aed": round(pen, 2), "best_id": b["id"], "best_is_reference": b["id"] == "ref95",
+                     "best_alpha": b["alpha"], "best_fill": b["fill"], "best_waste": b["waste"], "best_lost_units": b["lost_units"],
                      "best_adjusted_profit": round(adj(b)), "ref95_adjusted_profit": round(adj(ref)),
                      "gain_vs_ref95_pct": round((adj(b) / adj(ref) - 1) * 100, 1) if adj(ref) > 0 else None,
-                     "at_edge": abs(b["alpha"] - CAL_GRID[0]) < 1e-9 or abs(b["alpha"] - CAL_GRID[-1]) < 1e-9})
+                     "at_edge": b["alpha"] is not None and (abs(b["alpha"] - CAL_GRID[0]) < 1e-9 or abs(b["alpha"] - CAL_GRID[-1]) < 1e-9)})
     stockout_cost["products"][s] = rows
 
 a050 = json.loads((DIAG / "alpha_050_trace.json").read_text())
@@ -304,12 +354,14 @@ december = {
     "pack_lock": plock,
 }
 
-data["products"] = products; data["stockout_cost"] = stockout_cost; data["december"] = december
+data["products"] = products; data["stockout_cost"] = stockout_cost; data["lost_customer_cost"] = lost_customer_cost; data["december"] = december
 (OUT / "fresh.json").write_text(json.dumps(data, separators=(",", ":")))
 for s, p in products.items():
     print(f"{s:18s} best {p['best']['fill']:.3f} ({p['best_position']}) gain {p['gain_vs_ref95_pct']}% paired AED {p['gain_vs_ref95_aed_paired']} breakeven {p['breakeven_extra_cost_per_unserved_unit_aed']}")
 for s, rows in stockout_cost["products"].items():
-    print(s, [(r["multiple"], round(r["best_fill"], 3), r["gain_vs_ref95_pct"], r["at_edge"]) for r in rows])
+    print(s, [(r["multiple"], r["best_id"], round(r["best_fill"], 3), r["gain_vs_ref95_pct"], r["at_edge"]) for r in rows])
+for s, v in lost_customer_cost["products"].items():
+    print(s, "pair", v["pairwise_breakeven_best0_vs_ref"], "ref first best at", v["reference_first_best_at"], [(g["from"], g["to"], g["winner"]) for g in v["envelope"]])
 
 # ---- Claim ledger: every number the site states, with where it comes from (generated, never typed) ------------
 cr = (skus_cfg["daily_bread"]["price_aed"] - skus_cfg["daily_bread"]["cost_aed"])
@@ -317,9 +369,13 @@ co = skus_cfg["daily_bread"]["cost_aed"] + pol_cfg["common"]["costs"]["disposal_
 bp = {r["sku"]: r for r in hbp["rows"]}
 oth = [holdout[s]["P0"]["0.95"]["waste"] for s in SKUS if s != "daily_bread"]
 A_ = december["dec020"]
-def L(claim, value, displayed, unit, denominator, version, runs, source, method, status, limitation):
+HORIZON = "91 measured days after a 42-day warm-up; per run, 3 stores together"
+def L(claim, value, displayed, unit, denominator, version, runs, source, method, status, limitation, scenario="baseline demand, no stress scenario", horizon=HORIZON):
+    # Registry fields (master brief s.25): id, wording, source, version, experiment, comparison, scenario, horizon,
+    # metric definition, unrounded value, displayed value, limitation.
     return {"claim": claim, "value": value, "displayed": displayed, "unit": unit, "denominator": denominator, "version": version,
-            "runs": runs, "source": source, "method": method, "status": status, "limitation": limitation}
+            "runs": runs, "source": source, "method": method, "status": status, "limitation": limitation,
+            "experiment": runs, "comparison": denominator, "scenario": scenario, "horizon": horizon, "metric": f"{unit}; {method}"}
 HO = "outputs/research/tables/run_records.parquet (holdout)"; CA = "outputs/research/tables/run_records.parquet (calibration)"
 ledger = [
     L("Aiming for 90% of bread demand instead of 95% earned more modelled profit", recon["headline"]["holdout90_vs_95_pct"], f"+{recon['headline']['holdout90_vs_95_pct']:.1f}%",
@@ -330,7 +386,7 @@ ledger = [
     L("Lowest reliable bread setting earned more than each store's 95% setting", best1["profit"] / ref1["profit"] - 1, f"+{(best1['profit'] / ref1['profit'] - 1) * 100:.0f}% (81.3% met)",
       "% change in profit", "profit with each store's 95% setting, same runs", "v1 published", "30 tuning runs (1-30)", CA, "same runs, paired", "secondary (tuning runs)",
       "Best point sits at the lowest reliable setting; not a held-out result"),
-    L("Bread thrown away at the 95% target", h95["waste"], f"{h95['waste']:.0%}", "share of stock received", "opening stock + deliveries", "v1 published", "100 held-out runs", HO,
+    L("Bread thrown away at the 95% target", h95["waste"], f"{h95['waste']:.1%}", "share of stock received", "opening stock + deliveries", "v1 published", "100 held-out runs", HO,
       "expired / (opening + received)", "primary", "Assumed one-day shelf life and prices"),
     L("Other five products thrown away at 95%, highest", max(oth), f"{max(oth):.1%} or less", "share of stock received", "opening stock + deliveries", "v1 published", "100 held-out runs", HO,
       "as above", "primary", "Model has no early spoilage, damage, shocks or markdowns, so waste is understated"),
@@ -352,17 +408,23 @@ ledger = [
       "plan fixed in config/decisions/DEC-020.json before running; paired t-interval", "diagnostic", "Frozen confirmation rule misfired on arm A; that holdout run carries no information"),
     L("Bread critical ratio", cr / (cr + co), f"{cr / (cr + co):.2f}", "probability", "-", "assumed prices", "none (formula)", "config/policies_frozen_v1.json", "margin / (margin + loss on a leftover)", "teaching example", "Textbook one-day model, not a simulation result"),
     L("Chance an extra loaf must have of selling to pay", co / (cr + co), f"{co / (cr + co):.0%}", "probability", "-", "assumed prices", "none (formula)", "config/policies_frozen_v1.json", "loss / (margin + loss)", "teaching example", "Same assumptions as above"),
-    L("Extra cost per unserved loaf at which 95% earns as much as 81%", products["daily_bread"]["breakeven_extra_cost_per_unserved_unit_aed"],
-      f"AED {products['daily_bread']['breakeven_extra_cost_per_unserved_unit_aed']:.2f}", "AED per unserved loaf", "-", "v1", "30 tuning runs", CA, "profit gap / unserved-units gap", "hypothetical", "Not measured from any store"),
+    L("Two-way break-even: extra cost per unserved loaf at which the stores' 95% settings earn as much as the 81.3% setting", lost_customer_cost["products"]["daily_bread"]["pairwise_breakeven_best0_vs_ref"],
+      f"AED {lost_customer_cost['products']['daily_bread']['pairwise_breakeven_best0_vs_ref']:.2f}", "AED per unserved loaf", "81.3% setting vs stores' own 95% settings", "v1", "30 tuning runs", CA,
+      "unrounded profit gap / unrounded unserved-units gap", "hypothetical", "A two-way comparison only; other tested settings earn more at this cost. Not measured from any store"),
+    L("Extra cost per unserved loaf from which the stores' 95% settings are the highest-profit tested candidate", lost_customer_cost["products"]["daily_bread"]["reference_first_best_at"],
+      f"AED {lost_customer_cost['products']['daily_bread']['reference_first_best_at']:.2f}", "AED per unserved loaf", "all tested shared settings plus the stores' own 95% settings", "v1", "30 tuning runs", CA,
+      "upper envelope of adjusted profit = profit - cost x unserved units", "hypothetical", "Among tested settings only; the best possible setting is not established"),
 ]
 for s in SKUS:
     p = products[s]
-    ledger.append(L(f"{s}: demand met at the highest-profit tested setting", p["best"]["fill"], f"{p['best']['fill']:.1%}", "share of demand", f"{s} demand", "v1 published",
-                    "30 tuning runs", CA, "max profit over tested grid 0.505-0.995", "secondary (tuning runs)",
-                    f"{p['best_position']}; vs 95% setting {p['gain_vs_ref95_pct']:+.1f}%{'' if p['gain_is_clear'] else ' (not distinguishable)'}"))
+    ledger.append(L(f"{PNAME[s]}: demand met at the highest-profit shared setting (one setting for all three stores)", p["best"]["fill"], f"{p['best']['fill']:.1%}", "share of demand", f"{PNAME[s].lower()} demand", "v1 published",
+                    "30 tuning runs", CA, "max profit over tested shared grid 0.505-0.995", "secondary (tuning runs)",
+                    f"{p['best_position']}; vs each store's own 95% setting {p['gain_vs_ref95_pct']:+.1f}%{'' if p['gain_is_clear'] else ' (not distinguishable; the 95% settings may earn as much or more)'}"))
 for r in recon["rows"]:
     if r["status"] == "retired":
         ledger.append(L(f"Retired figure: {r['figure']}", r["gain_pct"], r["figure"], "-", "-", r["version"], r["experiment"], "reconciliation table", r["basis"], "retired", "Not quoted on the site"))
+for i, r in enumerate(ledger, 1):
+    r["id"] = f"BIS-{i:02d}"
 data["ledger"] = ledger
 (OUT / "fresh.json").write_text(json.dumps(data, separators=(",", ":")))
 print("ledger rows", len(ledger))

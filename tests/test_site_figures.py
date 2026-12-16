@@ -129,3 +129,102 @@ def test_no_first_person_authorship_on_main_page():
     import re
     text = re.sub(r"<[^>]+>", " ", (SITE / "index.html").read_text())
     assert not re.search(r"\bI (built|found|fixed|confirmed|cannot|chose)\b|What I ", text)
+
+
+# ---- Lost-customer cost (final master brief, section 12.1) ----------------------------------------------------
+def _adj(c, pen):
+    return c["profit_exact"] - pen * c["lost_exact"]
+
+
+def test_lost_customer_cost_reference_is_a_candidate_and_never_beaten_by_choice(D):
+    """When the stores' own 95% reference is in the candidate set, the highest adjusted-profit candidate can never
+    earn less than that reference, at any extra cost per unserved unit."""
+    L = D["lost_customer_cost"]
+    assert L["label"].startswith("HYPOTHETICAL")
+    for s in SKUS:
+        P = L["products"][s]; C = P["candidates"]
+        ref = [c for c in C if c["kind"] == "reference"]
+        assert len(ref) == 1 and ref[0]["id"] == "ref95"
+        assert len([c for c in C if c["kind"] == "shared"]) == len(D["curves"][s]["P0"])  # complete tested set
+        steps = int(P["max_extra_cost"] * 100)
+        for i in range(steps + 1):
+            pen = i / 100
+            best = max(_adj(c, pen) for c in C)
+            assert best >= _adj(ref[0], pen) - 1e-9
+
+
+def test_lost_customer_cost_envelope_matches_brute_force(D):
+    for s in SKUS:
+        P = D["lost_customer_cost"]["products"][s]; C = {c["id"]: c for c in P["candidates"]}
+        env = P["envelope"]
+        assert env[0]["from"] == 0 and abs(env[-1]["to"] - P["max_extra_cost"]) < 1e-6
+        for a, b in zip(env, env[1:]):
+            assert a["to"] == b["from"] and a["winner"] != b["winner"]
+        for g in env:
+            mid = (g["from"] + g["to"]) / 2
+            top = max(_adj(c, mid) for c in C.values())
+            assert abs(_adj(C[g["winner"]], mid) - top) < 1e-6
+
+
+def test_lost_customer_cost_table_rows_use_full_candidate_set(D):
+    rows = {r["multiple"]: r for r in D["stockout_cost"]["products"]["daily_bread"]}
+    assert rows[0]["best_alpha"] == 0.505 and rows[0]["gain_vs_ref95_pct"] == 46.0
+    # At AED 10 per unserved loaf the stores' own 95% settings earn most: no shared setting beats them.
+    assert rows[5]["best_is_reference"] and rows[5]["gain_vs_ref95_pct"] == 0.0
+    for s in SKUS:
+        for r in D["stockout_cost"]["products"][s]:
+            assert r["gain_vs_ref95_pct"] is None or r["gain_vs_ref95_pct"] >= 0
+    # The pairwise break-even (81.3% setting vs reference) is a different quantity from the point where the
+    # reference becomes the highest-profit candidate.
+    B = D["lost_customer_cost"]["products"]["daily_bread"]
+    assert B["pairwise_breakeven_best0_vs_ref"] == 3.01
+    assert 6.5 < B["reference_first_best_at"] < 6.6
+
+
+def test_exact_and_rounded_values_agree(D):
+    for s in SKUS:
+        for c in D["lost_customer_cost"]["products"][s]["candidates"]:
+            assert abs(c["profit_exact"] - c["profit"]) <= 0.5 and abs(c["lost_exact"] - c["lost_units"]) <= 0.5
+
+
+def test_evidence_prose_matches_lost_customer_cost_data():
+    """The evidence room states the two bread thresholds in prose; they must match the generated data."""
+    import json, pathlib
+    root = pathlib.Path(__file__).resolve().parents[1]
+    d = json.loads((root / "site_fresh/data/fresh.json").read_text())
+    b = d["lost_customer_cost"]["products"]["daily_bread"]
+    html = (root / "site_fresh/evidence.html").read_text()
+    assert f"AED {b['pairwise_breakeven_best0_vs_ref']:.2f} per loaf" in html
+    assert f"AED {b['reference_first_best_at']:.2f} per loaf" in html
+
+
+def test_ledger_rows_have_registry_fields_and_unique_ids():
+    import json, pathlib
+    root = pathlib.Path(__file__).resolve().parents[1]
+    led = json.loads((root / "site_fresh/data/fresh.json").read_text())["ledger"]
+    ids = [r["id"] for r in led]
+    assert len(ids) == len(set(ids))
+    for r in led:
+        for k in ("claim", "value", "displayed", "unit", "denominator", "version", "experiment", "comparison", "scenario", "horizon", "metric", "source", "status", "limitation"):
+            assert k in r, (r["id"], k)
+    bw = next(r for r in led if r["claim"] == "Bread thrown away at the 95% target")
+    assert bw["displayed"] == f"{bw['value']:.1%}"
+
+
+def test_tomorrows_order_rule_receipts_match_trace_for_every_store_and_week():
+    """The game replays each store's recorded day hour by hour. For the store rule, that replay must reproduce
+    the simulation's own sold, wasted and unserved counts on every measured day of every store."""
+    import json, pathlib
+    root = pathlib.Path(__file__).resolve().parents[1]
+    T = json.loads((root / "site_fresh/data/bread_trace.json").read_text())
+    for s in ("S1", "S2", "S3"):
+        days = [r for r in T[s]["days"] if r["day"] >= 43]
+        assert len(days) // 7 >= 12
+        for r in days:
+            assert len(r["hourly_demand"]) == 24 and sum(r["hourly_demand"]) == r["demand"]
+            stock, sold = r["received"], 0
+            for d in r["hourly_demand"]:
+                x = min(stock, d); stock -= x; sold += x
+            assert sold == r["sold"], (s, r["day"])
+            assert r["received"] - sold == r["wasted"], (s, r["day"])
+            assert r["demand"] - sold == r["lost"], (s, r["day"])
