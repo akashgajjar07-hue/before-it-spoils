@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="t"><title id="t">Evening in the back office: a tablet shows tomorrow's forecast under a warm desk lamp, with a dusk sky in the window</title>
+<defs><radialGradient id="cr" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EBBE84"/><stop offset=".4" stop-color="#D39552"/><stop offset="1" stop-color="#8E5527"/></radialGradient><symbol id="loaf" viewBox="0 0 60 34" overflow="visible"><path d="M2 22C3 9 16 2 30 2s27 6 28 19c0 9-11 12-28 12S1 30 2 22z" fill="url(#cr)"/><path d="M16 17c4-6 9-9 15-10M27 20c4-6 9-9 15-10" stroke="#F1D7A8" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B4656"/><stop offset=".6" stop-color="#8C6A5A"/><stop offset="1" stop-color="#E7A25A"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="480" height="300" fill="#E3D6BE"/>
+<rect x="300" y="26" width="150" height="120" rx="4" fill="url(#sky)"/>
+<path d="M375 26v120M300 86h150" stroke="#F4EFE5" stroke-width="6"/>
+<rect x="300" y="26" width="150" height="120" rx="4" fill="none" stroke="#F4EFE5" stroke-width="8"/>
+<circle cx="420" cy="52" r="9" fill="#F6E3C4"/><circle cx="425" cy="48" r="8" fill="#2E4A5A"/>
+<path d="M0 206h480v94H0z" fill="#C9B08A"/><path d="M0 206h480" stroke="#B39770" stroke-width="4"/>
+<path d="M60 0l40 110h-80z" fill="url(#glow)" transform="translate(70 30)"/>
+<path d="M120 40l26 30h-52z" fill="#204B3D"/><path d="M120 70v120" stroke="#25312B" stroke-width="5"/><ellipse cx="120" cy="198" rx="30" ry="7" fill="#25312B"/>
+<ellipse cx="250" cy="216" rx="120" ry="12" fill="#5A3E22" opacity=".3" filter="url(#soft)"/>
+<rect x="150" y="96" width="200" height="118" rx="12" fill="#25312B"/>
+<rect x="160" y="106" width="180" height="98" rx="5" fill="#FAFCF9"/>
+<text x="172" y="124" font-family="Arial, sans-serif" font-size="10" fill="#5B655F" letter-spacing="1">TOMORROW · BREAD</text>
+<g fill="#DCE7E1"><rect x="174" y="160" width="14" height="30"/><rect x="194" y="150" width="14" height="40"/><rect x="214" y="166" width="14" height="24"/><rect x="234" y="146" width="14" height="44"/></g>
+<rect x="254" y="140" width="14" height="50" fill="#D99A45"/>
+<path d="M174 190h100" stroke="#5B655F"/>
+<text x="286" y="150" font-family="Georgia, serif" font-size="13" fill="#204B3D">Order</text>
+<text x="286" y="176" font-family="Georgia, serif" font-size="24" fill="#204B3D">50</text>
+<use href="#loaf" x="360" y="178" width="70" height="40"/>
+</svg>

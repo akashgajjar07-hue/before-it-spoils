@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before It Spoils · How much fresh food should a store order?</title>
-<meta name="description" content="A supply chain research project by Akash Gajjar: a simulation of how much fresh food a grocery store should order when tomorrow's demand is uncertain.">
+<meta name="claude:search" content="A research portfolio site about how much fresh food a grocery store should order when tomorrow's demand is uncertain. Visitors watch one simulated day of bread sell from delivery to closing, place a week of bread orders against a simulated store with a receipt each day, compare six fresh products, explore a profit and waste trade-off curve and read what the experiments found. Warm editorial look on fresh white and oat, forest green and amber accents, original illustrations.">
+<meta name="description" content="Before It Spoils: a supply chain research project by Akash Gajjar. A simulation of how much fresh food a grocery store should order when tomorrow's demand is uncertain.">
 <link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fresh.css">
@@ -22,6 +23,7 @@
     <ul class="nav" id="nav">
       <li><a href="#life">Life of fresh food</a></li>
       <li><a href="#order">Tomorrow's order</a></li>
+      <li><a href="#products">Six products</a></li>
       <li><a href="#sweet">The sweet spot</a></li>
       <li><a href="#bread">Why bread</a></li>
       <li><a href="#findings">Findings</a></li>
@@ -31,47 +33,45 @@
 </header>
 
 <main id="main">
-<!-- A. Homepage -->
+<!-- A. Hero: one simulated day -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div>
       <p class="kicker">Supply chain research · fresh grocery</p>
       <h1 id="hero-title">Fresh today.<br><em>Waste tomorrow?</em></h1>
       <p class="tension">Order too little, lose a sale. Order too much, waste the food.</p>
-      <p class="lede">Every evening a store manager decides how much bread, salad and milk to order for tomorrow, before anyone knows how many customers will come. I built a simulation of a three-store grocery network to measure what that choice costs, product by product.</p>
+      <p class="lede">Every evening a store manager orders tomorrow's bread, salad and milk before anyone knows how much will sell. I built a simulation of three grocery stores to measure what that choice costs, product by product.</p>
       <div class="cta">
         <a class="btn primary" href="#order">Place tomorrow's order</a>
         <a class="btn ghost" href="#summary">The 60-second summary</a>
       </div>
     </div>
     <article class="day-card fade" aria-labelledby="day-title">
-      <div class="photo-slot" data-photo="hero"><div class="ph"><span>Morning delivery, evening count</span></div></div>
       <div class="day-head">
-        <h2 id="day-title">One day of bread in Store 1</h2>
+        <h2 id="day-title">One simulated day of bread, Store 1</h2>
         <span class="tag sim" title="Produced by the simulation model">Simulated</span>
       </div>
-      <div class="moments">
-        <div class="moment morning">
-          <div class="when"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg>Morning delivery</div>
-          <div class="big" id="hero-received">–</div>
-          <div class="what">loaves on the shelf, ordered last night</div>
-        </div>
-        <svg class="arrow" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <div class="moment evening">
-          <div class="when"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>At closing</div>
-          <div class="big" id="hero-left">–</div>
-          <div class="what" id="hero-left-what">loaves left, thrown away tonight</div>
-        </div>
+      <div class="shelf-stage" id="hero-stage">
+        <svg id="hero-shelf" viewBox="0 0 520 300" role="img" aria-labelledby="hero-shelf-desc"><desc id="hero-shelf-desc">A bread shelf through one simulated day.</desc></svg>
+        <div class="clock-badge" aria-hidden="true"><span id="hero-clock">Delivery</span></div>
+      </div>
+      <div class="scrub">
+        <button type="button" class="play" id="hero-play" aria-label="Play the day">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M7 5l12 7-12 7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+        <label class="sr" for="hero-hour">Time of day</label>
+        <input type="range" id="hero-hour" min="0" max="25" step="1" value="0">
       </div>
       <figure class="hour-strip">
-        <figcaption><span>Customers through the day, hour by hour</span><span id="hero-day-total"></span></figcaption>
-        <svg id="hero-hours" class="chart" viewBox="0 0 480 90" role="img" aria-labelledby="hero-hours-desc"><desc id="hero-hours-desc">Hourly customer demand for bread on the selected day.</desc></svg>
-        <div class="outcome-line">
-          <span class="key"><i class="sw sold" aria-hidden="true"></i>Loaves sold in that hour</span>
-          <span class="key" id="hero-unmet-key" hidden><i class="sw unmet" aria-hidden="true"></i>Wanted bread, none left</span>
-        </div>
+        <figcaption><span>Loaves sold in each hour of the model day</span><span id="hero-day-total"></span></figcaption>
+        <svg id="hero-hours" class="chart" viewBox="0 0 480 90" role="img" aria-labelledby="hero-hours-desc"><desc id="hero-hours-desc">Hourly bread sales on the selected day.</desc></svg>
       </figure>
-      <p class="note small"><span class="tag sim">Simulated</span><span>One day from the model's published run (version 1, held-out test run 1001). Demand follows weekday and hourly shapes measured in real store data.</span></p>
+      <div class="moments three" aria-live="polite">
+        <div class="moment morning"><div class="when">Delivered</div><div class="big" id="hero-received">–</div><div class="what">loaves, ordered last night</div></div>
+        <div class="moment sold"><div class="when">Sold</div><div class="big" id="hero-sold">–</div><div class="what" id="hero-sold-what">loaves through the day</div></div>
+        <div class="moment evening"><div class="when">Left at closing</div><div class="big" id="hero-left">–</div><div class="what" id="hero-left-what">loaves, thrown away tonight</div></div>
+      </div>
+      <p class="note small"><span class="tag sim">Simulated</span><span>One simulated day from the model's held-out test (version 1, run 1001, model day 47). Demand follows weekday and hourly shapes measured in real store data; the model spreads demand over all 24 hours, so a few sales fall before a normal opening time.</span></p>
     </article>
   </div>
 </section>
@@ -83,16 +83,14 @@
       <div>
         <p class="kicker">The 60-second summary</p>
         <h2 id="summary-title">How much fresh food should a store order when tomorrow is uncertain?</h2>
-        <p style="margin-top:16px">A research project by Akash Gajjar, built toward supply chain planning and analytics work in the UAE.</p>
-        <div class="skills" aria-label="Skills shown">
-          <span>Inventory policy design</span><span>Demand forecasting</span><span>Python simulation</span><span>Experiment design</span><span>Statistics</span><span>Data validation</span><span>Excel modelling</span>
-        </div>
+        <dl class="scale-strip" id="scale-strip" aria-label="Scale of the study"></dl>
       </div>
       <ol class="summary-list">
-        <li><h3>What I built</h3><p>A day-by-day simulation of 6 fresh products in 3 fictional Abu Dhabi stores, testing 5 ordering rules. Customer patterns come from <span id="sum-frn">FreshRetailNet-50K</span>, a public dataset of 50,000 real store-product series.</p></li>
-        <li><h3>What I found</h3><p>One availability target does not suit every product. Aiming to serve 95% of bread customers threw away <b id="sum-bread-waste">about a quarter</b> of the bread. The other five products wasted <b id="sum-other-waste">under 2%</b> at the same target.</p></li>
-        <li><h3>The trade-off</h3><p>In the model, bread made <b>over 40% more profit</b> when the store served roughly 79–87% of its bread customers instead of 95%. That leaves out the cost of customers who leave disappointed.</p></li>
-        <li><h3>What stayed unproven</h3><p>Two of my three main policy tests were inconclusive: the freshness rules could not reach the same availability on bread, so a fair comparison was not possible. I report that rather than hide it.</p></li>
+        <li><h3>The problem</h3><p>Fresh food is ordered a day or two ahead, before demand is known. Too little loses sales; too much ends in the bin. The shorter the shelf life, the less room there is to recover from a wrong guess.</p></li>
+        <li><h3>What I built</h3><p>A day-by-day simulation of 6 fresh products in 3 fictional Abu Dhabi stores, testing 5 ordering rules. Demand shapes come from <a href="evidence.html#data">FreshRetailNet-50K</a>, a public dataset of real store sales; the stores, products and prices are invented.</p></li>
+        <li><h3>What I found</h3><p>One availability target does not suit every product. Aiming to meet 95% of bread demand threw away <b id="sum-bread-waste">about a quarter</b> of the bread delivered. The other five products threw away <b id="sum-other-waste">under 2%</b> at the same target.</p></li>
+        <li><h3>The trade-off</h3><p>On the same 30 runs, the lowest reliable bread setting met <b id="sum-best-fill">81%</b> of demand and earned <b id="sum-gain">46%</b> more profit than each store's 95% setting. The profit figure leaves out what a missing loaf costs in lost baskets and goodwill.</p></li>
+        <li><h3>What stayed unproven</h3><p>Two of three planned policy tests were inconclusive because the rules did not meet the same share of demand, and the bread profit peak sits at the edge of the tested range, so I cannot name a best target.</p></li>
       </ol>
     </div>
   </div>
@@ -106,29 +104,54 @@
         <p class="kicker">The life of fresh food</p>
         <h2 id="life-title">Every product is racing a clock.</h2>
       </div>
-      <p class="lede">An order placed tonight arrives tomorrow with only a few days of life left. Whatever is not sold before its date is thrown away. The shorter the clock, the harder the decision.</p>
+      <p class="lede">An order placed tonight arrives with only a few days of life left. Whatever is not sold in time is thrown away. The shorter the clock, the fewer chances a store has to fix a wrong order.</p>
     </div>
-    <ol class="journey" id="journey" aria-label="How one order moves through a store">
-      <li><span class="dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="fill" aria-hidden="true"></span><h3>1 · Evening: order</h3><p>After closing, the planner checks stock and a 4-week forecast, then orders in full cases.</p></li>
-      <li><span class="dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8M6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="fill" aria-hidden="true"></span><h3>2 · Overnight: delivery</h3><p>The order arrives one or two days later, already part-way through its life.</p></li>
-      <li><span class="dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18l-2 9H6zM6 15l-2-11H1M8 20a1.5 1.5 0 1 0 0-.1M17 20a1.5 1.5 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="fill" aria-hidden="true"></span><h3>3 · All day: customers</h3><p>Shoppers buy through the day. Some reach past older stock for the freshest pack.</p></li>
-      <li><span class="dot" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h3>4 · Closing: expiry check</h3><p>Anything at its last day is removed and written off. If the shelf ran empty, those sales are simply lost.</p></li>
+
+    <ol class="filmstrip" id="filmstrip" aria-label="A day in the life of one order">
+      <li><figure><img src="img/scene-evening.svg" alt="" width="480" height="300"><figcaption><span class="step">1 · Evening</span><h3>The order</h3><p>After closing, the planner checks stock and a four-week forecast, then orders in full cases.</p></figcaption></figure></li>
+      <li><figure><img src="img/scene-delivery.svg" alt="" width="480" height="300"><figcaption><span class="step">2 · Morning</span><h3>The delivery</h3><p id="film-delivery">Bread and milk are planned for next-day delivery; yoghurt arrives two days later.</p></figcaption></figure></li>
+      <li><figure><img src="img/scene-day.svg" alt="" width="480" height="300"><figcaption><span class="step">3 · During the day</span><h3>Shopping</h3><p>Demand arrives hour by hour. Older stock is sold first; if the shelf runs empty, the rest of that day's demand goes unserved.</p></figcaption></figure></li>
+      <li><figure><img src="img/scene-closing.svg" alt="" width="480" height="300"><figcaption><span class="step">4 · Closing</span><h3>The count</h3><p>Stock that has reached the end of its selling life in the model is written off. Unsold bread goes every night.</p></figcaption></figure></li>
     </ol>
-    <div class="journey-controls">
-      <button type="button" id="journey-play" aria-pressed="true">Pause</button>
-      <span class="small muted" id="journey-step" aria-live="polite"></span>
+    <p class="small muted film-note">Illustrations drawn for this project. The model's selling-life rule is an inventory rule, not food-safety advice.</p>
+
+    <div class="recover reveal" id="recover">
+      <div class="recover-head">
+        <h3>The same mistake, two different products</h3>
+        <p class="small muted">Suppose the forecast is 10 too high. What happens to the 10 extra units?</p>
+      </div>
+      <div class="recover-grid">
+        <div class="recover-card">
+          <div class="rc-title"><img src="img/bread.svg" alt="" width="72" height="54"><div><b>Bread</b><small>1 day of life</small></div></div>
+          <div class="chances" id="ch-bread" role="img" aria-label="Bread: one day to sell the 10 extra loaves; any left at closing are thrown away"></div>
+          <p>One day to sell them. Whatever is left at closing is thrown away, and tomorrow starts from zero.</p>
+        </div>
+        <div class="recover-card">
+          <div class="rc-title"><img src="img/yoghurt.svg" alt="" width="72" height="54"><div><b>Yoghurt</b><small>14 to 21 days of life</small></div></div>
+          <div class="chances" id="ch-yog" role="img" aria-label="Yoghurt: two to three weeks to sell the 10 extra pots; the next orders simply shrink"></div>
+          <p>Two to three weeks to sell them. The next order simply shrinks, and almost nothing is lost.</p>
+        </div>
+      </div>
     </div>
 
     <div class="shelf-life reveal" id="shelf-life">
       <div class="shelf-life-head">
         <div>
-          <h3>Life left on arrival, and what it costs at a 95% target</h3>
-          <p class="small muted" style="margin:4px 0 0">Each square is one day of selling life. Patterned squares are days some deliveries get and others do not.</p>
+          <h3>Freshness timelines: selling life left on arrival</h3>
+          <p class="small muted" style="margin:4px 0 0">Each square is one day the product can still be sold. Patterned squares are days some deliveries get and others do not.</p>
         </div>
         <span class="tag assumed" title="Assumed planning values, not measured">Shelf lives assumed</span>
       </div>
       <div id="life-rows"></div>
-      <p class="note"><span class="tag sim">Simulated</span><span>Waste is the share of stock thrown away when each store was tuned to serve 95% of customers (100 held-out test runs, version 1 model). Product names and shelf lives are planning assumptions: the public dataset hides real product categories.</span></p>
+    </div>
+
+    <div class="glossary reveal" aria-labelledby="gloss-title">
+      <h3 id="gloss-title">Three planning words, in shop-floor language</h3>
+      <dl>
+        <div><dt>Service level</dt><dd>The share of the demand for a product that the shelf could actually meet. 95% means 5 in every 100 loaves people wanted were not there.</dd></div>
+        <div><dt>Safety stock</dt><dd>The extra ordered on top of the forecast, in case more shoppers come than expected. More safety stock means fewer empty shelves and more leftovers.</dd></div>
+        <div><dt>Hidden demand</dt><dd>Once the shelf is empty, the till stops counting. Sales records then understate how much people wanted; planners call this censored demand.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -141,7 +164,7 @@
         <p class="kicker">Tomorrow's order</p>
         <h2 id="order-title">You are the planner. How much bread do you order?</h2>
       </div>
-      <p class="lede">Bread is the cleanest case: it is sold the day it arrives, and whatever is left at closing is thrown away. Plan one week, one evening at a time, then compare with the store's own ordering rule.</p>
+      <p class="lede">Plan one week of bread, one evening at a time. Each day plays out from delivery to closing on a real simulated day, ends with a receipt, and the week ends with a comparison against the store's own rule.</p>
     </div>
     <div class="order-game">
       <div class="panel" id="game">
@@ -153,48 +176,57 @@
           </div>
           <span class="small muted num" id="game-day-label"></span>
         </div>
+        <ol class="phases" id="phases" aria-label="Today's steps">
+          <li data-p="0"><span class="pi" aria-hidden="true">1</span>Evening order</li>
+          <li data-p="1"><span class="pi" aria-hidden="true">2</span>Morning delivery</li>
+          <li data-p="2"><span class="pi" aria-hidden="true">3</span>During the day</li>
+          <li data-p="3"><span class="pi" aria-hidden="true">4</span>Closing</li>
+        </ol>
         <div class="days" id="game-days" aria-hidden="true"></div>
-        <div class="stage">
-          <div class="moment morning">
-            <div class="when">Tonight's decision</div>
+
+        <div class="game-stage" id="game-stage">
+          <div class="decide" id="decide">
             <p class="forecast" id="game-forecast"></p>
             <div class="stepper">
-              <button type="button" id="q-minus" aria-label="Order 10 fewer loaves">−</button>
+              <button type="button" id="q-minus" aria-label="Order one case fewer">−</button>
               <output id="q-out" aria-live="polite" for="q-minus q-plus">0</output>
-              <button type="button" id="q-plus" aria-label="Order 10 more loaves">+</button>
+              <button type="button" id="q-plus" aria-label="Order one case more">+</button>
               <span class="unit">loaves<br>(cases of 10)</span>
             </div>
+            <div class="quick">
+              <button type="button" class="chip-btn" id="q-forecast">Match the forecast</button>
+              <button type="button" class="chip-btn" id="q-zero">Order nothing</button>
+            </div>
+            <p class="small muted" id="q-hint"></p>
           </div>
-          <div class="moment evening pending" id="game-evening" aria-live="polite">
-            <div class="when">Tomorrow at closing</div>
-            <div class="big" id="ev-big">?</div>
-            <div class="what" id="ev-what">Place your order to open the store.</div>
-            <ul class="result-lines" id="ev-lines" hidden></ul>
+          <div class="store-view" id="store-view">
+            <svg id="game-shelf" viewBox="0 0 420 250" role="img" aria-labelledby="game-shelf-desc"><desc id="game-shelf-desc">The bread shelf for the day being played.</desc></svg>
+            <div class="live" aria-live="polite"><span id="live-clock">Waiting for your order</span><span id="live-counts"></span></div>
           </div>
         </div>
+
+        <div class="receipt" id="receipt" hidden aria-live="polite"></div>
+
         <div class="game-actions">
-          <button type="button" class="btn primary" id="game-go">Open the store</button>
-          <button type="button" class="btn ghost" id="game-next" hidden>Next evening</button>
-          <button type="button" class="btn ghost" id="game-new">Try another week</button>
+          <button type="button" class="btn primary" id="game-go">Place order and play the day</button>
+          <button type="button" class="btn ghost" id="game-skip" hidden>Skip to closing</button>
+          <button type="button" class="btn primary" id="game-next" hidden>Next evening</button>
+          <button type="button" class="btn ghost" id="game-new">Start a new week</button>
         </div>
         <div class="vs" id="game-vs" hidden></div>
-        <p class="note"><span class="tag demo">Teaching demo</span><span>Customer numbers are actual days from the model's simulated run, not made up for the game. Your results are simple arithmetic on those days: AED 5 per loaf sold, AED 3 per loaf bought, AED 0.30 to dispose of each leftover (assumed prices). The store's rule is the model's baseline policy tuned to serve 95% of customers.</span></p>
+        <p class="note"><span class="tag demo">Teaching demo</span><span>Each day's demand is an actual day from the model's simulated held-out run and stays hidden until you have ordered. The receipt is simple arithmetic: AED 5 per loaf sold, AED 3 per loaf bought, AED 0.30 to dispose of each leftover (assumed prices). The store's rule is the model's baseline tuned to meet 95% of demand.</span></p>
       </div>
       <aside class="panel" aria-labelledby="week-title">
         <h3 id="week-title">Your week so far</h3>
-        <dl class="tally" style="margin-top:14px">
-          <div><dt>Customers served</dt><dd id="t-fill">–<small>you</small></dd></div>
-          <div><dt>Bread thrown away</dt><dd id="t-waste">–<small>you</small></dd></div>
-          <div><dt>Profit</dt><dd id="t-profit">–<small>you</small></dd></div>
-        </dl>
-        <dl class="tally" style="margin-top:10px">
-          <div><dt>Store rule served</dt><dd id="m-fill">–</dd></div>
-          <div><dt>Store rule wasted</dt><dd id="m-waste">–</dd></div>
-          <div><dt>Store rule profit</dt><dd id="m-profit">–</dd></div>
-        </dl>
+        <div class="tally-grid" id="tally">
+          <div class="th"></div><div class="th">You</div><div class="th">Store rule</div>
+          <div class="rh">Demand met</div><div id="t-fill">–</div><div id="m-fill">–</div>
+          <div class="rh">Bread thrown away</div><div id="t-waste">–</div><div id="m-waste">–</div>
+          <div class="rh">Profit</div><div id="t-profit">–</div><div id="m-profit">–</div>
+        </div>
         <div class="table-scroll">
         <table class="week-table" aria-label="Your week, day by day">
-          <thead><tr><th scope="col">Day</th><th scope="col">You ordered</th><th scope="col">Customers</th><th scope="col">Sold</th><th scope="col">Left over</th><th scope="col">Store rule</th></tr></thead>
+          <thead><tr><th scope="col">Day</th><th scope="col">Ordered</th><th scope="col">Wanted</th><th scope="col">Sold</th><th scope="col">Unserved</th><th scope="col">Left</th><th scope="col">Profit</th></tr></thead>
           <tbody id="week-body"></tbody>
         </table>
         </div>
@@ -204,15 +236,30 @@
   </div>
 </section>
 
+<!-- C2. Six products at 95% -->
+<section class="oat" id="products" aria-labelledby="products-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Six products, one target</p>
+        <h2 id="products-title">Aim for 95% everywhere, and bread pays for it.</h2>
+      </div>
+      <p class="lede">Each store's baseline rule was tuned to meet 95% of demand for every product, then tested on 100 fresh runs it had never seen. Waste is the share of stock delivered that was thrown away.</p>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+    <p class="note"><span class="tag sim">Simulated</span><span>Held-out test, 100 runs, version 1 model, 3 stores together; unit counts are the average for one run of 91 days. The products also differ in price, margin, demand swings and case size, so this comparison does not prove that shelf life alone causes the differences.</span></p>
+  </div>
+</section>
+
 <!-- D. The Sweet Spot -->
-<section class="oat" id="sweet" aria-labelledby="sweet-title">
+<section id="sweet" aria-labelledby="sweet-title">
   <div class="wrap">
     <div class="section-head">
       <div>
         <p class="kicker">The sweet spot</p>
         <h2 id="sweet-title">More availability is not always more profit.</h2>
       </div>
-      <p class="lede">Each point is a setting the model actually tested, averaged over 3 stores and 30 runs. Move along the curve to see what serving more customers costs in waste, for each product.</p>
+      <p class="lede">Each point is a safety setting the model actually tested on the same 30 runs, 3 stores together. Pick a point to see what meeting more demand costs in waste and profit.</p>
     </div>
     <div class="controls-row">
       <div class="chips" role="group" aria-label="Choose a product" id="sku-chips"></div>
@@ -225,118 +272,132 @@
         </select>
       </label>
     </div>
+    <div class="outcome-tiles" id="tiles" aria-live="polite"></div>
     <div class="sweet">
       <div class="chart-card">
         <div class="chart-title"><h3>Profit</h3><span class="unit">AED per 91 days, 3 stores together</span></div>
         <div class="legend" id="sweet-legend"></div>
         <div class="chart-holder"><svg id="chart-profit" class="chart" role="img" aria-labelledby="chart-profit-desc"><desc id="chart-profit-desc"></desc></svg><div class="tip" id="tip-profit"></div></div>
-        <div class="chart-title" style="margin-top:10px"><h3>Food thrown away</h3><span class="unit">% of stock on the shelf</span></div>
+        <div class="chart-title" style="margin-top:10px"><h3>Food thrown away</h3><span class="unit">% of stock delivered</span></div>
         <div class="chart-holder"><svg id="chart-waste" class="chart" role="img" aria-labelledby="chart-waste-desc"><desc id="chart-waste-desc"></desc></svg><div class="tip" id="tip-waste"></div></div>
         <div class="slider-wrap">
           <label for="sweet-slider"><span>Choose a tested setting</span><span class="num" id="slider-value"></span></label>
           <input type="range" id="sweet-slider" min="0" max="20" step="1" value="10">
-          <div class="slider-scale"><span>Fewer customers served</span><span>More customers served</span></div>
+          <div class="slider-scale"><span>Less demand met</span><span>More demand met</span></div>
         </div>
-        <details class="table-toggle">
-          <summary>Show every tested point as a table</summary>
-          <div class="table-scroll"><table class="data-table" id="sweet-table"></table></div>
-        </details>
       </div>
       <aside class="readout">
-        <div class="panel" aria-live="polite">
+        <div class="panel">
           <h3 id="ro-title">Bread</h3>
-          <p class="small muted" id="ro-sub" style="margin:0"></p>
-          <dl>
-            <div><dt>Customers served</dt><dd id="ro-fill">–</dd></div>
-            <div><dt>Food thrown away</dt><dd id="ro-waste" class="bad">–</dd></div>
-            <div><dt>Sales missed</dt><dd id="ro-lost">–</dd></div>
-            <div><dt>Profit</dt><dd id="ro-profit">–</dd></div>
-          </dl>
-          <div class="delta" id="ro-delta"></div>
+          <p class="small muted" id="ro-sub" style="margin:0 0 12px"></p>
+          <div class="table-scroll"><table class="cmp-table" id="cmp-table"></table></div>
+          <p class="small muted" id="cmp-note" style="margin:8px 0 0"></p>
           <p class="verdict" id="ro-verdict"></p>
-          <p class="note"><span class="tag sim">Simulated</span><span>Version 1 model. Profit counts sales, purchases, write-offs, disposal and holding; it does not charge for customers who leave without the product.</span></p>
+          <p class="note"><span class="tag sim">Simulated</span><span>Version 1 model, 30-run sweep. Profit counts sales, purchases, write-offs, disposal and holding; it does not charge for demand that goes unserved. Held-out squares on the chart come from a separate 100-run test and are not mixed into this table.</span></p>
         </div>
       </aside>
     </div>
+    <details class="table-toggle">
+      <summary>Show every tested point as a table</summary>
+      <div class="table-scroll"><table class="data-table" id="sweet-table"></table></div>
+    </details>
   </div>
 </section>
 
 <!-- E. Why bread may be different -->
-<section id="bread" aria-labelledby="bread-title">
+<section class="oat" id="bread" aria-labelledby="bread-title">
   <div class="wrap">
     <div class="section-head">
       <div>
         <p class="kicker">Why bread may be different</p>
         <h2 id="bread-title">One day of life changes the maths.</h2>
       </div>
-      <p class="lede">Bread is the only product in the study that must sell on the day it arrives. That single fact turns a high service target from a safe habit into an expensive one, at least inside this model.</p>
+      <p class="lede">Bread is the only product in the study that must sell on the day it arrives. That turns every extra loaf into a bet that has to pay off before closing.</p>
     </div>
+
+    <div class="marginal reveal" id="marginal">
+      <div class="mg-q">
+        <h3>Should the store order one more loaf?</h3>
+        <p>It costs AED 3. If it sells, it brings in AED 5. If not, it goes in the bin and disposal adds AED 0.30.</p>
+      </div>
+      <div class="mg-paths">
+        <div class="mg-path sells"><span class="mg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><div><b>It sells</b><span class="mg-amt">+AED 2.00</span><small>AED 5 price minus AED 3 cost</small></div></div>
+        <div class="mg-path bins"><span class="mg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><div><b>It is left over</b><span class="mg-amt">−AED 3.30</span><small>AED 3 cost plus AED 0.30 disposal</small></div></div>
+      </div>
+      <div class="mg-rule">
+        <div class="mg-bar" role="img" aria-label="The extra loaf only pays if it has at least a 62 percent chance of selling"><span class="mg-fill"></span><span class="mg-mark" style="left:62%"><b>62%</b></span></div>
+        <p>The extra loaf only pays when it has at least a <b>62%</b> chance of selling (3.30 ÷ 5.30). On a 95% target, the last few loaves on the shelf rarely have that chance.</p>
+      </div>
+    </div>
+
     <div class="bread-grid">
       <div class="facts">
-        <div class="fact"><div class="figure num" id="bf-waste">–</div><h3>of bread thrown away at a 95% target</h3><p id="bf-waste-p">Held-out test, 100 runs. The other five products wasted between 0% and 1.7% at the same target.</p></div>
-        <div class="fact"><div class="figure good num" id="bf-gain">–</div><h3>more profit at the best tested setting</h3><p id="bf-gain-p"></p></div>
-        <div class="fact"><div class="figure num" style="color:var(--forest)" id="bf-cr">0.38</div><h3>the textbook “critical ratio” for bread</h3><p>Each loaf sold earns AED 2; each unsold loaf loses AED 3.30. Classic single-day theory says to order enough to cover demand only about 38% of the time, far below a 95% habit. The simulation points the same way.</p></div>
+        <div class="fact"><div class="figure num" id="bf-waste">–</div><h3>of bread delivered was thrown away at a 95% target</h3><p id="bf-waste-p"></p></div>
+        <div class="fact"><div class="figure good num" id="bf-gain">–</div><h3>more profit at the lowest reliable setting</h3><p id="bf-gain-p"></p></div>
+        <div class="fact"><div class="figure num" style="color:var(--forest)" id="bf-cr">0.38</div><h3>the textbook “critical ratio” for bread</h3><p id="bf-cr-p"></p></div>
       </div>
       <div class="chart-card">
-        <div class="chart-title"><h3>Is the bread result an artefact of the model's start-up?</h3></div>
-        <p class="small muted" style="margin:6px 0 0">Version 1 starts every run with an empty store. I re-ran the bread curve with one day of opening stock (version 2 check, not yet adopted). The profit gain holds; the exact best setting moves.</p>
+        <div class="chart-title"><h3>Does the bread result survive a change to the model's start?</h3></div>
+        <p class="small muted" style="margin:6px 0 0">Version 1 starts every run with an empty store. The version 2 check gives each store one day of opening stock (proposed, not yet adopted). In both, profit keeps rising down to the lowest setting tested, so the best point is the edge of the test, not a peak.</p>
         <div class="legend" id="ver-legend"></div>
         <div class="chart-holder"><svg id="chart-versions" class="chart" role="img" aria-labelledby="chart-versions-desc"><desc id="chart-versions-desc"></desc></svg><div class="tip" id="tip-versions"></div></div>
         <details class="table-toggle"><summary>Show both versions as a table</summary><div class="table-scroll"><table class="data-table" id="ver-table"></table></div></details>
       </div>
     </div>
     <div class="why">
-      <div><h3>What I can say</h3><p>Serving roughly 79–87% of bread customers instead of 95% raised profit by more than 40% in both model versions: up to 48% in version 1 and up to 56% in the version 2 check.</p></div>
-      <div class="warn"><h3>What I cannot say</h3><p>That 81%, or any other single figure, is the right target for bread. Profit was still rising at the lowest setting the model tests reliably, so the true peak may sit lower.</p></div>
-      <div class="warn"><h3>Not a supermarket recommendation</h3><p>Prices and shelf lives are assumptions, and a store that runs out of bread may lose the whole basket. A real retailer would need its own data on that cost.</p></div>
+      <div><h3>What I can say</h3><p id="why-can"></p></div>
+      <div class="warn"><h3>What I cannot say</h3><p>That 81%, or any single figure, is the right target for bread. Profit was still rising at the lowest setting the model tests reliably, so the true peak may sit lower or may not exist inside this model.</p></div>
+      <div class="warn"><h3>What the profit leaves out</h3><p>A shopper who finds no bread may leave the whole basket, shop elsewhere next week, or think less of the store. None of that is in the profit figure, which is why this is not a reason for a real store to lower its targets.</p></div>
     </div>
   </div>
 </section>
 
 <!-- F. What the research discovered -->
-<section class="oat" id="findings" aria-labelledby="findings-title">
+<section id="findings" aria-labelledby="findings-title">
   <div class="wrap">
     <div class="section-head">
       <div>
         <p class="kicker">What the research discovered</p>
-        <h2 id="findings-title">Three planned tests. One clear answer, two honest “not proven”.</h2>
+        <h2 id="findings-title">Five results, each labelled for how far it can be trusted.</h2>
       </div>
-      <p class="lede">I fixed the tests before running them: compare ordering rules only when they serve the same share of customers, within half a percentage point. When that condition failed, the verdict is “inconclusive”, however good the numbers looked.</p>
+      <p class="lede">I fixed the policy tests before running them: compare two rules only when they meet the same share of demand, within half a percentage point. When that failed, the verdict is “inconclusive”, however good the numbers looked.</p>
     </div>
+    <ul class="cat-legend" id="cat-legend" aria-label="What the labels mean"></ul>
     <div class="findings" id="finding-cards"></div>
     <div class="mechanism">
       <div class="panel">
         <h3>Why the freshness rules could not be compared fairly</h3>
-        <p class="small muted" style="margin:6px 0 0">Customers served on bread, aiming for 95%. The black line marks the 95% target.</p>
+        <p class="small muted" style="margin:6px 0 0">Share of bread demand met when each rule aimed for 95%. The black line marks the 95% target.</p>
         <div class="compare-bars" id="unmatched-bars"></div>
-        <p class="small" style="margin:14px 0 0">The freshness cap never lets the store order more than it expects to sell in a day. For a one-day product that ceiling sits below what a 95% target needs, so the rule cannot get there. On the other five products all rules behaved alike.</p>
+        <p class="small" style="margin:14px 0 0">The freshness cap never lets the store order more than it expects to sell before the stock expires. For a one-day product that ceiling sits below what a 95% target needs, so the rule cannot get there. On the other five products the rules behaved alike.</p>
       </div>
       <div class="panel">
         <h3>Why one rule gave the same answer as the baseline</h3>
-        <p class="small" style="margin:10px 0 0">The “outdating-adjusted” rule adds the stock it expects to expire before the next delivery. Under the counting method I fixed in advance, that window is empty for the five products delivered next day, and yoghurt never reaches its date inside it, so the rule orders exactly like the baseline.</p>
+        <p class="small" style="margin:10px 0 0">The “outdating-adjusted” rule adds the stock it expects to expire before the next delivery arrives. Under the counting method fixed in advance, that window is empty for the five products planned for next-day delivery, and yoghurt, planned for two days, never reaches its date inside it. So the rule orders exactly like the baseline.</p>
         <p class="small" style="margin:10px 0 0">This is a design consequence, not a coding error. I confirmed it in the code and with a test that runs both rules side by side, and checked an alternative counting method: it moved waste by less than 0.1 percentage points.</p>
-        <p class="note"><span class="tag real">Verified</span><span>Code inspection plus automated test, 16 December 2026.</span></p>
+        <p class="note"><span class="tag real">Checked in code</span><span>Code inspection plus automated test, 16 December 2026.</span></p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- G. Evidence room teaser -->
-<section id="evidence" aria-labelledby="evidence-title">
+<section class="oat" id="evidence" aria-labelledby="evidence-title">
   <div class="wrap evidence-teaser">
     <div>
       <p class="kicker">The evidence room</p>
       <h2 id="evidence-title">Every number, traceable.</h2>
-      <p class="lede" style="margin-top:16px">Where the data comes from, which values are assumed, how each rule works, the full results table, the model's version history and how to rerun everything from the code.</p>
+      <p class="lede" style="margin-top:16px">Where the data comes from, which values are assumed, how each rule works, the full results, one table that reconciles every bread figure ever quoted, the model's version history and how to rerun it from the code.</p>
       <a class="btn primary" href="evidence.html">Open the evidence room</a>
     </div>
     <nav class="ev-links" aria-label="Evidence room sections">
+      <a href="evidence.html#reconcile">Every bread figure, reconciled <span aria-hidden="true">→</span></a>
       <a href="evidence.html#data">Data and provenance <span aria-hidden="true">→</span></a>
       <a href="evidence.html#method">Method and rules <span aria-hidden="true">→</span></a>
       <a href="evidence.html#assumptions">Assumptions <span aria-hidden="true">→</span></a>
       <a href="evidence.html#results">Full results <span aria-hidden="true">→</span></a>
       <a href="evidence.html#limits">Limits and uncertainty <span aria-hidden="true">→</span></a>
-      <a href="evidence.html#versions">Model versions <span aria-hidden="true">→</span></a>
+      <a href="evidence.html#credits">How this was made <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </section>
@@ -345,7 +406,7 @@
 <footer>
   <div class="wrap">
     <p>Before It Spoils · a research project by Akash Gajjar · <a href="https://github.com/akashgajjar07-hue/before-it-spoils">Code on GitHub</a></p>
-    <p>Store network, prices and shelf lives are fictional or assumed. Customer patterns are derived from FreshRetailNet-50K (CC BY 4.0).</p>
+    <p>Store network, products, prices and shelf lives are fictional or assumed. Demand shapes are derived from FreshRetailNet-50K (CC BY 4.0). Illustrations drawn in code for this project.</p>
   </div>
 </footer>
 <script type="module" src="js/app.js"></script>

@@ -47,3 +47,14 @@ Fill and waste here are pooled (total sold / total demand, total wasted / total 
 ## Targeted verification (run 16 Dec, about 20 seconds, approved)
 
 `tools/bread_curve.py --variant v2` re-ran the P0 bread curve with opening stock. The direction holds: profit at 95% is far below profit in the low-to-mid 80s in both versions (+42% in v1, about +50% in v2). The exact peak does not: in v2 the contribution is highest at the lowest alpha on the policy grid (0.50, no safety stock, 79.1% fill) and the curve is nearly flat from about 79% to 87% fill. So the defensible claim is "cutting bread's target from 95% into the low-to-mid 80s raises profit by roughly 40-50%, before any cost of lost customers", not "the optimum is 83%". The v1 numbers and the prototype's v1 figures are unchanged.
+
+## Reconciliation of bread figures (added 16 Dec, final refinement)
+
+The text above is kept as written on 16 December. Two of its bread statements have since been superseded, and the authoritative list of every bread figure is now `recon` in `site_fresh/data/fresh.json` (built by `tools/build_fresh_data.py`, shown on the evidence page under "Every bread figure, reconciled", and pinned by `tests/test_site_figures.py`).
+
+- **"Peaks at about 83% fill, +42%" (point 4, version table).** That was the best point on the coarse grid (alpha 0.55, 82.6% met) against one shared alpha 0.85. On the fine grid the best tested v1 point is the lowest reliable setting, alpha 0.505: 81.3% met, AED 16,270. Against each store's own 95% alpha (S1 0.85, S2 0.78, S3 0.89) on the same 30 calibration runs (95.1%, AED 11,141) the gain is **+46.0%**. It is a boundary result: profit is still rising where the grid stops, so no optimum is claimed.
+- **"Roughly 40-50% ... in both versions" and "+42% in v1".** Every v1 point from 81.3% to 86.7% met earns at least +39.2% over the 95% reference, so "over 40% across 79-87%" does not hold for v1 on a like-for-like basis. v2 (diagnostic only): +52.0% at 79.1% met; at least +46.8% from 79% to 87%.
+- **Retired figures:** +48% and +56% (mixed the 30-run sweep with a 100-run held-out result), +58% (same runs but an unrepresentative reference, alpha 0.875 at 95.4%), 84% (mean of per-run ratios rather than pooled totals), 82% (grid that left out alpha 0.505).
+- **Held-out check (separate experiment, never mixed with the sweep):** aiming for 90% instead of 95% earned +33.8% (AED 14,716 at 90.0% met vs AED 10,997 at 95.1%).
+
+No simulation was rerun for this reconciliation; every figure comes from outputs that already existed.

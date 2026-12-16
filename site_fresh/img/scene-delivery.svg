@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="t"><title id="t">Dawn delivery: stacked green crates of bread on a hand trolley in low golden light</title>
+<defs><radialGradient id="cr" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EBBE84"/><stop offset=".4" stop-color="#D39552"/><stop offset="1" stop-color="#8E5527"/></radialGradient><symbol id="loaf" viewBox="0 0 60 34" overflow="visible"><path d="M2 22C3 9 16 2 30 2s27 6 28 19c0 9-11 12-28 12S1 30 2 22z" fill="url(#cr)"/><path d="M16 17c4-6 9-9 15-10M27 20c4-6 9-9 15-10" stroke="#F1D7A8" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter> <symbol id="crate" viewBox="0 0 160 70" overflow="visible"><rect x="0" y="10" width="160" height="60" rx="6" fill="#204B3D"/><rect x="8" y="22" width="144" height="40" rx="3" fill="#2C5E4D"/><g fill="#173A2E"><rect x="18" y="30" width="22" height="8" rx="3"/><rect x="50" y="30" width="22" height="8" rx="3"/><rect x="82" y="30" width="22" height="8" rx="3"/><rect x="114" y="30" width="22" height="8" rx="3"/><rect x="18" y="46" width="22" height="8" rx="3"/><rect x="50" y="46" width="22" height="8" rx="3"/><rect x="82" y="46" width="22" height="8" rx="3"/><rect x="114" y="46" width="22" height="8" rx="3"/></g></symbol>
+<linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3C4"/><stop offset="1" stop-color="#F4EFE5"/></linearGradient>
+<radialGradient id="sun" cx=".82" cy=".35" r=".5"><stop offset="0" stop-color="#FFF3D6"/><stop offset="1" stop-color="#FFF3D6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="480" height="300" fill="url(#dawn)"/><rect width="480" height="300" fill="url(#sun)"/>
+<circle cx="392" cy="104" r="30" fill="#F2C27C" opacity=".8"/>
+<path d="M0 230h480v70H0z" fill="#D9C7A6"/><path d="M0 230h480" stroke="#C4AE88" stroke-width="3"/>
+<ellipse cx="200" cy="248" rx="130" ry="12" fill="#5A3E22" opacity=".3" filter="url(#soft)"/>
+<path d="M92 70v170h170" stroke="#25312B" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="110" cy="244" r="14" fill="#25312B"/><circle cx="110" cy="244" r="5" fill="#D99A45"/>
+<use href="#crate" x="104" y="158" width="160" height="70"/>
+<g><use href="#loaf" x="112" y="78" width="46" height="27"/><use href="#loaf" x="152" y="74" width="46" height="27"/><use href="#loaf" x="192" y="78" width="46" height="27"/><use href="#loaf" x="130" y="88" width="46" height="27"/><use href="#loaf" x="172" y="90" width="46" height="27"/><use href="#loaf" x="212" y="88" width="46" height="27"/></g>
+<use href="#crate" x="104" y="100" width="160" height="70"/>
+<rect x="296" y="186" width="136" height="44" rx="4" fill="#FAFCF9" stroke="#D9D6CC"/>
+<text x="312" y="204" font-family="Arial, sans-serif" font-size="9.5" fill="#5B655F" letter-spacing="1">DELIVERY NOTE</text>
+<text x="312" y="222" font-family="Georgia, serif" font-size="14" fill="#204B3D">Bread · 5 cases</text>
+</svg>

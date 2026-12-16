@@ -23,13 +23,33 @@ ORDER.forEach((s) => Object.keys(POL).forEach((p) => {
   const h = D.holdout[s][p]["0.95"];
   rows.push([`${NAMES[s].split(",")[0]} · ${POL[p]}`, `${pct(h.fill)}${un(s, p) ? " (cannot reach target)" : ""}`, pct(h.waste), int(h.wasted_units), int(h.lost_units), int(h.profit)]);
 }));
-table("#results-table", ["Product and rule", "Customers served", "Thrown away", "Units thrown away", "Sales missed (units)", "Profit (AED)"], rows, "Held-out results at the 95% target");
+table("#results-table", ["Product and rule", "Demand met", "Thrown away", "Units thrown away", "Unserved demand (units)", "Profit (AED)"], rows, "Held-out results at the 95% target");
 const H = D.hypotheses;
 const ci = (h, k) => `${(h.ci95_unadjusted[0] * k).toFixed(2)} to ${(h.ci95_unadjusted[1] * k).toFixed(2)}`;
-table("#tests-table", ["Test", "Comparison", "Customers served", "Estimate (95% interval)", "Verdict"], [
+table("#tests-table", ["Test", "Comparison", "Demand met", "Estimate (95% interval)", "Verdict"], [
   ["H2", "Freshness cap vs baseline: waste", `${pct(H.H2.achieved_fill.P2b)} vs ${pct(H.H2.achieved_fill.P0)}`, `${(H.H2.estimate * 100).toFixed(2)} pts (${ci(H.H2, 100)})`, "Inconclusive: service not matched"],
   ["H4", "Demand-adjusted vs baseline: waste", `${pct(H.H4.achieved_fill.P1)} vs ${pct(H.H4.achieved_fill.P0)}`, `+${(H.H4.estimate * 100).toFixed(2)} pts (${ci(H.H4, 100)})`, "Detectable, below the 1-point practical threshold"],
   ["H6", "Combined vs freshness cap: profit", `${pct(H.H6.achieved_fill.P3)} vs ${pct(H.H6.achieved_fill.P2b)}`, `+${(H.H6.estimate * 100).toFixed(2)}% (${ci(H.H6, 100)})`, "Inconclusive: service not matched"],
 ], "Planned confirmatory tests, 100 held-out runs, all six products");
 document.querySelectorAll(".nav-toggle").forEach((b) => b.addEventListener("click", () => { const n = $("#nav"); b.setAttribute("aria-expanded", n.classList.toggle("open")); }));
 addEventListener("scroll", () => $(".site-head").classList.toggle("scrolled", scrollY > 8), { passive: true });
+// Reconciliation of every bread figure ever quoted, from the same data file as the charts.
+{
+  const R = D.recon, H = R.headline, aed = (x) => `AED ${int(x)}`;
+  const STATUS = { authoritative: "Authoritative", diagnostic: "Diagnostic", retired: "Retired" };
+  const t = $("#recon-table");
+  t.innerHTML = "";
+  const c = t.createCaption(); c.className = "sr"; c.textContent = "Every bread figure quoted in drafts and previews, with its source and status";
+  const hr = t.createTHead().insertRow();
+  ["Figure", "Status", "Model version", "Experiment", "What it measured", "Basis"].forEach((h) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; hr.appendChild(th); });
+  const tb = t.createTBody();
+  R.rows.forEach((r) => {
+    const tr = tb.insertRow(); tr.className = `st-${r.status}`;
+    const th = document.createElement("th"); th.scope = "row"; th.textContent = r.figure; tr.appendChild(th);
+    const st = tr.insertCell(); const tag = document.createElement("span");
+    tag.className = `tag ${r.status === "authoritative" ? "sim" : r.status === "diagnostic" ? "v2" : "demo"}`;
+    tag.textContent = `${r.status === "authoritative" ? "✓ " : r.status === "retired" ? "✕ " : "◇ "}${STATUS[r.status]}`; st.appendChild(tag);
+    [r.version, r.experiment, r.what, r.basis].forEach((v) => (tr.insertCell().textContent = v));
+  });
+  $("#rc-main").textContent = `In version 1, the lowest reliable bread setting (safety setting ${H.best.alpha}) met ${pct(H.best.fill)} of demand and earned ${aed(H.best.profit)}, against ${pct(H.ref.fill)} and ${aed(H.ref.profit)} for each store's own 95% setting on the same ${H.ref.seeds} runs: ${H.gain_pct.toFixed(0)}% more. Every tested setting that met ${pct(H.band_fills_v1[0], 0)} to ${pct(H.band_fills_v1[1], 0)} of demand earned at least ${H.band_min_gain_v1.toFixed(0)}% more. In the separate 100-run held-out test, aiming for 90% instead of 95% earned ${H.holdout90_vs_95_pct.toFixed(0)}% more (${aed(H.h90.profit)} against ${aed(H.h95.profit)}). The version 2 check gives ${H.v2_gain_pct.toFixed(0)}% at ${pct(H.v2_best.fill)} met. The 30-run sweep and the 100-run test are never mixed in one comparison.`;
+}

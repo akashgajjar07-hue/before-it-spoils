@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="t"><title id="t">Midday on the shop floor: a fresh shelf with bread, berries, salad and milk, and a shopping basket</title>
+<defs><radialGradient id="cr" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#EBBE84"/><stop offset=".4" stop-color="#D39552"/><stop offset="1" stop-color="#8E5527"/></radialGradient><symbol id="loaf" viewBox="0 0 60 34" overflow="visible"><path d="M2 22C3 9 16 2 30 2s27 6 28 19c0 9-11 12-28 12S1 30 2 22z" fill="url(#cr)"/><path d="M16 17c4-6 9-9 15-10M27 20c4-6 9-9 15-10" stroke="#F1D7A8" stroke-width="3" fill="none" stroke-linecap="round"/></symbol><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFCF9"/><stop offset="1" stop-color="#F4EFE5"/></linearGradient>
+<symbol id="pun" viewBox="0 0 40 30" overflow="visible"><path d="M2 10h36l-4 18H6z" fill="#B5BB9F"/><g fill="#C8402F"><circle cx="10" cy="9" r="6"/><circle cx="20" cy="7" r="6.5"/><circle cx="30" cy="9" r="6"/></g><g fill="#3E7A3A"><path d="M8 3l2 3 2-3z"/><path d="M18 1l2 3 2-3z"/><path d="M28 3l2 3 2-3z"/></g></symbol>
+<symbol id="bot" viewBox="0 0 20 50" overflow="visible"><path d="M7 2h6v8c0 3 6 6 6 12v24c0 2-2 3-4 3H5c-2 0-4-1-4-3V22c0-6 6-9 6-12z" fill="#FBFBF7" stroke="#CFCBBE"/><rect x="6" y="0" width="8" height="5" rx="1" fill="#204B3D"/><rect x="2" y="28" width="16" height="10" fill="#F4EFE5"/></symbol>
+<symbol id="bag" viewBox="0 0 40 34" overflow="visible"><path d="M2 4c10-3 26-3 36 0 3 9 3 18 0 26-10 3-26 3-36 0-3-8-3-17 0-26z" fill="#BFD8A6"/><path d="M8 12c6-4 14-5 22-1M10 22c8 4 14 4 20-2" stroke="#4E8A3A" stroke-width="3" fill="none"/><rect x="10" y="13" width="20" height="8" rx="2" fill="#204B3D"/></symbol>
+</defs>
+<rect width="480" height="300" fill="url(#room)"/>
+<rect x="40" y="30" width="300" height="230" rx="6" fill="#E6DCC8"/>
+<g fill="#C9B08A"><rect x="40" y="100" width="300" height="8"/><rect x="40" y="170" width="300" height="8"/><rect x="40" y="240" width="300" height="10"/></g>
+<g><use href="#loaf" x="54" y="64" width="54" height="32"/><use href="#loaf" x="104" y="64" width="54" height="32"/><use href="#loaf" x="154" y="64" width="54" height="32"/><use href="#loaf" x="204" y="64" width="54" height="32"/></g>
+<g><use href="#pun" x="56" y="134" width="50" height="36"/><use href="#pun" x="112" y="134" width="50" height="36"/><use href="#bag" x="176" y="132" width="50" height="40"/><use href="#bag" x="232" y="132" width="50" height="40"/></g>
+<g><use href="#bot" x="60" y="186" width="22" height="54"/><use href="#bot" x="88" y="186" width="22" height="54"/><use href="#bot" x="116" y="186" width="22" height="54"/><use href="#bot" x="144" y="186" width="22" height="54"/></g>
+<rect x="262" y="72" width="66" height="22" rx="3" fill="#FAFCF9"/><text x="295" y="87" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#204B3D">AED 5.00</text>
+<path d="M0 260h480v40H0z" fill="#D9C7A6"/>
+<path d="M368 196h92l-10 64h-72z" fill="#C98A4B"/><path d="M372 206h84M374 222h80M376 238h76" stroke="#A86E37" stroke-width="3"/>
+<path d="M380 196c4-40 64-40 68 0" stroke="#8E5527" stroke-width="6" fill="none"/>
+<use href="#loaf" x="384" y="176" width="54" height="30"/>
+</svg>

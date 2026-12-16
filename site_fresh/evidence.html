@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evidence room · Before It Spoils</title>
+<meta name="claude:search" content="The evidence room for a fresh-food ordering simulation study: data provenance, method, assumptions, full results by product, planned statistical tests, limits, model versions and sources. A long, labelled reference document in a warm editorial style.">
 <meta name="description" content="Data provenance, method, assumptions, full results, limits and model versions for the Before It Spoils research project.">
 <link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,19 +38,21 @@
   <table aria-label="Labels used on this site">
     <thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead>
     <tbody>
-      <tr><td><span class="tag real">Verified</span></td><td>Checked against a primary source or the code itself.</td></tr>
+      <tr><td><span class="tag real">Sourced</span></td><td>Taken from a cited outside source, listed under Sources.</td></tr>
+      <tr><td><span class="tag real">Checked in code</span></td><td>Confirmed by reading the model's code and by an automated test.</td></tr>
       <tr><td><span class="tag assumed">Assumed</span></td><td>A planning value chosen for the model: prices, shelf lives, demand levels. Not measured.</td></tr>
       <tr><td><span class="tag sim">Simulated</span></td><td>An outcome produced by running the model. It describes a fictional network, not a real retailer.</td></tr>
       <tr><td><span class="tag v2">Version 2 check</span></td><td>A diagnostic run with a proposed model change. Not part of the published results.</td></tr>
       <tr><td><span class="tag demo">Teaching demo</span></td><td>Arithmetic for illustration, using days from the model's run.</td></tr>
+      <tr><td><span class="tag assumed">Illustration</span></td><td>A picture drawn in code for this project. Not a photograph of a real store or product.</td></tr>
     </tbody>
   </table>
   <nav class="toc" aria-label="On this page">
-    <a href="#data">Data</a><a href="#method">Method</a><a href="#rules">Ordering rules</a><a href="#assumptions">Assumptions</a><a href="#results">Results</a><a href="#tests">Planned tests</a><a href="#limits">Limits</a><a href="#versions">Versions</a><a href="#context">UAE context</a><a href="#repro">Reproduce</a><a href="#sources">Sources</a><a href="#skills">Skills</a>
+    <a href="#data">Data</a><a href="#method">Method</a><a href="#rules">Ordering rules</a><a href="#assumptions">Assumptions</a><a href="#results">Results</a><a href="#reconcile">Bread figures reconciled</a><a href="#tests">Planned tests</a><a href="#limits">Limits</a><a href="#versions">Versions</a><a href="#context">UAE context</a><a href="#repro">Reproduce</a><a href="#sources">Sources</a><a href="#illustrations">Illustrations</a><a href="#credits">Credits</a>
   </nav>
 
   <h2 id="data">Data and provenance</h2>
-  <p><span class="tag real">Verified</span> Customer patterns come from <b>FreshRetailNet-50K</b>, released by Dingdong with the paper by Wang and colleagues (arXiv 2505.16319, 2025). It holds 50,000 store-product series from 898 stores and 863 perishable products across 18 cities, with hourly sales and hourly in-stock flags. Licence: CC BY 4.0.</p>
+  <p><span class="tag real">Sourced</span> Demand patterns come from <b>FreshRetailNet-50K</b>, released by Dingdong with the paper by Wang and colleagues (arXiv 2505.16319, 2025). It holds 50,000 store-product series from 898 stores and 863 perishable products across 18 cities, with hourly sales and hourly in-stock flags. Licence: CC BY 4.0.</p>
   <p>Before using it, the project pinned one exact dataset revision and ran 18 automated quality gates: file checksums, schema, no duplicate keys, no overlap between training and test periods, hourly sales adding up to daily sales, stock-flag consistency and more. All 18 passed on 4.85 million store-product days.</p>
   <div class="callout">
     <p style="margin:0"><b>What the dataset does not give.</b> Product categories are anonymised numbers and sales are rescaled, so nothing in it identifies bread, milk or strawberries, and its volumes cannot be read as real units. The model therefore uses the dataset only for <i>shape</i>: how demand varies by weekday and through the day, and how often shelves run empty. The six products, their prices and their shelf lives are assumptions.</p>
@@ -58,20 +61,23 @@
   <h2 id="method">Method</h2>
   <ul>
     <li><b>Network.</b> Three fictional Abu Dhabi stores. Store 2 sees 0.6 times and Store 3 1.4 times the demand of Store 1.</li>
-    <li><b>One day in the model.</b> Deliveries arrive, customers buy hour by hour (30% of them reach for the freshest pack), expired stock is removed, then the planner orders for tomorrow in whole cases. Unmet demand is lost, not carried over.</li>
+    <li><b>One day in the model.</b> Deliveries arrive, shoppers buy hour by hour (30% of them reach for the freshest pack), expired stock is removed, then the planner orders for tomorrow in whole cases. Unmet demand is lost, not carried over.</li>
     <li><b>Forecast.</b> Average of the same weekday over the last 4 weeks, with spread from recent errors.</li>
     <li><b>Run length.</b> 42 days of warm-up, then 91 days measured.</li>
-    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that served at least 90%, 95% or 98% of customers.</li>
+    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that met at least 90%, 95% or 98% of demand.</li>
     <li><b>Held-out test.</b> The chosen settings were then run on 100 fresh runs (seeds 1001–1100) that played no part in tuning. Headline comparisons use these.</li>
-    <li><b>Fair comparison rule, fixed in advance.</b> Two rules are compared only if their share of customers served differs by at most 0.5 points. Effects are judged against practical thresholds of 1 point of waste or 1% of profit, with bootstrap intervals and a Holm correction across the three planned tests.</li>
+    <li><b>Fair comparison rule, fixed in advance.</b> Two rules are compared only if their share of demand met differs by at most 0.5 points. Effects are judged against practical thresholds of 1 point of waste or 1% of profit, with bootstrap intervals and a Holm correction across the three planned tests.</li>
   </ul>
   <h3>Measures in plain words</h3>
   <table>
     <tbody>
-      <tr><th scope="row">Customers served (fill rate)</th><td>Units sold divided by units customers wanted. This is the <i>achieved</i> share. The <i>targeted</i> share is what the rule was tuned for.</td></tr>
+      <tr><th scope="row">Demand met (fill rate)</th><td>Units sold divided by units shoppers wanted. It counts units, not people. This is the <i>achieved</i> share. The <i>targeted</i> share is what the rule was tuned for.</td></tr>
       <tr><th scope="row">Food thrown away (waste rate)</th><td>Units that expired unsold divided by all units that were on the shelf (opening stock plus deliveries). It is not a share of food <i>sold</i>.</td></tr>
-      <tr><th scope="row">Sales missed</th><td>Units customers wanted when the shelf was empty. Different from expiry losses, which are units bought and thrown away.</td></tr>
-      <tr><th scope="row">Profit (contribution)</th><td>Revenue minus cost of goods, write-offs, disposal and a small holding cost. Revenue alone would reward over-ordering. Lost customers carry no charge.</td></tr>
+      <tr><th scope="row">Unserved demand</th><td>Units shoppers wanted when the shelf was empty. Different from expiry losses, which are units bought and thrown away.</td></tr>
+      <tr><th scope="row">Profit (contribution)</th><td>Revenue minus cost of goods, write-offs, disposal and a small holding cost. Revenue alone would reward over-ordering. Unserved demand carries no charge.</td></tr>
+      <tr><th scope="row">Service level</th><td>The share of demand a rule is tuned to meet, such as 95%. 95% means about 5 in every 100 loaves people wanted were not there.</td></tr>
+      <tr><th scope="row">Safety stock</th><td>Extra stock ordered on top of the forecast in case more shoppers come. The safety setting (α) controls how much.</td></tr>
+      <tr><th scope="row">Hidden (censored) demand</th><td>Once a shelf is empty, the till stops counting, so sales understate what people wanted. Rule P1 corrects for this.</td></tr>
       <tr><th scope="row">Pooled figures</th><td>Totals across stores and runs are added first, then divided. The tuning step used the average of each run's ratio, which differs slightly.</td></tr>
     </tbody>
   </table>
@@ -82,7 +88,7 @@
     <tbody>
       <tr><th scope="row">P0 Baseline</th><td>Order up to the forecast for the delivery window plus a safety buffer, minus stock on hand and on order. A competent standard practice.</td></tr>
       <tr><th scope="row">P1 Demand-adjusted</th><td>Same as P0, but the forecast is corrected for hours when the shelf was empty, since sales then understate demand.</td></tr>
-      <tr><th scope="row">P2a Outdating-adjusted</th><td>Adds the stock expected to expire before the next delivery. Under the counting method fixed in advance, this is zero for one-day deliveries, so it orders exactly like P0 here.</td></tr>
+      <tr><th scope="row">P2a Outdating-adjusted</th><td>Adds the stock expected to expire before the next delivery. Under the counting method fixed in advance, that window is empty for the five products planned for next-day delivery, and yoghurt, planned two days ahead, never reaches its date inside it. So it orders exactly like P0 here (checked in code and by a side-by-side test).</td></tr>
       <tr><th scope="row">P2b Freshness cap</th><td>Never orders more than the store expects to sell while the product is still fresh.</td></tr>
       <tr><th scope="row">P3 Combined</th><td>P1's corrected forecast with P2b's freshness cap.</td></tr>
     </tbody>
@@ -94,9 +100,26 @@
   <p class="small muted">Disposal costs AED 0.30 per unit thrown away. Holding cost is 0.05% of cost per day. Demand per store follows a negative binomial distribution with the weekday and hourly shapes measured in FreshRetailNet-50K.</p>
 
   <h2 id="results">Results by product</h2>
-  <p><span class="tag sim">Simulated</span> Held-out test, 100 runs, every rule tuned to serve 95% of customers. Version 1 model. Profit is AED per 91 days for the three stores together.</p>
+  <p><span class="tag sim">Simulated</span> Held-out test, 100 runs, every rule tuned to meet 95% of demand. Version 1 model. Profit is AED per 91 days for the three stores together.</p>
   <div class="table-scroll"><table id="results-table"></table></div>
   <p class="small muted">P2a is identical to P0 and is not repeated. Rows marked “cannot reach target” are rules whose most generous setting still fell short; they ran at that setting.</p>
+
+  <h2 id="reconcile">Every bread figure, reconciled</h2>
+  <p>Several bread figures appeared in earlier drafts and previews: 79%, 81%, 82%, 83% and 84% of demand met, and profit gains of 42%, 46%, 48%, 52%, 56% and 58%. They came from different model versions, experiments, grids and reference points. This table, built from the same data file as the charts, says what each one measured and whether it still stands.</p>
+  <ul class="small">
+    <li><b>Authoritative:</b> used on this site.</li>
+    <li><b>Diagnostic:</b> from the version 2 check, shown only as a robustness check.</li>
+    <li><b>Retired:</b> no longer quoted, kept here so anyone who saw it can trace it.</li>
+  </ul>
+  <div class="table-scroll"><table id="recon-table"></table></div>
+  <h3>What the figures mean, and what they do not</h3>
+  <ul>
+    <li><b>The main comparison.</b> <span id="rc-main"></span></li>
+    <li><b>The 0.38 “critical ratio”.</b> AED 2.00 is gained on a loaf sold and AED 3.30 lost on a loaf left over, so 2 ÷ 5.30 = 0.377. In the textbook one-day model this is the chance that the shelf covers <i>all</i> of a day's demand. It is not a share of demand met, and it is not advice to meet 38% of demand: with bread demand averaging 45 loaves a day and typical swings, covering every loaf on 38% of days still meets roughly 83% of demand (a simplified textbook calculation, not a simulation result).</li>
+    <li><b>What the profit leaves out.</b> The model charges nothing when a shopper finds the bread shelf empty. In a real store that shopper may leave the whole basket, shop elsewhere next week, or think less of the store. These figures are therefore not a recommendation for any real store to lower its availability targets.</li>
+    <li><b>Why no best target is named.</b> In both versions profit was still rising at the lowest setting that was tested, so the best point is the edge of the test. Testing lower settings, or rerunning every setting under version 2, would be a substantial new run and has not been done without approval.</li>
+    <li><b>What is real and what is invented.</b> Real: the weekday and hour-by-hour shapes of demand, and how often shelves run empty, taken from FreshRetailNet-50K. Invented or assumed: the three Abu Dhabi stores, the six products, their prices, costs, shelf lives, demand levels and case sizes.</li>
+  </ul>
 
   <h2 id="tests">Planned tests</h2>
   <div class="table-scroll"><table id="tests-table"></table></div>
@@ -106,10 +129,10 @@
   <ul>
     <li><b>The network is fictional.</b> No result describes a real retailer, in the UAE or elsewhere.</li>
     <li><b>Prices and shelf lives are assumed.</b> Bread's result depends on its AED 2 margin against AED 3.30 lost per unsold loaf. Different numbers would move the best setting.</li>
-    <li><b>Lost customers cost nothing in the model.</b> In a real store an empty bread shelf may cost the whole basket or the customer. That would push the best bread setting higher.</li>
-    <li><b>The empty-store start.</b> Version 1 begins every run with no stock, which distorts the lowest safety setting. That point is left out of every chart.</li>
+    <li><b>Unserved demand costs nothing in the model.</b> In a real store an empty bread shelf may cost the whole basket, a return visit or goodwill. None of that is in the profit figure, so these results are not a case for a real store to lower its targets.</li>
+    <li><b>The empty-store start.</b> Version 1 begins every run with no stock, which distorts the very lowest safety setting (0.50). That point is left out of every chart; 0.505 is the lowest reliable setting.</li>
     <li><b>The best bread setting is at the edge.</b> Profit was still rising at the lowest reliable setting, so the curve shows the best <i>tested</i> point, not a proven optimum.</li>
-    <li><b>The +48% bread figure is the cautious one.</b> It sets the best tuning-run setting (runs 1–30) against the held-out result at 95% (runs 1001–1100). Comparing inside the tuning runs alone, against the setting nearest 95% served, gives about +58%. I quote the smaller figure.</li>
+    <li><b>The headline is +46%, on one set of runs.</b> The lowest reliable bread setting (81.3% of demand met, AED 16,270) is compared with each store's own 95% setting on the same 30 tuning runs (95.1%, AED 11,141). Earlier previews quoted +48% and +58%; both mixed runs or used an unrepresentative reference and are retired. The <a href="#reconcile">reconciliation table</a> lists every figure.</li>
     <li><b>Interval widths.</b> With 100 runs the statistical intervals are narrow (a few hundredths of a point). The larger uncertainty is in the assumptions, not the sampling.</li>
     <li><b>Two of three planned tests are inconclusive</b> because the freshness rules could not match the baseline's service on bread.</li>
   </ul>
@@ -126,8 +149,8 @@
   <table>
     <tbody>
       <tr><th scope="row">Bread throws away about a quarter of stock at 95%</th><td>Version 1 (25% in the version 2 check)</td></tr>
-      <tr><th scope="row">Bread profit is over 40% higher around 79–87% served</th><td>Both versions (v1 up to +48%, v2 up to +56%)</td></tr>
-      <tr><th scope="row">Best tested bread setting near 81%</th><td>Version 1 only; in version 2 the best point moves to the edge of the tested range</td></tr>
+      <tr><th scope="row">Meeting a little over 80% of bread demand earned much more than 95%</th><td>Both versions, each against 95% on the same runs: v1 +46% at 81.3% met (every tested point from 81% to 87% met earned at least 39% more); v2 check +52% at 79.1% met (79% to 87%: at least 47% more)</td></tr>
+      <tr><th scope="row">Best tested bread setting</th><td>In both versions it is the lowest setting tested (v1 0.505, v2 0.50). Profit was still rising there, so it marks the edge of the test, not a peak</td></tr>
       <tr><th scope="row">H2 and H6 inconclusive</th><td>Version 1; the version 2 check does not change either verdict</td></tr>
       <tr><th scope="row">Freshness cap reaches 59% on bread</th><td>Version 1 (69% in the version 2 check, still far from target)</td></tr>
     </tbody>
@@ -136,9 +159,9 @@
 
   <h2 id="context">Why this matters in the UAE</h2>
   <ul>
-    <li><span class="tag real">Verified</span> The UN Environment Programme's Food Waste Index Report 2024 estimates 1.05 billion tonnes of food waste in 2022, almost a fifth of food available to consumers. Retail accounts for 12% of it, households 60% and food service 28%.</li>
-    <li><span class="tag real">Verified</span> In November 2023 the UAE launched a roadmap under <i>ne'ma</i>, the National Food Loss and Waste Initiative, to cut food loss and waste by 50% by 2030 (as reported by Gulf Business).</li>
-    <li><span class="tag real">Verified</span> Gulf standards GSO 150-1 (mandatory expiration dates) and GSO 150-2 (voluntary expiration dates) govern date marking on food in the region. This project does not model their specific rules; its shelf lives are assumptions.</li>
+    <li><span class="tag real">Sourced</span> The UN Environment Programme's Food Waste Index Report 2024 estimates 1.05 billion tonnes of food waste in 2022, almost a fifth of food available to consumers. Retail accounts for 12% of it, households 60% and food service 28%.</li>
+    <li><span class="tag real">Sourced</span> In November 2023 the UAE launched a roadmap under <i>ne'ma</i>, the National Food Loss and Waste Initiative, to cut food loss and waste by 50% by 2030 (as reported by Gulf Business).</li>
+    <li><span class="tag real">Sourced</span> Gulf standards GSO 150-1 (mandatory expiration dates) and GSO 150-2 (voluntary expiration dates) govern date marking on food in the region. This project does not model their specific rules; its shelf lives are assumptions.</li>
   </ul>
   <p>These facts frame the question. They are not inputs to the model, and nothing here estimates waste for any UAE retailer.</p>
 
@@ -160,13 +183,33 @@ python tools/build_fresh_data.py           # data for this site</code></pre>
     <li>GCC Standardization Organization. GSO 150-2:2013, Expiration dates for food products, Part 2: Voluntary expiration dates; and GSO 150-1:2013, Part 1: Mandatory expiration dates. <a href="https://www.gso.org.sa/store/standards/GSO:611525/?lang=en">gso.org.sa</a>.</li>
   </ol>
 
-  <h2 id="skills">Skills and contributions</h2>
-  <p>Research question, model design, experiments and analysis by Akash Gajjar.</p>
+  <h2 id="illustrations">Illustrations</h2>
+  <p><span class="tag assumed">Illustration</span> Every picture on this site was written as SVG code by Claude (Anthropic) for this project: the six product pictures, the four scenes of a store's day (evening order, morning delivery, shopping, closing count), and the animated bread shelf. No stock photographs, no images of real brands or stores, and no image-generation model were used. Food is shown fresh; waste is shown with a striped pattern and a label, never with spoiled food.</p>
+  <p>Photographs would make the product section more vivid. None could be sourced for this build, so the illustrations stand in. If photographs are added later, they should be original or properly licensed, unbranded, in natural light, and match these specifications:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Picture</th><th scope="col">What it shows</th><th scope="col" class="r">Size</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bread</th><td>A plain unbranded loaf on a wooden board or bakery shelf, side light, soft background.</td><td class="r">1600×1200</td></tr>
+      <tr><th scope="row">Strawberries</th><td>A 250 g punnet of fresh strawberries, three-quarter view, a few loose berries beside it.</td><td class="r">1600×1200</td></tr>
+      <tr><th scope="row">Bagged salad</th><td>A clear 150 g bag of mixed leaves with no brand, lying on a chilled shelf.</td><td class="r">1600×1200</td></tr>
+      <tr><th scope="row">Tomatoes</th><td>Loose vine tomatoes in a produce crate, warm daylight.</td><td class="r">1600×1200</td></tr>
+      <tr><th scope="row">Milk</th><td>Two unbranded 1-litre bottles in a chiller, cool light, condensation optional.</td><td class="r">1600×1200</td></tr>
+      <tr><th scope="row">Yoghurt</th><td>A 500 g pot with a plain label and a spoon, on a light surface.</td><td class="r">1600×1200</td></tr>
+      <tr><th scope="row">Evening order</th><td>A store back office after closing: a tablet showing an order screen, no readable data, dusk light.</td><td class="r">1600×1000</td></tr>
+      <tr><th scope="row">Morning delivery</th><td>Crates of bread on a roll cage at a store's back door, early light.</td><td class="r">1600×1000</td></tr>
+      <tr><th scope="row">Shopping</th><td>A well-stocked fresh aisle mid-morning, shoppers out of focus or absent.</td><td class="r">1600×1000</td></tr>
+      <tr><th scope="row">Closing count</th><td>A nearly empty bread shelf at closing, a few loaves left, no spoiled food.</td><td class="r">1600×1000</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="credits">Credits</h2>
+  <p>The research question, the direction of the project and the decisions about what to keep, correct or publish are Akash Gajjar's. The project was built with substantial help from AI assistants. Claude (Anthropic) carried out the December 2026 revision: the diagnostic checks, the reconciliation of the bread figures, this website, its charts and its illustrations, working from Akash's briefs. ChatGPT was used for planning and review. Every result comes from the project's own code and data; no result was taken from an AI system's general knowledge.</p>
+  <h3>What the project demonstrates</h3>
   <ul>
-    <li><b>Inventory planning:</b> order-up-to policies, safety stock, case-pack rounding, first-expiry-first-out stock rotation.</li>
+    <li><b>Inventory planning:</b> order-up-to rules, safety stock, case-pack rounding, first-expiry-first-out stock rotation.</li>
     <li><b>Forecasting:</b> weekday forecasts and correcting sales for empty-shelf hours.</li>
-    <li><b>Experiment design:</b> separate tuning and test runs, pre-registered fairness rule, bootstrap intervals, multiple-testing correction.</li>
-    <li><b>Data engineering:</b> 18 automated quality gates on a 4.85-million-row public dataset.</li>
+    <li><b>Experiment design:</b> separate tuning and test runs, a fairness rule fixed in advance, bootstrap intervals, multiple-testing correction.</li>
+    <li><b>Data quality:</b> 18 automated checks on a 4.85-million-row public dataset.</li>
     <li><b>Tools:</b> Python, SQL, Excel, JavaScript.</li>
   </ul>
 </div>

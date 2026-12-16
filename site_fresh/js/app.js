@@ -19,7 +19,7 @@ const int = (x) => Math.round(x).toLocaleString("en-US");
 const signed = (x, d = 0, unit = "%") => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(d)}${unit}`;
 
 function el(tag, attrs = {}, parent) {
-  const svg = ["svg", "g", "path", "line", "circle", "rect", "text", "polygon", "title", "desc", "pattern", "defs", "tspan"].includes(tag);
+  const svg = ["svg", "g", "path", "line", "circle", "rect", "text", "polygon", "title", "desc", "pattern", "defs", "tspan", "symbol", "use", "linearGradient", "radialGradient", "stop", "clipPath", "ellipse"].includes(tag);
   const e = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v; else e.setAttribute(k, v);
@@ -54,7 +54,7 @@ function legendItem(parent, shape, label, style) {
   marker(svg, shape, 13, 7, style.r || 4.5, { fill: style.fill, stroke: style.stroke, "stroke-width": 2 });
   s.append(label);
 }
-const C = { forest: "#204B3D", clay: "#B85D45", clayText: "#9C4A34", amber: "#D99A45", charcoal: "#25312B", muted: "#5B655F", grid: "#E7E4DB", line: "#D9D6CC" };
+const C = { forest: "#204B3D", clay: "#B85D45", clayText: "#9C4A34", amber: "#D99A45", amberText: "#8C5A12", charcoal: "#25312B", muted: "#5B655F", grid: "#E7E4DB", line: "#D9D6CC" };
 
 function axes(svg, x, y, W, H, m, yFmt, xFmt, xTicks, yTicks) {
   const g = el("g", { class: "axis" }, svg);
@@ -70,6 +70,7 @@ function axes(svg, x, y, W, H, m, yFmt, xFmt, xTicks, yTicks) {
   return g;
 }
 
+
 // ---------- boot ----------
 const [D, T, PHOTOS] = await Promise.all([
   fetch("data/fresh.json").then((r) => r.json()),
@@ -77,17 +78,20 @@ const [D, T, PHOTOS] = await Promise.all([
   fetch("img/photos.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
 ]);
 
-chrome();
-photos();
-hero();
-summary();
-journey();
-lifeRows();
-const game = orderGame();
-const sweet = sweetSpot();
-breadSection();
-findings();
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { hero(); sweet.draw(); breadSection(); }, 120); });
+const UNITS = {
+  daily_bread: ["loaf", "loaves"], strawberries_250g: ["250 g punnet", "250 g punnets"], bagged_salad_150g: ["150 g bag", "150 g bags"],
+  tomatoes_kg: ["kg", "kg"], milk_1l: ["1-litre bottle", "1-litre bottles"], yoghurt_500g: ["500 g pot", "500 g pots"],
+};
+const IMG = { daily_bread: "bread", strawberries_250g: "strawberries", bagged_salad_150g: "salad", tomatoes_kg: "tomatoes", milk_1l: "milk", yoghurt_500g: "yoghurt" };
+const unit = (s, n) => (Math.round(n) === 1 ? UNITS[s][0] : UNITS[s][1]);
+const aed2 = (x) => `${x < 0 ? "−" : ""}AED ${Math.abs(x).toFixed(2)}`;
+const pad2 = (h) => String(h).padStart(2, "0");
+function lifeText(s) { const [lo, hi] = lifeRange(D.skus[s].rsl_at_receipt_days); return lo === hi ? `${lo} day${lo > 1 ? "s" : ""}` : `${lo}–${hi} days`; }
+function leadText(s) {
+  const lt = D.skus[s].lead_time_days, ks = Object.keys(lt).map(Number).sort();
+  if (ks.length === 1) return ks[0] === 1 ? "Next day" : `${ks[0]} days after ordering`;
+  return `Next day, ${Math.round(lt[2] * 100)}% of deliveries take 2 days`;
+}
 
 // ---------- page chrome ----------
 function chrome() {
@@ -106,159 +110,353 @@ function chrome() {
 }
 
 function photos() {
-  // Licensed photographs are listed in img/photos.json once added; until then the designed placeholder stays.
+  // Licensed photographs can be listed in img/photos.json ({slot, file, alt, credit}); none are bundled yet.
   for (const p of PHOTOS) {
-    const slot = $(`.photo-slot[data-photo="${p.slot}"]`); if (!slot) continue;
-    clear(slot); el("img", { src: `img/${p.file}`, alt: p.alt, loading: "lazy" }, slot);
+    const slot = $(`[data-photo="${p.slot}"]`); if (!slot) continue;
+    slot.src = `img/${p.file}`; slot.alt = p.alt || "";
   }
 }
 
-// ---------- A. hero ----------
-function heroDay() {
-  const days = T.S1.days.filter((r) => r.day >= 43);
-  const mean = days.reduce((a, r) => a + r.wasted, 0) / days.reduce((a, r) => a + r.received, 0);
-  return days.filter((r) => r.wasted > 0 && r.lost === 0).sort((a, b) => Math.abs(a.wasted / a.received - mean) - Math.abs(b.wasted / b.received - mean))[0];
-}
-function hero() {
-  const r = heroDay();
-  $("#hero-received").textContent = r.received;
-  $("#hero-left").textContent = r.wasted;
-  $("#hero-unmet-key").hidden = !(r.lost > 0);
-  $("#hero-day-total").textContent = `${r.demand} customers wanted bread · ${r.sold} sold`;
-  const svg = $("#hero-hours"); [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
-  const W = Math.round(Math.max(260, svg.parentElement.clientWidth || 480)), H = 90, m = { l: 4, r: 4, t: 6, b: 18 }, bw = (W - m.l - m.r) / 24;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const max = Math.max(...r.hourly_demand, 1), y = scale(0, max, H - m.b, m.t);
-  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: C.line }, svg);
-  r.hourly_demand.forEach((d, h) => {
-    const s = r.hourly_sold[h], x = m.l + h * bw + 1, w = bw - 2;
-    if (s > 0) el("rect", { x, y: y(s), width: w, height: H - m.b - y(s), rx: 2, fill: C.forest }, svg);
-    if (d > s) el("rect", { x, y: y(d), width: w, height: y(s) - y(d), rx: 2, fill: "url(#hatch-clay)", stroke: C.clay, "stroke-width": 1 }, svg);
-  });
+// ---------- shared shelf art ----------
+function shelfDefs(svg, id) {
   const defs = el("defs", {}, svg);
-  const pat = el("pattern", { id: "hatch-clay", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-  el("rect", { width: 4, height: 4, fill: "#fff" }, pat); el("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: C.clay, "stroke-width": 2 }, pat);
-  [0, 6, 12, 18, 23].forEach((h) => el("text", { x: m.l + h * bw + bw / 2, y: H - 3, "text-anchor": "middle", text: `${String(h).padStart(2, "0")}:00` }, svg));
-  $("#hero-hours-desc").textContent = `Bars show customers wanting bread in each hour of the day; ${r.sold} of ${r.demand} were served and ${r.wasted} loaves were left at closing.`;
-  const unmetKey = $(".hour-strip .outcome-line .key:nth-child(2)"); unmetKey.hidden = r.lost === 0;
+  const g = el("radialGradient", { id: `${id}-crust`, cx: ".38", cy: ".3", r: ".85" }, defs);
+  [["0", "#EBBE84"], [".4", "#D39552"], ["1", "#8E5527"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, g));
+  const sym = el("symbol", { id: `${id}-loaf`, viewBox: "0 0 60 34", overflow: "visible" }, defs);
+  el("path", { d: "M2 22C3 9 16 2 30 2s27 6 28 19c0 9-11 12-28 12S1 30 2 22z", fill: `url(#${id}-crust)` }, sym);
+  el("path", { d: "M16 17c4-6 9-9 15-10M27 20c4-6 9-9 15-10", stroke: "#F1D7A8", "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, sym);
+  const pat = el("pattern", { id: `${id}-hatch`, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+  el("rect", { width: 6, height: 6, fill: "#F3DDD5", "fill-opacity": ".8" }, pat);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: C.clayText, "stroke-width": 2.6 }, pat);
+  return defs;
+}
+function loaf(parent, id, x, y, w, h) {
+  const g = el("g", { class: "loaf", transform: `translate(${x} ${y})` }, parent);
+  el("use", { href: `#${id}-loaf`, width: w, height: h }, g);
+  el("path", { class: "wx", d: `M${w * .03} ${h * .65}C${w * .05} ${h * .26} ${w * .27} ${h * .06} ${w * .5} ${h * .06}s${w * .45} ${h * .18} ${w * .47} ${h * .56}c0 ${h * .26} ${-w * .18} ${h * .35} ${-w * .47} ${h * .35}S${w * .02} ${h * .88} ${w * .03} ${h * .65}z`, fill: `url(#${id}-hatch)`, stroke: C.clayText, "stroke-width": 1.4 }, g);
+  return g;
+}
+// light through the day: night → dawn → day → dusk → night
+const SKY = [[0, "#2B3E4A"], [5, "#4A5A68"], [7, "#E9B77E"], [10, "#CFE0E6"], [16, "#D6E4E3"], [19, "#E7A25A"], [21, "#55525F"], [24, "#2B3E4A"]];
+function mix(a, b, t) { const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `#${A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("")}`; }
+function skyAt(h) { for (let i = 1; i < SKY.length; i++) if (h <= SKY[i][0]) { const [h0, c0] = SKY[i - 1], [h1, c1] = SKY[i]; return mix(c0, c1, (h - h0) / (h1 - h0)); } return SKY[0][1]; }
+
+// ---------- A. hero: one simulated day, delivery to closing ----------
+function hero() {
+  const days = T.S1.days;
+  const r = days.find((d) => d.day === 47) || days[0];
+  const cum = [0]; r.hourly_sold.forEach((s, h) => cum.push(cum[h] + s));
+  const N = r.received, svg = $("#hero-shelf"), id = "hs";
+  [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
+  shelfDefs(svg, id);
+  const sky = el("rect", { x: 0, y: 0, width: 520, height: 40, class: "sky" }, svg);
+  const sun = el("circle", { r: 9, cx: 30, cy: 30, class: "sun" }, svg);
+  el("rect", { x: 0, y: 40, width: 520, height: 260, fill: "#E9DFCC" }, svg);
+  const dim = el("rect", { x: 0, y: 0, width: 520, height: 300, fill: "#1B2A33", opacity: 0, class: "dim" }, svg);
+  el("rect", { x: 26, y: 50, width: 468, height: 246, rx: 6, fill: "#CDBB9C" }, svg);
+  const rows = Math.ceil(N / 10), boardY = (k) => 52 + (k + 1) * (240 / rows);
+  for (let k = 0; k < rows; k++) el("rect", { x: 26, y: boardY(k) - 4, width: 468, height: 7, fill: "#A88C64" }, svg);
+  const lw = 42, lh = Math.min(28, 240 / rows - 12), order = [];
+  const loaves = [];
+  for (let i = 0; i < N; i++) {
+    const k = Math.floor(i / 10), c = i % 10;
+    loaves.push(loaf(svg, id, 40 + c * 44.5, boardY(k) - 4 - lh, lw, lh));
+  }
+  for (let k = 0; k < rows; k++) for (let c = 9; c >= 0; c--) { const i = k * 10 + c; if (i < N) order.push(i); }
+  const tag = el("g", { class: "close-tag", opacity: 0 }, svg);
+  el("rect", { x: 150, y: 56, width: 220, height: 30, rx: 15, fill: "#FAFCF9", stroke: C.clayText, "stroke-width": 1.5 }, tag);
+  const tagT = el("text", { x: 260, y: 76, "text-anchor": "middle", class: "close-text" }, tag);
+  const slider = $("#hero-hour"), btn = $("#hero-play");
+  let step = reduced ? 25 : 0, timer = null;
+  function set(s) {
+    step = s; slider.value = s;
+    const sold = s === 0 ? 0 : cum[Math.min(s, 24)], left = N - sold, closing = s === 25, h = s === 0 ? 5.5 : Math.min(s, 24);
+    order.forEach((i, k) => { loaves[i].classList.toggle("gone", k < sold); loaves[i].classList.toggle("waste", closing && k >= sold); });
+    sky.setAttribute("fill", skyAt(h)); dim.setAttribute("opacity", closing ? .18 : Math.max(0, (Math.abs(h - 13) - 7) / 30));
+    sun.setAttribute("cx", 20 + (h / 24) * 480); sun.setAttribute("cy", 34 - Math.sin(Math.PI * Math.max(0, Math.min(1, (h - 5) / 15))) * 24);
+    sun.setAttribute("fill", h > 6 && h < 20 ? "#F2C27C" : "#F6E3C4");
+    tag.setAttribute("opacity", closing ? 1 : 0); tagT.textContent = `${left} left · written off tonight`;
+    const clock = s === 0 ? "Delivery · start of day" : closing ? "Closing count" : `${pad2(s)}:00`;
+    $("#hero-clock").textContent = clock;
+    slider.setAttribute("aria-valuetext", `${clock}: ${sold} of ${N} loaves sold, ${left} ${closing ? "left to throw away" : "on the shelf"}`);
+    $("#hero-sold").textContent = sold;
+    $("#hero-left").textContent = left;
+    $("#hero-left-what").textContent = closing ? "loaves, thrown away tonight" : "loaves still on the shelf";
+    $$("#hero-hours .hb").forEach((b, k) => b.classList.toggle("future", k >= Math.min(s, 24) && !closing && s !== 24));
+    const ph = $("#hero-hours .playhead"); if (ph) { const W = +ph.dataset.w, m = 4, bw = (W - 8) / 24; ph.setAttribute("transform", `translate(${m + Math.min(s, 24) * bw} 0)`); ph.setAttribute("opacity", s === 0 || closing ? 0 : 1); }
+  }
+  function stop() { clearInterval(timer); timer = null; btn.classList.remove("on"); btn.setAttribute("aria-label", "Play the day"); }
+  function play() {
+    if (step >= 25) set(0);
+    btn.classList.add("on"); btn.setAttribute("aria-label", "Pause");
+    timer = setInterval(() => { if (step >= 25) return stop(); set(step + 1); }, 360);
+  }
+  btn.addEventListener("click", () => (timer ? stop() : play()));
+  slider.addEventListener("input", () => { stop(); set(+slider.value); });
+  function chart() {
+    const sv = $("#hero-hours"); [...sv.children].forEach((c) => c.tagName !== "desc" && c.remove());
+    const W = Math.round(Math.max(260, sv.parentElement.clientWidth || 480)), H = 90, m = { l: 4, r: 4, t: 6, b: 18 }, bw = (W - m.l - m.r) / 24;
+    sv.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const max = Math.max(...r.hourly_demand, 1), y = scale(0, max, H - m.b, m.t);
+    el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: C.line }, sv);
+    r.hourly_demand.forEach((d, h) => {
+      const s = r.hourly_sold[h], x = m.l + h * bw + 1, w = bw - 2;
+      if (s > 0) el("rect", { x, y: y(s), width: w, height: H - m.b - y(s), rx: 2, fill: C.forest, class: "hb" }, sv);
+      else el("rect", { x, y: H - m.b - 1, width: w, height: 1, fill: "none", class: "hb" }, sv);
+    });
+    [0, 6, 12, 18, 23].forEach((h) => el("text", { x: m.l + h * bw + bw / 2, y: H - 3, "text-anchor": "middle", text: `${pad2(h)}:00` }, sv));
+    const ph = el("line", { class: "playhead", x1: 0, x2: 0, y1: m.t - 4, y2: H - m.b, stroke: C.amber, "stroke-width": 2.5, "data-w": W }, sv);
+    $("#hero-hours-desc").textContent = `Bars show loaves sold in each hour of the model day; ${r.sold} of ${N} loaves sold and ${r.wasted} were left at closing. Demand was ${r.demand}, so none went unserved.`;
+    set(step);
+  }
+  $("#hero-received").textContent = N;
+  $("#hero-day-total").textContent = `${r.demand} wanted · ${r.sold} sold · ${r.lost} unserved`;
+  $("#hero-shelf-desc").textContent = `A shelf of ${N} loaves, delivered at the start of the day. Move the time control to see loaves sell hour by hour; at closing ${r.wasted} are left and written off.`;
+  chart();
+  if (!reduced) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && step === 0 && !timer) { setTimeout(play, 700); io.disconnect(); } }, { threshold: .5 });
+    io.observe($("#hero-stage"));
+  }
+  return { chart };
 }
 
 // ---------- 60-second summary ----------
-function bestPoint(curve) { return curve.reduce((b, p) => (p.profit > b.profit ? p : b)); }
 function summary() {
-  const h = D.holdout.daily_bread.P0["0.95"];
+  const h = D.holdout.daily_bread.P0["0.95"], hl = D.recon.headline;
   $("#sum-bread-waste").textContent = pct(h.waste, 0);
   const others = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
   $("#sum-other-waste").textContent = `${pct(Math.max(...others), 1)} or less`;
+  $("#sum-best-fill").textContent = pct(hl.best.fill, 0);
+  $("#sum-gain").textContent = `${hl.gain_pct.toFixed(0)}%`;
+  const strip = $("#scale-strip");
+  [["6", "fresh products"], ["3", "fictional Abu Dhabi stores"], ["5", "ordering rules"], ["91", "measured days per run, after a 42-day warm-up"], ["30", "runs per setting in the sweep"], ["100", "fresh runs in the held-out test"]]
+    .forEach(([n, t]) => { const d = el("div", {}, strip); el("dt", { text: n }, d); el("dd", { text: t }, d); });
 }
 
 // ---------- B. life of fresh food ----------
-function journey() {
-  const items = $$("#journey li"), btn = $("#journey-play"), lbl = $("#journey-step");
-  let i = 0, timer = null;
-  const show = (k) => { items.forEach((li, j) => { li.classList.toggle("on", j <= k); li.classList.toggle("done", j < k); }); lbl.textContent = `Step ${k + 1} of 4: ${items[k].querySelector("h3").textContent.replace(/^\d · /, "")}`; };
-  const play = () => { timer = setInterval(() => { i = (i + 1) % items.length; show(i); }, 2600); btn.textContent = "Pause"; btn.setAttribute("aria-pressed", "true"); };
-  const stop = () => { clearInterval(timer); timer = null; btn.textContent = "Play"; btn.setAttribute("aria-pressed", "false"); };
-  btn.addEventListener("click", () => (timer ? stop() : play()));
-  items.forEach((li, j) => { li.tabIndex = 0; li.addEventListener("click", () => { stop(); i = j; show(j); }); li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stop(); i = j; show(j); } }); });
-  if (reduced) { show(3); stop(); btn.hidden = true; lbl.textContent = ""; items.forEach((li) => { li.classList.add("on"); }); return; }
-  show(0);
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !timer && btn.getAttribute("aria-pressed") === "true") play(); else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; } }, { threshold: .3 });
-  io.observe($("#journey"));
+function filmstrip() {
+  const lead = ORDER.map((s) => [s, Object.keys(D.skus[s].lead_time_days).map(Number)]);
+  const next = lead.filter(([, k]) => k.length === 1 && k[0] === 1).map(([s]) => NAMES[s].toLowerCase());
+  const mixed = lead.filter(([, k]) => k.length > 1).map(([s]) => NAMES[s].toLowerCase());
+  $("#film-delivery").textContent = `${next.join(" and ")[0].toUpperCase()}${next.join(" and ").slice(1)} arrive the next morning. ${mixed.join(", ").replace(/, ([^,]*)$/, " and $1")} usually do too, but some deliveries take two days. Yoghurt is planned two days ahead.`;
+  const items = $$("#filmstrip li");
+  if (reduced) { items.forEach((li) => li.classList.add("in")); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { items.forEach((li, i) => setTimeout(() => li.classList.add("in"), i * 260)); io.disconnect(); } }), { threshold: .25 });
+  io.observe($("#filmstrip"));
+}
+function recover() {
+  const b = $("#ch-bread"), y = $("#ch-yog");
+  const cell = (host, label, cls = "") => { const c = el("i", { class: cls }, host); if (label) c.dataset.l = label; return c; };
+  cell(b, "Day 1", "sell"); const bin = el("span", { class: "bin" }, b); bin.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2"/></svg>Unsold loaves thrown away`;
+  for (let d = 1; d <= 21; d++) cell(y, d === 1 ? "Day 1" : d === 14 ? "14" : d === 21 ? "21" : "", d > 14 ? "sell maybe" : "sell");
+  $$(".chances i").forEach((c, k) => (c.style.transitionDelay = `${(k % 22) * 40}ms`));
 }
 function lifeRows() {
   const host = $("#life-rows"); clear(host);
   const rows = [...ORDER].sort((a, b) => lifeRange(D.skus[a].rsl_at_receipt_days)[0] - lifeRange(D.skus[b].rsl_at_receipt_days)[0]);
   rows.forEach((s, idx) => {
-    const [lo, hi] = lifeRange(D.skus[s].rsl_at_receipt_days), w = D.holdout[s].P0["0.95"].waste;
+    const [lo, hi] = lifeRange(D.skus[s].rsl_at_receipt_days);
     const row = el("div", { class: "life-row" }, host);
-    const nm = el("div", { class: "life-name" }, row); nm.append(NAMES[s]);
-    el("small", { text: lo === hi ? `${lo} day of life` : `${lo}–${hi} days of life` }, nm);
+    const nm = el("div", { class: "life-name" }, row);
+    el("img", { src: `img/${IMG[s]}.svg`, alt: "", width: 48, height: 36 }, nm);
+    const t = el("div", {}, nm); t.append(NAMES[s]); el("small", { text: `${lifeText(s)} on arrival` }, t);
     const days = el("div", { class: "life-days", role: "img", "aria-label": `${NAMES[s]}: ${lo === hi ? lo : `${lo} to ${hi}`} days of selling life on arrival` }, row);
     for (let d = 1; d <= hi; d++) { const i = el("i", { class: d > lo ? "maybe" : "" }, days); i.style.transitionDelay = `${idx * 60 + d * 18}ms`; }
-    const ws = el("div", { class: `life-waste${w > .05 ? " hi" : ""}` }, row);
-    el("b", { text: w < .0005 ? "0%" : pct(w, 1) }, ws); el("small", { text: "thrown away" }, ws);
+    el("div", { class: "life-lead", text: leadText(s) }, row);
   });
 }
 
 // ---------- C. tomorrow's order ----------
 function orderGame() {
-  const P = D.skus.daily_bread, price = P.price_aed, cost = P.cost_aed, disp = D.disposal_aed, pack = P.case_pack;
-  const st = { store: "S1", start: 0, i: 0, q: 0, log: [], opened: false };
+  const P = D.skus.daily_bread, price = P.price_aed, cost = P.cost_aed, disp = D.disposal_aed, pack = P.case_pack, QMAX = 200;
+  const st = { store: "S1", block: 0, i: 0, q: 0, log: [], phase: 0, timer: null };
   const measured = (s) => T[s].days.filter((r) => r.day >= 43);
-  const profit = (sold, q, left) => sold * price - q * cost - left * disp;
-  function newWeek(keepStart = false) {
-    const days = measured(st.store);
-    if (!keepStart) st.start = Math.floor(Math.random() * (days.length - 7));
-    st.week = days.slice(st.start, st.start + 7); st.i = 0; st.log = []; st.opened = false; render(true);
+  const BLOCKS = Math.floor(measured("S1").length / 7);
+  const receiptOf = (q, demand, hourly) => {
+    let stock = q; const soldH = hourly.map((d) => { const s = Math.min(stock, d); stock -= s; return s; });
+    const sold = soldH.reduce((a, b) => a + b, 0), left = q - sold, lost = demand - sold;
+    const rev = sold * price, buy = q * cost, dis = left * disp;
+    return { q, demand, sold, left, lost, rev, buy, dis, p: rev - buy - dis, soldH };
+  };
+  const key = (s) => `bis-played-${s}`;
+  const played = (s) => { try { return JSON.parse(sessionStorage.getItem(key(s)) || "[]"); } catch { return []; } };
+  const markPlayed = () => { try { const p = played(st.store); if (!p.includes(st.block)) { p.push(st.block); sessionStorage.setItem(key(st.store), JSON.stringify(p)); } } catch { /* storage off */ } };
+  let note = "";
+  function newWeek() {
+    clearInterval(st.timer);
+    const seen = played(st.store);
+    let pool = [...Array(BLOCKS).keys()].filter((b) => !seen.includes(b));
+    note = "";
+    if (!pool.length) { try { sessionStorage.removeItem(key(st.store)); } catch { /* */ } pool = [...Array(BLOCKS).keys()]; note = `You have played all ${BLOCKS} weeks this store has, so weeks may now repeat.`; }
+    st.block = pool[Math.floor(Math.random() * pool.length)];
+    st.week = measured(st.store).slice(st.block * 7, st.block * 7 + 7); st.i = 0; st.log = []; evening(true);
   }
-  function today() { return st.week[st.i]; }
-  function render(resetQ) {
-    const r = today();
-    if (resetQ) st.q = Math.max(pack, Math.round(r.forecast / pack) * pack);
-    $("#game-day-label").textContent = `Evening ${st.i + 1} of 7 · model day ${r.day}`;
+  const today = () => st.week[st.i];
+  function phase(p) { st.phase = p; $$("#phases li").forEach((li) => { const k = +li.dataset.p; li.classList.toggle("now", k === p); li.classList.toggle("done", k < p); li.setAttribute("aria-current", k === p ? "step" : "false"); }); $("#game-stage").dataset.phase = p; }
+  function setQ(q) {
+    st.q = Math.max(0, Math.min(QMAX, q)); $("#q-out").textContent = st.q;
+    $("#q-minus").disabled = st.q <= 0; $("#q-plus").disabled = st.q >= QMAX;
+    const f = today().forecast;
+    $("#q-hint").textContent = st.q === 0 ? "With nothing ordered, the shelf stays empty all day." : st.q >= 2.5 * f ? `That is about ${(st.q / f).toFixed(1)} times the forecast.` : "";
+    drawShelf(st.q, 0, false);
+  }
+  function evening(resetQ) {
+    const r = today(); phase(0);
+    $("#game-day-label").textContent = `Evening ${st.i + 1} of 7`;
     const days = $("#game-days"); clear(days);
     for (let k = 0; k < 7; k++) el("span", { class: k < st.log.length ? "done" : k === st.i ? "now" : "" }, days);
-    $("#game-forecast").innerHTML = `The 4-week forecast for tomorrow is <b>${Math.round(r.forecast)} loaves</b>, give or take about ${Math.round(r.sigma)}.`;
-    $("#q-out").textContent = st.q;
-    const ev = $("#game-evening");
-    if (!st.opened) {
-      ev.classList.add("pending"); $("#ev-big").textContent = "?"; $("#ev-what").textContent = "Place your order to open the store."; $("#ev-lines").hidden = true;
-      $("#game-go").hidden = false; $("#game-go").disabled = false; $("#game-next").hidden = true; $("#game-vs").hidden = true;
-      $("#q-minus").disabled = st.q <= pack; $("#q-plus").disabled = false;
-    }
+    $("#game-forecast").innerHTML = `Forecast for tomorrow: <b>${Math.round(r.forecast)} loaves</b>, give or take about ${Math.round(r.sigma)}.${note ? `<br><span class="small muted">${note}</span>` : ""}`;
+    $("#decide").hidden = false; $("#receipt").hidden = true; $("#game-vs").hidden = true;
+    $("#game-go").hidden = false; $("#game-next").hidden = true; $("#game-skip").hidden = true;
+    [$("#q-minus"), $("#q-plus"), $("#q-forecast"), $("#q-zero")].forEach((b) => (b.disabled = false));
+    if (resetQ) setQ(Math.round(r.forecast / pack) * pack); else setQ(st.q);
+    $("#live-clock").textContent = "Tonight: choose the order"; $("#live-counts").textContent = "";
     tally();
   }
-  function open() {
-    const r = today(), q = st.q, sold = Math.min(q, r.demand), left = q - sold, lost = r.demand - sold;
-    st.log.push({ day: r.day, q, demand: r.demand, sold, left, lost, p: profit(sold, q, left), m: r, mp: profit(r.sold, r.received, r.wasted) });
-    st.opened = true;
-    const ev = $("#game-evening"); ev.classList.remove("pending");
-    $("#ev-big").textContent = left > 0 ? `${left} left` : lost > 0 ? `${lost} missed` : "Sold out, none missed";
-    $("#ev-what").textContent = left > 0 ? `${r.demand} customers came. Every loaf you did not sell is thrown away tonight.` : lost > 0 ? `${r.demand} customers came. The shelf ran empty and ${lost} left without bread.` : `${r.demand} customers came: a perfect match.`;
-    const ul = $("#ev-lines"); clear(ul); ul.hidden = false;
-    [["Customers who wanted bread", r.demand], ["You sold", sold], ["Left over, thrown away", left], ["Customers you missed", lost], ["Your profit today", aed(profit(sold, q, left))]]
-      .forEach(([k, v]) => { const li = el("li", {}, ul); el("span", { text: k }, li); el("b", { text: v }, li); });
-    const vs = $("#game-vs"); vs.hidden = false;
-    vs.innerHTML = `<strong>The store's rule ordered ${r.received}</strong>: it sold ${r.sold}, threw away ${r.wasted}${r.lost ? ` and missed ${r.lost} customers` : ""}. Its profit today: ${aed(profit(r.sold, r.received, r.wasted))}.`;
-    $("#game-go").hidden = true; $("#q-minus").disabled = true; $("#q-plus").disabled = true;
+  // shelf drawing for the game
+  let loaves = [], removeOrder = [];
+  function drawShelf(n, soldSoFar, closing, arriving = false) {
+    const svg = $("#game-shelf"), id = "gs";
+    [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
+    shelfDefs(svg, id);
+    el("rect", { x: 0, y: 0, width: 420, height: 250, fill: "#E9DFCC" }, svg);
+    el("rect", { x: 12, y: 12, width: 396, height: 226, rx: 6, fill: "#CDBB9C" }, svg);
+    loaves = []; removeOrder = [];
+    if (n === 0) {
+      el("rect", { x: 12, y: 224, width: 396, height: 7, fill: "#A88C64" }, svg);
+      el("text", { x: 210, y: 128, "text-anchor": "middle", class: "empty-t", text: "Empty shelf" }, svg);
+    } else {
+      const rows = Math.ceil(n / 10), rh = 220 / Math.max(rows, 3), lh = Math.min(30, rh - 6), lw = Math.min(36, lh * 1.75);
+      for (let k = 0; k < rows; k++) el("rect", { x: 12, y: 16 + (k + 1) * rh - 3, width: 396, height: 5, fill: "#A88C64" }, svg);
+      for (let i = 0; i < n; i++) {
+        const k = Math.floor(i / 10), c = i % 10;
+        const g = loaf(svg, id, 22 + c * 38.5 + (36 - lw) / 2, 16 + (k + 1) * rh - 3 - lh, lw, lh);
+        if (arriving) { g.classList.add("arrive"); g.style.animationDelay = `${(rows - 1 - k) * 90 + c * 18}ms`; }
+        loaves.push(g);
+      }
+      for (let k = 0; k < rows; k++) for (let c = 9; c >= 0; c--) { const i = k * 10 + c; if (i < n) removeOrder.push(i); }
+    }
+    const t = el("g", { class: "close-tag", opacity: 0 }, svg);
+    el("rect", { x: 110, y: 18, width: 200, height: 28, rx: 14, fill: "#FAFCF9", stroke: C.clayText, "stroke-width": 1.5 }, t);
+    el("text", { x: 210, y: 37, "text-anchor": "middle", class: "close-text" }, t);
+    updateShelf(soldSoFar, closing);
+  }
+  function updateShelf(sold, closing) {
+    removeOrder.forEach((i, k) => { loaves[i].classList.toggle("gone", k < sold); loaves[i].classList.toggle("waste", closing && k >= sold); });
+    const t = $("#game-shelf .close-tag"); if (!t) return;
+    const left = loaves.length - sold;
+    t.setAttribute("opacity", closing ? 1 : 0);
+    t.querySelector("text").textContent = left > 0 ? `${left} left · written off` : "Shelf empty at closing";
+  }
+  function play() {
+    const r = today(), res = receiptOf(st.q, r.demand, r.hourly_demand), rule = receiptOf(r.received, r.demand, r.hourly_demand);
+    markPlayed();
+    $("#decide").hidden = true; $("#game-go").hidden = true; $("#game-skip").hidden = reduced;
+    [$("#q-minus"), $("#q-plus"), $("#q-forecast"), $("#q-zero")].forEach((b) => (b.disabled = true));
+    const finish = () => closeDay(r, res, rule);
+    if (reduced) return finish();
+    phase(1); drawShelf(st.q, 0, false, true);
+    $("#live-clock").textContent = "Morning: the delivery arrives"; $("#live-counts").textContent = `${st.q} loaves on the shelf`;
+    let h = -1, sold = 0, lost = 0;
+    clearInterval(st.timer);
+    st.timer = setTimeout(() => {
+      phase(2);
+      st.timer = setInterval(() => {
+        h++; if (h >= 24) { clearInterval(st.timer); return finish(); }
+        sold += res.soldH[h]; lost += r.hourly_demand[h] - res.soldH[h];
+        updateShelf(sold, false);
+        $("#live-clock").textContent = `During the day · ${pad2(h + 1)}:00`;
+        $("#live-counts").innerHTML = `<span>${sold} sold</span><span>${st.q - sold} on the shelf</span><span class="${lost ? "unserved" : ""}">${lost} unserved</span>`;
+      }, 230);
+    }, 1300);
+    $("#game-skip").onclick = () => { clearInterval(st.timer); clearTimeout(st.timer); finish(); };
+  }
+  function closeDay(r, res, rule) {
+    phase(3); $("#game-skip").hidden = true;
+    if (!$("#game-shelf .loaf") || loaves.length !== st.q) drawShelf(st.q, res.sold, true); else updateShelf(res.sold, true);
+    $("#live-clock").textContent = "Closing: the count";
+    $("#live-counts").innerHTML = `<span>${res.sold} sold</span><span class="${res.left ? "wasted" : ""}">${res.left} thrown away</span><span class="${res.lost ? "unserved" : ""}">${res.lost} unserved</span>`;
+    st.log.push({ day: st.i + 1, you: res, rule });
+    receipt(res, rule);
     const done = st.log.length === 7;
     $("#game-next").hidden = done;
-    if (done) vs.innerHTML += `<br><br><strong>Week complete.</strong> ${weekVerdict()}`;
+    if (done) weekEnd();
     tally();
     (done ? $("#game-new") : $("#game-next")).focus({ preventScroll: true });
   }
-  function weekVerdict() {
-    const L = st.log, you = agg(L.map((x) => ({ d: x.demand, s: x.sold, r: x.q, w: x.left, p: x.p }))), mo = agg(L.map((x) => ({ d: x.m.demand, s: x.m.sold, r: x.m.received, w: x.m.wasted, p: x.mp })));
-    const diff = you.p - mo.p;
-    return `You served ${pct(you.fill, 0)} of customers and threw away ${pct(you.waste, 0)} of your bread; the store's rule served ${pct(mo.fill, 0)} and threw away ${pct(mo.waste, 0)}. ${diff >= 0 ? `You made ${aed(diff)} more profit` : `The store's rule made ${aed(-diff)} more profit`}. <a href="#sweet">See the full trade-off across 30 runs →</a>`;
+  function receipt(a, b) {
+    const R = $("#receipt"); R.hidden = false;
+    const row = (k, x, y, cls = "") => `<tr class="${cls}"><th scope="row">${k}</th><td>${x}</td><td>${y}</td></tr>`;
+    R.innerHTML = `<div class="rc-head"><span>Day ${st.log.length} receipt</span><span>Bread · ${$(`#store-seg [aria-pressed="true"]`).textContent}</span></div>
+      <table><thead><tr><th></th><th scope="col">You</th><th scope="col">Store rule</th></tr></thead><tbody>
+      ${row("Ordered", a.q, b.q)}${row("Wanted by shoppers", a.demand, b.demand)}${row("Sold", a.sold, b.sold)}
+      ${row("Unserved demand", a.lost, b.lost)}${row("Left over, thrown away", a.left, b.left)}
+      ${row("Sales", aed2(a.rev), aed2(b.rev), "money")}${row("Bread bought", aed2(-a.buy), aed2(-b.buy), "money")}${row("Disposal", aed2(-a.dis), aed2(-b.dis), "money")}
+      ${row("Profit", aed2(a.p), aed2(b.p), "total")}</tbody></table>`;
   }
-  function agg(rows) {
-    const s = (k) => rows.reduce((a, x) => a + x[k], 0);
-    return { fill: s("d") ? s("s") / s("d") : 0, waste: s("r") ? s("w") / s("r") : 0, p: s("p") };
+  function weekEnd() {
+    const sum = (k, w) => st.log.reduce((s, x) => s + x[w][k], 0);
+    const Y = { q: sum("q", "you"), sold: sum("sold", "you"), left: sum("left", "you"), lost: sum("lost", "you"), p: sum("p", "you"), d: sum("demand", "you") };
+    const M = { q: sum("q", "rule"), sold: sum("sold", "rule"), left: sum("left", "rule"), lost: sum("lost", "rule"), p: sum("p", "rule") };
+    const ds = Y.sold - M.sold, dl = Y.left - M.left, diff = Y.p - M.p;
+    const vs = $("#game-vs"); vs.hidden = false;
+    vs.innerHTML = `<h4>Week complete</h4>
+      <p>${diff >= 0 ? `You made <b>${aed2(diff)}</b> more profit than the store's rule.` : `The store's rule made <b>${aed2(-diff)}</b> more profit than you.`} You ordered ${Y.q} loaves in total; the rule ordered ${M.q}.</p>
+      <ul class="why-list">
+        <li><b>${ds === 0 ? "Same sales" : `${Math.abs(ds)} ${ds > 0 ? "more" : "fewer"} loaves sold`}</b> · each sale earns AED 2 above its cost: ${aed2(2 * ds)}</li>
+        <li><b>${dl === 0 ? "Same leftovers" : `${Math.abs(dl)} ${dl > 0 ? "more" : "fewer"} loaves thrown away`}</b> · each costs AED 3.30 with disposal: ${aed2(-3.3 * dl)}</li>
+      </ul>
+      <p class="small">You met ${pct(Y.d ? Y.sold / Y.d : 0, 0)} of demand and threw away ${pct(Y.q ? Y.left / Y.q : 0, 0)} of your bread; the rule met ${pct(Y.d ? M.sold / Y.d : 0, 0)} and threw away ${pct(M.q ? M.left / M.q : 0, 0)}. The rule carries extra loaves to reach its 95% target, and on bread those extra loaves often end in the bin. One week is a small sample: <a href="#sweet">see the trade-off across 30 runs</a>.</p>`;
   }
   function tally() {
-    const L = st.log;
-    const body = $("#week-body"); clear(body); $("#week-empty").hidden = L.length > 0;
-    if (!L.length) { ["#t-fill", "#t-waste", "#t-profit", "#m-fill", "#m-waste", "#m-profit"].forEach((id) => { $(id).firstChild.textContent = "–"; }); return; }
-    const you = agg(L.map((x) => ({ d: x.demand, s: x.sold, r: x.q, w: x.left, p: x.p }))), mo = agg(L.map((x) => ({ d: x.m.demand, s: x.m.sold, r: x.m.received, w: x.m.wasted, p: x.mp })));
-    $("#t-fill").firstChild.textContent = pct(you.fill, 0); $("#t-waste").firstChild.textContent = pct(you.waste, 0); $("#t-profit").firstChild.textContent = aed(you.p);
-    $("#m-fill").firstChild.textContent = pct(mo.fill, 0); $("#m-waste").firstChild.textContent = pct(mo.waste, 0); $("#m-profit").firstChild.textContent = aed(mo.p);
-    L.forEach((x, k) => {
-      const tr = el("tr", {}, body);
-      [`${k + 1}`, x.q, x.demand, x.sold, x.left, `${x.m.received} ordered · ${x.m.wasted} left`].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
-    });
+    const L = st.log, body = $("#week-body"); clear(body); $("#week-empty").hidden = L.length > 0;
+    const ids = ["#t-fill", "#t-waste", "#t-profit", "#m-fill", "#m-waste", "#m-profit"];
+    if (!L.length) { ids.forEach((id) => ($(id).textContent = "–")); return; }
+    const agg = (w) => { const s = (k) => L.reduce((a, x) => a + x[w][k], 0); return { fill: s("demand") ? s("sold") / s("demand") : 0, waste: s("q") ? s("left") / s("q") : 0, p: s("p") }; };
+    const y = agg("you"), m = agg("rule");
+    $("#t-fill").textContent = pct(y.fill, 0); $("#t-waste").textContent = pct(y.waste, 0); $("#t-profit").textContent = aed(y.p);
+    $("#m-fill").textContent = pct(m.fill, 0); $("#m-waste").textContent = pct(m.waste, 0); $("#m-profit").textContent = aed(m.p);
+    L.forEach((x) => { const tr = el("tr", {}, body); [x.day, x.you.q, x.you.demand, x.you.sold, x.you.lost, x.you.left, aed(x.you.p)].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr)); });
   }
-  $("#q-minus").addEventListener("click", () => { st.q = Math.max(pack, st.q - pack); $("#q-out").textContent = st.q; $("#q-minus").disabled = st.q <= pack; });
-  $("#q-plus").addEventListener("click", () => { st.q += pack; $("#q-out").textContent = st.q; $("#q-minus").disabled = false; });
-  $("#game-go").addEventListener("click", open);
-  $("#game-next").addEventListener("click", () => { st.i++; st.opened = false; render(true); $("#q-plus").focus({ preventScroll: true }); });
+  $("#q-minus").addEventListener("click", () => setQ(st.q - pack));
+  $("#q-plus").addEventListener("click", () => setQ(st.q + pack));
+  $("#q-forecast").addEventListener("click", () => setQ(Math.round(today().forecast / pack) * pack));
+  $("#q-zero").addEventListener("click", () => setQ(0));
+  $("#game-go").addEventListener("click", play);
+  $("#game-next").addEventListener("click", () => { st.i++; note = ""; evening(true); $("#q-plus").focus({ preventScroll: true }); });
   $("#game-new").addEventListener("click", () => newWeek());
   $$("#store-seg button").forEach((b) => b.addEventListener("click", () => {
-    $$("#store-seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); st.store = b.dataset.store; newWeek(true);
+    $$("#store-seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); st.store = b.dataset.store; newWeek();
   }));
-  st.start = 0; newWeek(true);
-  return st;
+  newWeek();
+  return { st, receiptOf };
+}
+
+// ---------- C2. six products at 95% ----------
+function products() {
+  const host = $("#product-grid"); clear(host);
+  const maxW = .3;
+  ORDER.forEach((s) => {
+    const h = D.holdout[s].P0["0.95"], card = el("article", { class: `product${s === "daily_bread" ? " lead" : ""}` }, host);
+    const fig = el("div", { class: "p-img" }, card);
+    el("img", { src: `img/${IMG[s]}.svg`, alt: "", width: 480, height: 360, loading: "lazy" }, fig);
+    el("span", { class: "p-badge", text: "Illustration" }, fig);
+    if (s === "daily_bread") el("span", { class: "p-flag", text: "Principal finding" }, fig);
+    const body = el("div", { class: "p-body" }, card);
+    el("h3", { text: NAMES[s] }, body);
+    el("p", { class: "p-unit", text: `Sold in ${UNITS[s][1]}` }, body);
+    const facts = el("dl", { class: "p-facts" }, body);
+    [["Life on arrival", lifeText(s)], ["Delivery", leadText(s)], ["Demand met", pct(h.fill, 1)]].forEach(([k, v]) => { const d = el("div", {}, facts); el("dt", { text: k }, d); el("dd", { text: v }, d); });
+    const w = el("div", { class: "p-waste" }, body);
+    const lab = el("div", { class: "pw-lab" }, w); el("span", { text: "Thrown away" }, lab); el("b", { text: h.waste === 0 ? "0%" : h.waste < .0005 ? "≈0%" : pct(h.waste, 1) }, lab);
+    const tr = el("div", { class: "pw-track", role: "img", "aria-label": `${NAMES[s]}: ${pct(h.waste, 1)} of stock received was thrown away, on a scale from 0 to 30 percent` }, w);
+    const bar = el("span", { class: `pw-bar${h.waste > .05 ? " hi" : ""}` }, tr); bar.style.setProperty("--w", `${Math.max(h.waste / maxW * 100, h.waste > 0 ? 1.2 : 0)}%`);
+    el("small", { class: "pw-den", text: `${h.waste > 0 && h.wasted_units < 1 ? "Under 1" : int(h.wasted_units)} of ${int(h.supplied_units)} ${UNITS[s][1]} received, average run` }, w);
+    const b = el("button", { type: "button", class: "chip-btn", text: "Explore on the curve" }, body);
+    b.addEventListener("click", () => { sweet.select(s); $("#sweet").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
+  });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { host.classList.add("in"); io.disconnect(); } }, { threshold: .2 });
+  reduced ? host.classList.add("in") : io.observe(host);
 }
 
 // ---------- D. sweet spot ----------
@@ -266,27 +464,26 @@ function sweetSpot() {
   const st = { sku: "daily_bread", pol: "P0", idx: null };
   const chips = $("#sku-chips");
   ORDER.forEach((s) => {
-    const [lo, hi] = lifeRange(D.skus[s].rsl_at_receipt_days);
     const b = el("button", { type: "button", class: "chip", "aria-pressed": s === st.sku, "data-sku": s }, chips);
-    b.append(NAMES[s]); el("small", { text: lo === hi ? `${lo} day` : `${lo}–${hi} days` }, b);
-    b.addEventListener("click", () => { st.sku = s; st.idx = null; $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c === b)); draw(); });
+    b.append(NAMES[s]); el("small", { text: lifeText(s) }, b);
+    b.addEventListener("click", () => select(s));
   });
+  function select(s) { st.sku = s; st.idx = null; $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.sku === s)); draw(); }
   $("#policy-select").addEventListener("change", (e) => { st.pol = e.target.value; st.idx = null; draw(); });
   const slider = $("#sweet-slider");
   slider.addEventListener("input", () => { st.idx = +slider.value; draw(false); });
   const lg = $("#sweet-legend");
-  legendItem(lg, "circle", "Tested setting · 30 runs", { fill: "#fff", stroke: C.forest, line: true });
+  legendItem(lg, "circle", "Tested setting · 30-run sweep", { fill: "#fff", stroke: C.forest, line: true });
   legendItem(lg, "star", "Highest tested profit", { fill: C.amber, stroke: C.charcoal, r: 6 });
-  legendItem(lg, "square", "Held-out test at a target · 100 runs", { fill: "#fff", stroke: C.charcoal });
+  legendItem(lg, "square", "Held-out test · separate 100 runs", { fill: "#fff", stroke: C.charcoal });
   legendItem(lg, "circle", "Your selection", { fill: C.amber, stroke: C.forest, r: 5.5 });
 
-  function curve() { return [...D.curves[st.sku][st.pol]].sort((a, b) => a.fill - b.fill); }
-  function holds() { return Object.values(D.holdout[st.sku][st.pol]).sort((a, b) => a.target - b.target); }
-  function ref() { return D.holdout[st.sku].P0["0.95"]; }
+  const curve = () => [...D.curves[st.sku][st.pol]].sort((a, b) => a.fill - b.fill);
+  const holds = () => Object.values(D.holdout[st.sku][st.pol]).sort((a, b) => a.target - b.target);
 
   function chart(svgSel, tipSel, key, opts) {
-    const svg = $(svgSel), host = svg.parentElement, W = Math.max(300, host.clientWidth), small = W < 520;
-    const H = opts.height(small), m = { l: small ? 52 : 64, r: 16, t: 18, b: 34 };
+    const svg = $(svgSel), host = svg.parentElement, W = Math.max(280, host.clientWidth), small = W < 520;
+    const H = opts.height(small), m = { l: small ? 50 : 64, r: 16, t: 18, b: 34 };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
     [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
     const pts = curve(), hs = holds(), all = [...pts, ...hs];
@@ -296,38 +493,35 @@ function sweetSpot() {
     if (key === "waste") { ylo = 0; yhi = Math.max(yhi, .02) * 1.12; } else { const pad = (yhi - ylo) * .12 || Math.abs(yhi) * .05 || 1; ylo -= pad; yhi += pad; }
     const y = scale(ylo, yhi, H - m.b, m.t);
     const xt = niceTicks(xlo - xpad, Math.min(1, xhi + xpad), small ? 4 : 6).filter((t) => t >= xlo - xpad && t <= Math.min(1, xhi + xpad));
-    const yt = niceTicks(ylo, yhi, 6);
-    axes(svg, x, y, W, H, m, opts.yFmt, (t) => pct(t, 0), xt, yt);
+    axes(svg, x, y, W, H, m, opts.yFmt, (t) => pct(t, 0), xt, niceTicks(ylo, yhi, 6));
     if (ylo < 0 && yhi > 0) el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: C.muted, "stroke-dasharray": "3 3" }, svg);
-    el("text", { x: W - m.r, y: H - 2, "text-anchor": "end", text: "Customers served →", class: "" }, svg);
+    el("text", { x: W - m.r, y: H - 2, "text-anchor": "end", text: "Share of demand met →" }, svg);
     const sel = pts[st.idx];
     if (sel) el("line", { x1: x(sel.fill), x2: x(sel.fill), y1: m.t - 6, y2: H - m.b, stroke: C.amber, "stroke-width": 2, "stroke-dasharray": "4 4" }, svg);
-    el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${x(p.fill)},${y(p[key])}`).join(""), fill: "none", stroke: opts.stroke, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    const path = el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${x(p.fill)},${y(p[key])}`).join(""), fill: "none", stroke: opts.stroke, "stroke-width": 2, "stroke-linejoin": "round", class: "draw" }, svg);
     const g = el("g", {}, svg);
     pts.forEach((p) => marker(g, opts.shape, x(p.fill), y(p[key]), 4, { fill: "#fff", stroke: opts.stroke, "stroke-width": 2 }));
     if (key === "profit") {
       const b = bestPoint(pts), bx = x(b.fill), by = y(b.profit);
       marker(g, "star", bx, by, 9, { fill: C.amber, stroke: C.charcoal, "stroke-width": 1.5 });
       const right = bx < W * .6;
-      el("text", { x: bx + (right ? 14 : -14), y: by - 10, "text-anchor": right ? "start" : "end", class: "lbl halo", text: "Highest tested profit" }, svg);
+      el("text", { x: bx + (right ? 14 : -14), y: by - 10, "text-anchor": right ? "start" : "end", class: "lbl halo", text: b === pts[0] ? "Highest tested profit · lowest setting" : "Highest tested profit" }, svg);
     }
     hs.forEach((h) => marker(g, "square", x(h.fill), y(h[key]), 5, { fill: "#fff", stroke: C.charcoal, "stroke-width": 2 }));
     const h95 = hs.find((h) => h.target === .95);
     if (h95 && opts.labelHoldout) {
       const same = hs.every((h) => Math.abs(h.fill - h95.fill) < 1e-6);
-      const hx = x(h95.fill), hy = y(h95[key]), left = hx > W * .55;
-      const ly = H - m.b - 8;
+      const hx = x(h95.fill), hy = y(h95[key]), left = hx > W * .55, ly = H - m.b - 8;
       if (ly - hy > 26) el("line", { x1: hx, x2: hx, y1: hy + 8, y2: ly - 13, stroke: C.charcoal, "stroke-width": 1, "stroke-dasharray": "1 3" }, svg);
-      el("text", { x: hx + (left ? -6 : 6), y: ly, "text-anchor": left ? "end" : "start", class: "lbl halo", text: same ? "All three targets land here" : "Aiming for 95%" }, svg);
+      el("text", { x: hx + (left ? -6 : 6), y: ly, "text-anchor": left ? "end" : "start", class: "lbl halo", text: same ? "Held-out: all three targets land here" : "Held-out, aiming for 95%" }, svg);
     }
     if (sel) marker(g, opts.shape, x(sel.fill), y(sel[key]), 7, { fill: C.amber, stroke: C.forest, "stroke-width": 2.5 });
-    // hover layer
-    const tip = $(tipSel);
+    const tip = $(tipSel), u = UNITS[st.sku][1];
     const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
     const near = (ev) => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width); let k = 0; pts.forEach((p, i) => { if (Math.abs(x(p.fill) - px) < Math.abs(x(pts[k].fill) - px)) k = i; }); return k; };
     hit.addEventListener("pointermove", (ev) => {
       const k = near(ev), p = pts[k], r = svg.getBoundingClientRect();
-      tip.innerHTML = `${pct(p.fill)} served<br>${pct(p.waste)} thrown away<br>${aed(p.profit)} profit`;
+      tip.innerHTML = `${pct(p.fill)} of demand met<br>${pct(p.waste)} thrown away · ${int(p.lost_units)} ${u} unserved<br>${aed(p.profit)} profit`;
       tip.style.left = `${(x(p.fill) / W) * r.width}px`; tip.style.top = `${(y(p[key]) / H) * r.height}px`; tip.classList.add("on");
     });
     hit.addEventListener("pointerleave", () => tip.classList.remove("on"));
@@ -335,130 +529,227 @@ function sweetSpot() {
     $(`${svgSel}-desc`).textContent = opts.desc(pts, hs);
   }
 
+  function tiles(p) {
+    const host = $("#tiles"); clear(host);
+    const u = UNITS[st.sku][1];
+    [["Demand met", pct(p.fill), `${int(p.sold_units)} of ${int(p.demand_units)} ${u} wanted`, "met"],
+     ["Thrown away", pct(p.waste), `${int(p.wasted_units)} ${u} of ${int(p.supplied_units)} received`, "waste"],
+     ["Unserved demand", int(p.lost_units), `${u} people wanted but could not buy`, "lost"],
+     ["Profit", aed(p.profit), "3 stores, 91 days, mean per run", "profit"]]
+      .forEach(([k, v, s, c]) => { const t = el("div", { class: `tile ${c}` }, host); el("span", { class: "t-k", text: k }, t); el("b", { text: v }, t); el("small", { text: s }, t); });
+  }
+  const kAed = (v) => `${v < 0 ? "−" : ""}${(Math.abs(v) / 1000).toFixed(1)}k`;
+  function compare(p, pts) {
+    const t = $("#cmp-table"); clear(t);
+    const ref = D.cal_ref95[st.sku][st.pol], best = bestPoint(pts), top = pts.reduce((a, b) => (b.alpha > a.alpha ? b : a));
+    const un = D.unattainable.some((u) => u.sku === st.sku && u.policy === st.pol);
+    const hd = el("tr", {}, el("thead", {}, t));
+    ["", "Met", "Waste", "Unserved", "Profit", "vs 95%"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+    const tb = el("tbody", {}, t);
+    const rows = [["Your pick", p, "sel"], [un ? `Stores' 95% (reaches only ${pct(ref.fill, 0)})` : "Stores' 95%", ref, "ref"], ["Top profit", best, ""], ["Top setting", top, ""]];
+    rows.forEach(([lab, r, cls]) => {
+      const tr = el("tr", { class: cls }, tb);
+      el("th", { scope: "row", text: lab }, tr);
+      [pct(r.fill), pct(r.waste), int(r.lost_units), kAed(r.profit), r === ref ? "ref." : signed((r.profit / ref.profit - 1) * 100)].forEach((v) => el("td", { text: v }, tr));
+    });
+    ($("#cmp-note").textContent = `Same 30 runs for every row (calibration runs 1–30), ${POLICY[st.pol]}, version 1. Met = share of demand met; waste = share of stock delivered thrown away; unserved in ${UNITS[st.sku][1]}; profit in thousands of AED per 91 days, 3 stores. "Stores' 95%" is each store's own setting tuned to meet 95%; "top profit" and "top setting" are the highest-profit and the most generous points tested.`);
+  }
+
   function draw(rebuildTable = true) {
-    const pts = curve(), hs = holds(), r = ref();
+    const pts = curve(), hs = holds();
     if (st.idx == null || st.idx >= pts.length) { let k = 0; pts.forEach((p, i) => { if (Math.abs(p.fill - .95) < Math.abs(pts[k].fill - .95)) k = i; }); st.idx = k; }
     slider.max = pts.length - 1; slider.value = st.idx;
     const p = pts[st.idx], b = bestPoint(pts), nm = NAMES[st.sku];
-    slider.setAttribute("aria-valuetext", `${pct(p.fill)} of customers served, ${pct(p.waste)} thrown away, ${aed(p.profit)} profit`);
-    $("#slider-value").textContent = `${pct(p.fill)} served`;
+    slider.setAttribute("aria-valuetext", `${pct(p.fill)} of demand met, ${pct(p.waste)} thrown away, ${aed(p.profit)} profit`);
+    $("#slider-value").textContent = `${pct(p.fill)} of demand met`;
     chart("#chart-profit", "#tip-profit", "profit", {
       height: (s) => (s ? 230 : 270), stroke: C.forest, shape: "circle", labelHoldout: true, yFmt: (t) => (Math.abs(t) >= 1000 ? `${(t / 1000).toFixed(t % 1000 ? 1 : 0)}k` : `${t}`),
-      desc: (pts) => `${nm}, ${POLICY[st.pol]}: profit at ${pts.length} tested settings, from ${pct(pts[0].fill)} to ${pct(pts.at(-1).fill)} of customers served. Highest tested profit ${aed(b.profit)} at ${pct(b.fill)} served.`,
+      desc: (pts) => `${nm}, ${POLICY[st.pol]}: profit at ${pts.length} tested settings, from ${pct(pts[0].fill)} to ${pct(pts.at(-1).fill)} of demand met. Highest tested profit ${aed(b.profit)} at ${pct(b.fill)} met.`,
     });
     chart("#chart-waste", "#tip-waste", "waste", {
       height: (s) => (s ? 160 : 180), stroke: C.clay, shape: "triangle", labelHoldout: false, yFmt: (t) => pct(t, t < .1 && t > 0 ? 1 : 0),
-      desc: (pts) => `${nm}: share of stock thrown away rises from ${pct(pts[0].waste)} to ${pct(pts.at(-1).waste)} as more customers are served.`,
+      desc: (pts) => `${nm}: share of stock thrown away goes from ${pct(pts[0].waste)} to ${pct(pts.at(-1).waste)} as more demand is met.`,
     });
     $("#ro-title").textContent = `${nm} · ${POLICY[st.pol]}`;
-    $("#ro-sub").textContent = `Tested setting ${st.idx + 1} of ${pts.length}`;
-    $("#ro-fill").innerHTML = `${pct(p.fill)}<small>of customers who wanted it</small>`;
-    $("#ro-waste").innerHTML = `${pct(p.waste)}<small>${int(p.wasted_units)} units in 91 days</small>`;
-    $("#ro-lost").innerHTML = `${int(p.lost_units)}<small>units customers could not buy</small>`;
-    $("#ro-profit").innerHTML = `${aed(p.profit)}<small>3 stores, 91 days</small>`;
-    const dp = (p.profit / r.profit - 1) * 100;
-    $("#ro-delta").innerHTML = `Against the baseline aiming for 95% (${pct(r.fill)} served in the held-out test): profit <b>${signed(dp)}</b>, waste <b>${signed((p.waste - r.waste) * 100, 1, " pts")}</b>, served <b>${signed((p.fill - r.fill) * 100, 1, " pts")}</b>.`;
+    $("#ro-sub").textContent = `Tested setting ${st.idx + 1} of ${pts.length} · safety setting ${p.alpha.toFixed(3)}`;
+    tiles(p); compare(p, pts);
     $("#ro-verdict").innerHTML = verdict(pts, hs, b);
     if (rebuildTable) table(pts);
     $$("#sweet-table tbody tr").forEach((tr, i) => tr.classList.toggle("sel", i === st.idx));
   }
   function verdict(pts, hs, b) {
     const nm = NAMES[st.sku];
-    const un = D.unattainable.filter((u) => u.sku === st.sku && u.policy === st.pol);
-    if (un.length) return `<b>This rule cannot reach the targets on ${nm.toLowerCase()}.</b> Even at its most generous setting it served about ${pct(hs[0].fill, 0)} of customers, which is why the planned comparison was inconclusive.`;
-    if (st.pol === "P0" && st.sku === "daily_bread") return `<b>For bread, the highest tested profit sits at ${pct(b.fill, 0)} served</b>, well below a 95% target. Profit was still rising at the lowest setting tested reliably, so this is the best tested point, not a proven optimum.`;
-    if (b.fill >= .97) return `<b>For ${nm.toLowerCase()}, profit keeps rising as more customers are served.</b> With several days of life, little is thrown away, so a high target pays.`;
-    return `<b>For ${nm.toLowerCase()}, profit is close to flat around a 95% target.</b> The highest tested profit is at ${pct(b.fill, 0)} served, within a few percent of the 95% result.`;
+    if (D.unattainable.some((u) => u.sku === st.sku && u.policy === st.pol)) return `<b>This rule cannot reach the targets on ${nm.toLowerCase()}.</b> At its most generous tested setting it met about ${pct(pts.at(-1).fill, 0)} of demand, which is why the planned comparison was inconclusive.`;
+    if (b === pts[0]) return `<b>For ${nm.toLowerCase()}, profit was highest at the lowest setting tested (${pct(b.fill, 0)} of demand met).</b> That is the edge of the test, not a proven best target, and it ignores what unserved demand costs a store.`;
+    if (b.fill >= .97) return `<b>For ${nm.toLowerCase()}, profit keeps rising as more demand is met.</b> With several days of life, little is thrown away, so a high target pays inside this model.`;
+    return `<b>For ${nm.toLowerCase()}, profit is close to flat around a 95% target.</b> The highest tested profit is at ${pct(b.fill, 0)} of demand met.`;
   }
   function table(pts) {
     const t = $("#sweet-table"); clear(t);
     const hd = el("tr", {}, el("thead", {}, t));
-    ["Customers served", "Thrown away", "Units thrown away", "Sales missed (units)", "Profit (AED)", "Safety setting"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+    ["Demand met", "Thrown away", `Thrown away (${UNITS[st.sku][1]})`, `Unserved (${UNITS[st.sku][1]})`, "Profit (AED)", "Safety setting"].forEach((h) => el("th", { scope: "col", text: h }, hd));
     const tb = el("tbody", {}, t);
     pts.forEach((p) => { const tr = el("tr", {}, tb); [pct(p.fill), pct(p.waste), int(p.wasted_units), int(p.lost_units), int(p.profit), p.alpha.toFixed(3)].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr)); });
-    const cap = el("caption", { class: "sr", text: `${NAMES[st.sku]}, ${POLICY[st.pol]}: every tested setting, version 1 model, 3 stores, calibration runs 1–30` }, t); t.prepend(cap);
+    t.prepend(el("caption", { class: "sr", text: `${NAMES[st.sku]}, ${POLICY[st.pol]}: every tested setting, version 1 model, 3 stores, calibration runs 1–30` }));
   }
   draw();
-  return { draw };
+  return { draw, select };
 }
+function bestPoint(curve) { return curve.reduce((b, p) => (p.profit > b.profit ? p : b)); }
 
 // ---------- E. bread ----------
+function normPdf(z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
+function normCdf(z) { const t = 1 / (1 + .2316419 * Math.abs(z)), d = normPdf(z), p = d * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - p : p; }
+function normInv(p) { let lo = -8, hi = 8; for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; (normCdf(mid) < p ? (lo = mid) : (hi = mid)); } return (lo + hi) / 2; }
 function breadSection() {
-  const h = D.holdout.daily_bread.P0["0.95"], pts = D.curves.daily_bread.P0, b = bestPoint(pts);
+  const h = D.holdout.daily_bread.P0["0.95"], hl = D.recon.headline, P = D.skus.daily_bread;
   $("#bf-waste").textContent = pct(h.waste, 0);
   const others = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
-  $("#bf-waste-p").textContent = `Held-out test, 100 runs, ${pct(h.fill)} of customers served. The other five products threw away between ${pct(Math.min(...others), 0)} and ${pct(Math.max(...others), 1)} at the same target.`;
-  const gain = (b.profit / h.profit - 1) * 100;
-  $("#bf-gain").textContent = `+${gain.toFixed(0)}%`;
-  $("#bf-gain-p").textContent = `${aed(b.profit)} at ${pct(b.fill, 0)} served, against ${aed(h.profit)} when aiming for 95%. Waste falls to ${pct(b.waste, 0)}; about ${int(b.lost_units - h.lost_units)} more loaves of demand go unserved over 91 days.`;
-  const cr = (P => (P.price_aed - P.cost_aed) / (P.price_aed - P.cost_aed + P.cost_aed + D.disposal_aed))(D.skus.daily_bread);
+  $("#bf-waste-p").textContent = `${int(h.wasted_units)} of ${int(h.supplied_units)} loaves received in an average run of the 100-run held-out test (3 stores, 91 days), with ${pct(h.fill)} of demand met. The other five products threw away between ${pct(Math.min(...others), 0)} and ${pct(Math.max(...others), 1)} at the same target.`;
+  $("#bf-gain").textContent = `+${hl.gain_pct.toFixed(0)}%`;
+  $("#bf-gain-p").textContent = `${aed(hl.best.profit)} at ${pct(hl.best.fill)} of demand met, against ${aed(hl.ref.profit)} at ${pct(hl.ref.fill)} with each store's 95% setting, on the same 30 runs. A separate held-out check: aiming for 90% instead of 95% earned ${hl.holdout90_vs_95_pct.toFixed(0)}% more.`;
+  const cu = P.price_aed - P.cost_aed, co = P.cost_aed + D.disposal_aed, cr = cu / (cu + co);
+  const z = normInv(cr), mu = P.mean_daily_units, sd = mu * P.cv, Q = mu + z * sd, short = sd * (normPdf(z) - z * (1 - normCdf(z))), fillTxt = 1 - short / mu;
   $("#bf-cr").textContent = cr.toFixed(2);
-  // versions chart
-  const v1 = D.bread_versions.v1.filter((r) => r.alpha > .5 + 1e-9), v2 = D.bread_versions.v2;
-  const svg = $("#chart-versions"), host = svg.parentElement, W = Math.max(300, host.clientWidth), small = W < 520, H = small ? 250 : 290;
-  const m = { l: small ? 50 : 60, r: small ? 16 : 88, t: 16, b: 34 };
+  $("#bf-cr-p").textContent = `AED ${cu.toFixed(2)} gained per loaf sold, AED ${co.toFixed(2)} lost per loaf left: ${cu.toFixed(0)} ÷ ${(cu + co).toFixed(2)} = ${cr.toFixed(2)}. In the one-day textbook model this is the chance of covering all of a day's demand, not the share of demand met. With average bread demand of ${mu} loaves and typical swings, covering every loaf on ${pct(cr, 0)} of days still meets roughly ${pct(fillTxt, 0)} of demand (a simplified textbook calculation, not a simulation result). It is not advice to meet 38% of demand.`;
+  $("#why-can").textContent = `Inside this model, meeting a little over 80% of bread demand instead of 95% earned clearly more: +${hl.gain_pct.toFixed(0)}% at the lowest reliable setting in version 1, +${hl.v2_gain_pct.toFixed(0)}% in the version 2 check, each against 95% on the same runs. Every version 1 setting that met 81–87% of demand earned at least ${hl.band_min_gain_v1.toFixed(0)}% more.`;
+  // marginal loaf bar fill
+  const mf = $(".mg-fill"); if (mf) mf.style.setProperty("--to", "62%");
+  // versions chart: v1 fine grid (published sweep) vs v2 check (coarse grid)
+  const v1 = [...D.curves.daily_bread.P0].sort((a, b) => a.fill - b.fill).map((r) => ({ alpha: r.alpha, fill: r.fill, waste_rate: r.waste, p: r.profit }));
+  const v2 = D.bread_versions.v2.map((r) => ({ alpha: r.alpha, fill: r.fill, waste_rate: r.waste_rate, p: r.contribution_per_seed_3_stores }));
+  const svg = $("#chart-versions"), host = svg.parentElement, W = Math.max(280, host.clientWidth), small = W < 520, H = small ? 280 : 320;
+  const m = { l: small ? 54 : 70, r: small ? 14 : 24, t: 30, b: 50 };
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
   [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
-  const all = [...v1, ...v2], f = (r) => r.fill, pr = (r) => r.contribution_per_seed_3_stores;
-  const x = scale(Math.min(...all.map(f)) - .01, Math.max(...all.map(f)) + .01, m.l, W - m.r);
-  const y = scale(Math.min(...all.map(pr)) * .85, Math.max(...all.map(pr)) * 1.08, H - m.b, m.t);
-  axes(svg, x, y, W, H, m, (t) => `${(t / 1000).toFixed(0)}k`, (t) => pct(t, 0), niceTicks(Math.min(...all.map(f)) - .01, Math.max(...all.map(f)) + .01, small ? 4 : 6), niceTicks(Math.min(...all.map(pr)) * .85, Math.max(...all.map(pr)) * 1.08, 4));
-  const series = [{ rows: v1, name: "Version 1 · published", stroke: C.forest, shape: "circle", dash: "" }, { rows: v2, name: "Version 2 check", stroke: C.charcoal, shape: "square", dash: "6 4" }];
+  const all = [...v1, ...v2], f = (r) => r.fill, pr = (r) => r.p;
+  const x0 = Math.min(...all.map(f)) - .015, x1 = Math.min(1, Math.max(...all.map(f)) + .01), y0 = Math.min(...all.map(pr)) * .8, y1 = Math.max(...all.map(pr)) * 1.1;
+  const x = scale(x0, x1, m.l, W - m.r), y = scale(y0, y1, H - m.b, m.t);
+  axes(svg, x, y, W, H, m, (t) => (t ? `${(t / 1000).toFixed(0)}k` : "0"), (t) => pct(t, 0), niceTicks(x0, x1, small ? 4 : 6).filter((t) => t >= x0 && t <= x1), niceTicks(y0, y1, 5));
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: "Share of bread demand met" }, svg);
+  el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "ax-title", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, text: "Profit, AED per 91 days" }, svg);
+  const series = [{ rows: v1, name: "Version 1 · published (empty-store start)", stroke: C.forest, shape: "circle", dash: "" }, { rows: v2, name: "Version 2 check (one day of opening stock)", stroke: C.charcoal, shape: "square", dash: "6 4" }];
   const lg = $("#ver-legend"); clear(lg);
   series.forEach((s) => {
     legendItem(lg, s.shape, s.name, { fill: "#fff", stroke: s.stroke, line: true, dash: s.dash });
     el("path", { d: s.rows.map((r, i) => `${i ? "L" : "M"}${x(f(r))},${y(pr(r))}`).join(""), fill: "none", stroke: s.stroke, "stroke-width": 2, "stroke-dasharray": s.dash }, svg);
     s.rows.forEach((r) => marker(svg, s.shape, x(f(r)), y(pr(r)), 4, { fill: "#fff", stroke: s.stroke, "stroke-width": 2 }));
-    if (!small) { const e = s.rows.at(-1); el("text", { x: x(f(e)) + 8, y: y(pr(e)) + (s === series[0] ? -6 : 14), class: "lbl halo", text: s === series[0] ? "Version 1" : "Version 2" }, svg); }
   });
-  el("text", { x: W - m.r, y: H - 2, "text-anchor": "end", text: "Customers served →" }, svg);
+  // 95% reference line and edge-of-test annotations
+  el("line", { x1: x(.95), x2: x(.95), y1: m.t - 10, y2: H - m.b, stroke: C.muted, "stroke-dasharray": "2 4" }, svg);
+  el("text", { x: x(.95) - 4, y: m.t - 14, "text-anchor": "end", class: "lbl halo", text: "95%" }, svg);
+  const e1 = v1[0], e2 = v2.reduce((a, b) => (b.fill < a.fill ? b : a));
+  [[e1, "V1 lowest tested · safety 0.505", 30], [e2, "V2 lowest tested · safety 0.50", 52]].forEach(([r, t, dy]) => {
+    const px = x(f(r)), py = y(pr(r));
+    el("circle", { cx: px, cy: py, r: 8, fill: "none", stroke: C.amber, "stroke-width": 2 }, svg);
+    if (!small) {
+      el("path", { d: `M${px},${py + 8}V${py + dy - 12}`, stroke: C.amberText, "stroke-width": 1.2, fill: "none" }, svg);
+      el("text", { x: px - 6, y: py + dy, class: "lbl halo", text: t }, svg);
+    }
+  });
+  el("text", { x: m.l + 4, y: m.t - 14, class: "lbl", text: small ? "Profit still rising at the edge ↖" : "Profit is still rising where testing stops (left edge)" }, svg);
   const tip = $("#tip-versions");
   const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
   hit.addEventListener("pointermove", (ev) => {
-    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
-    let best = null; series.forEach((s) => s.rows.forEach((row) => { const d = Math.abs(x(f(row)) - px); if (!best || d < best.d) best = { d, row, s }; }));
-    tip.innerHTML = `${best.s.name}<br>${pct(f(best.row))} served · ${pct(best.row.waste_rate)} thrown away<br>${aed(pr(best.row))} profit`;
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width), py = (ev.clientY - r.top) * (H / r.height);
+    let best = null; series.forEach((s) => s.rows.forEach((row) => { const d = Math.hypot(x(f(row)) - px, (y(pr(row)) - py) * .5); if (!best || d < best.d) best = { d, row, s }; }));
+    tip.innerHTML = `${best.s.name.split(" (")[0]} · setting ${best.row.alpha.toFixed(3)}<br>${pct(f(best.row))} met · ${pct(best.row.waste_rate)} thrown away<br>${aed(pr(best.row))} profit`;
     tip.style.left = `${(x(f(best.row)) / W) * r.width}px`; tip.style.top = `${(y(pr(best.row)) / H) * r.height}px`; tip.classList.add("on");
   });
   hit.addEventListener("pointerleave", () => tip.classList.remove("on"));
   const b1 = v1.reduce((a, r) => (pr(r) > pr(a) ? r : a)), b2 = v2.reduce((a, r) => (pr(r) > pr(a) ? r : a));
-  $("#chart-versions-desc").textContent = `Bread profit against customers served for two model versions. Version 1 peaks at ${pct(f(b1), 0)} served (${aed(pr(b1))}); version 2 peaks at ${pct(f(b2), 0)} served (${aed(pr(b2))}), at the edge of the tested range.`;
+  $("#chart-versions-desc").textContent = `Bread profit against share of demand met for two model versions. Both are highest at their lowest tested setting: version 1 at ${pct(f(b1), 0)} met (${aed(pr(b1))}), version 2 at ${pct(f(b2), 0)} met (${aed(pr(b2))}).`;
   const t = $("#ver-table"); clear(t);
-  const hd = el("tr", {}, el("thead", {}, t)); ["Safety setting", "V1 served", "V1 thrown away", "V1 profit", "V2 served", "V2 thrown away", "V2 profit"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+  const hd = el("tr", {}, el("thead", {}, t)); ["Safety setting", "V1 met", "V1 thrown away", "V1 profit", "V2 met", "V2 thrown away", "V2 profit"].forEach((h) => el("th", { scope: "col", text: h }, hd));
   const tb = el("tbody", {}, t);
-  v2.forEach((r2) => { const r1 = D.bread_versions.v1.find((r) => Math.abs(r.alpha - r2.alpha) < 1e-9); const tr = el("tr", {}, tb);
-    [r2.alpha.toFixed(2), r1.alpha > .5 + 1e-9 ? pct(r1.fill) : "left out*", r1.alpha > .5 + 1e-9 ? pct(r1.waste_rate) : "–", r1.alpha > .5 + 1e-9 ? int(pr(r1)) : "–", pct(r2.fill), pct(r2.waste_rate), int(pr(r2))].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr)); });
-  const cap = el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Calibration runs 1–30, P0 baseline, 3 stores, AED per 91 days. *Version 1 at α 0.50 is distorted by its empty-store start and left out." }, t);
+  const alphas = [...new Set([...v1, ...v2].map((r) => r.alpha.toFixed(3)))].sort();
+  alphas.forEach((a) => {
+    const r1 = v1.find((r) => r.alpha.toFixed(3) === a), r2 = v2.find((r) => r.alpha.toFixed(3) === a), tr = el("tr", {}, tb);
+    [a, r1 ? pct(r1.fill) : (a === "0.500" ? "left out*" : "–"), r1 ? pct(r1.waste_rate) : "–", r1 ? int(pr(r1)) : "–", r2 ? pct(r2.fill) : "–", r2 ? pct(r2.waste_rate) : "–", r2 ? int(pr(r2)) : "–"].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
+  });
+  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Calibration runs 1–30, baseline rule, 3 stores, AED per 91 days. Version 1 was swept on a fine grid, the version 2 check on a coarse grid; settings not tested show a dash. *Version 1 at 0.50 is distorted by its empty-store start and left out." }, t);
 }
 
 // ---------- F. findings ----------
+const CATS = {
+  supported: { label: "Supported in the model", icon: `<path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.5"/>`, text: "A fair test with a clear, sizeable result inside the simulation." },
+  small: { label: "Real but small", icon: `<path d="M4 13c3-4 5 2 8-2s5 2 8-2" fill="none" stroke="currentColor" stroke-width="2.2"/>`, text: "Statistically detectable, too small to matter commercially." },
+  inconclusive: { label: "Inconclusive", icon: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"/>`, text: "The test could not be run fairly, so no verdict." },
+  diagnostic: { label: "Diagnostic", icon: `<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4"/>`, text: "Explains how the model behaves; not a business result." },
+  assumption: { label: "Assumption", icon: `<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>`, text: "A value I chose, such as a price or shelf life, not something measured." },
+};
+const catIcon = (c) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${CATS[c].icon}</svg>`;
 function findings() {
   const H = D.hypotheses, host = $("#finding-cards"); clear(host);
-  const ci = (h, k = 100) => `${(h.ci95_unadjusted[0] * k).toFixed(2)} to ${(h.ci95_unadjusted[1] * k).toFixed(2)}`.replace(/-/g, "\u2212");
+  const lg = $("#cat-legend"); clear(lg);
+  Object.entries(CATS).forEach(([k, c]) => { const li = el("li", { class: `cat ${k}` }, lg); li.innerHTML = `${catIcon(k)}<b>${c.label}</b><span>${c.text}</span>`; });
+  const ci = (h, k = 100) => `${(h.ci95_unadjusted[0] * k).toFixed(2)} to ${(h.ci95_unadjusted[1] * k).toFixed(2)}`.replace(/-/g, "−");
+  const bw = D.holdout.daily_bread.P0["0.95"], hl = D.recon.headline;
+  const otherW = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
+  const fills = ORDER.map((s) => D.holdout[s].P0["0.95"].fill);
   const cards = [
-    { id: "H2", cls: "inconclusive", status: "Inconclusive", q: "Does a freshness cap cut waste?",
-      p: `Across all six products the freshness cap threw away ${Math.abs(H.H2.estimate * 100).toFixed(1)} points less stock than the baseline. But it served only ${pct(H.H2.achieved_fill.P2b)} of customers against ${pct(H.H2.achieved_fill.P0)}. Ordering less always wastes less, so the test cannot credit the rule.`,
-      fine: `Planned test H2 · 100 runs · waste difference ${ci(H.H2)} pts (95% interval) · service gap ${Math.abs(H.H2.achieved_fill.difference_pp).toFixed(1)} pts, limit 0.5` },
-    { id: "H4", cls: "small-effect", status: "Real but tiny", q: "Does correcting for empty-shelf hours help?",
-      p: `This one was a fair test: both rules served ${pct(H.H4.achieved_fill.P0)} of customers. Correcting the forecast for hours when the shelf was empty changed waste by just ${(H.H4.estimate * 100).toFixed(2)} points, far below the 1-point bar for a meaningful effect.`,
-      fine: `Planned test H4 · 100 runs · difference ${ci(H.H4)} pts (95% interval) · adjusted p = ${H.H4.p_holm.toFixed(3)}` },
-    { id: "H6", cls: "inconclusive", status: "Inconclusive", q: "Does combining both ideas raise profit?",
-      p: `The combined rule earned ${(H.H6.estimate * 100).toFixed(1)}% more than the freshness cap alone, but it also served more customers: ${pct(H.H6.achieved_fill.P3)} against ${pct(H.H6.achieved_fill.P2b)}. The extra profit could simply come from selling more.`,
-      fine: `Planned test H6 · 100 runs · profit difference ${ci(H.H6)}% (95% interval) · service gap ${Math.abs(H.H6.achieved_fill.difference_pp).toFixed(1)} pts, limit 0.5` },
+    { cat: "supported", q: "Does one service target suit every product?", rows: [
+      ["Tested", "The baseline rule tuned to meet 95% of demand for all six products, on 100 held-out runs."],
+      ["Found", `Bread threw away ${pct(bw.waste, 1)} of the stock received; the other five ${pct(Math.min(...otherW), 0)} to ${pct(Math.max(...otherW), 1)}.`],
+      ["Fair?", `Yes: every product met between ${pct(Math.min(...fills), 1)} and ${pct(Math.max(...fills), 1)} of demand.`],
+      ["Did it matter?", `Yes for bread: on the same 30 sweep runs, the lowest reliable setting earned ${hl.gain_pct.toFixed(0)}% more than each store's 95% setting.`],
+      ["Uncertain", "Prices and shelf lives are assumed, and the products differ in more than shelf life."]] },
+    { cat: "inconclusive", q: "Does a freshness cap cut waste?", rows: [
+      ["Tested", "Planned test H2: waste under the freshness cap against the baseline, all six products, 100 runs."],
+      ["Found", `${Math.abs(H.H2.estimate * 100).toFixed(1)} points less waste (95% interval ${ci(H.H2)} points).`],
+      ["Fair?", `No: the cap met ${pct(H.H2.achieved_fill.P2b)} of demand against ${pct(H.H2.achieved_fill.P0)}, beyond the 0.5-point limit.`],
+      ["Did it matter?", "Cannot tell. A rule that meets less demand will usually also leave less to throw away."],
+      ["Uncertain", "Whether the cap helps at equal availability; on bread it cannot reach 95% at all."]] },
+    { cat: "small", q: "Does correcting for empty-shelf hours help?", rows: [
+      ["Tested", "Planned test H4: the forecast corrected for hidden demand against the plain forecast, 100 runs."],
+      ["Found", `Waste changed by ${(H.H4.estimate * 100).toFixed(2)} points (95% interval ${ci(H.H4)}; adjusted p = ${H.H4.p_holm.toFixed(3)}).`],
+      ["Fair?", `Yes: both rules met ${pct(H.H4.achieved_fill.P0)} of demand.`],
+      ["Did it matter?", "No: far below the 1-point bar set in advance for a meaningful effect."],
+      ["Uncertain", "Little. The effect is real in the model and very small."]] },
+    { cat: "inconclusive", q: "Does combining both ideas raise profit?", rows: [
+      ["Tested", "Planned test H6: the combined rule against the freshness cap alone, 100 runs."],
+      ["Found", `${(H.H6.estimate * 100).toFixed(1)}% more profit (95% interval ${ci(H.H6)}%).`],
+      ["Fair?", `No: the combined rule met ${pct(H.H6.achieved_fill.P3)} of demand against ${pct(H.H6.achieved_fill.P2b)}.`],
+      ["Did it matter?", "Cannot tell. The extra profit may simply come from selling more."],
+      ["Uncertain", "Whether either idea adds value once availability is matched."]] },
+    { cat: "diagnostic", q: "Why does one rule match the baseline exactly?", rows: [
+      ["Tested", "Whether the outdating-adjusted rule ever orders differently from the baseline."],
+      ["Found", "Identical orders on every product, as explained below."],
+      ["Fair?", "Not a comparison: this is a check on how the rule works."],
+      ["Did it matter?", "It means this rule gives no evidence either way in this study."],
+      ["Uncertain", "An alternative counting method moved waste by less than 0.1 points."]] },
   ];
   cards.forEach((c) => {
-    const a = el("article", { class: "finding fade in" }, host);
-    const s = el("span", { class: `status ${c.cls}` }, a);
-    s.innerHTML = (c.cls === "inconclusive" ? `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"/></svg>` : `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`) + c.status;
-    el("h3", { text: c.q }, a); el("p", { text: c.p }, a); el("p", { class: "fine", text: c.fine }, a);
+    const a = el("article", { class: `finding ${c.cat}` }, host);
+    const s = el("span", { class: `status ${c.cat}` }, a); s.innerHTML = `${catIcon(c.cat)}${CATS[c.cat].label}`;
+    el("h3", { text: c.q }, a);
+    const dl = el("dl", { class: "f-rows" }, a);
+    c.rows.forEach(([k, v]) => { const d = el("div", {}, dl); el("dt", { text: k }, d); el("dd", { text: v }, d); });
   });
   const bars = $("#unmatched-bars"); clear(bars);
   ["P0", "P1", "P3", "P2b"].forEach((p) => {
     const h = D.holdout.daily_bread[p]["0.95"], row = el("div", { class: "cbar" }, bars);
     el("span", { text: POLICY[p] === "Demand-adjusted plus freshness cap" ? "Combined" : POLICY[p] }, row);
-    const tr = el("div", { class: "track", role: "img", "aria-label": `${POLICY[p]}: ${pct(h.fill)} of bread customers served against a 95% target` }, row);
+    const tr = el("div", { class: "track", role: "img", "aria-label": `${POLICY[p]}: ${pct(h.fill)} of bread demand met against a 95% target` }, row);
     const bar = el("div", { class: `bar${h.fill < .945 ? " short" : ""}` }, tr); bar.style.width = `${h.fill * 100}%`;
-    const tg = el("div", { class: "target" }, tr); tg.style.left = "95%";
+    el("div", { class: "target" }, tr).style.left = "95%";
     el("b", { text: pct(h.fill, 1) }, row);
   });
 }
+
+// ---------- run ----------
+chrome();
+photos();
+var heroCtl = hero();
+summary();
+filmstrip();
+recover();
+lifeRows();
+const game = orderGame();
+const sweet = sweetSpot();
+window.__bis = { game, sweet }; // read-only handle for automated browser tests
+products();
+breadSection();
+findings();
+let rt, lastW = innerWidth;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; heroCtl.chart(); sweet.draw(); breadSection(); }, 140); });
