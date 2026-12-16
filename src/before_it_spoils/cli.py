@@ -231,7 +231,7 @@ def cmd_run_all(a) -> int:
             print(f"  - {p}")
         print("Review the validation outputs, then run `./bis authorize`.")
         return 3
-    pend = [d for d in dec.load_all().values() if d["status"] not in dec.ACCEPTED_STATES]
+    pend = dec.blocking_pending()
     if pend:
         print("\nSTOPPED — implementation decisions must be accepted first: " + ", ".join(d["id"] for d in pend))
         print("Review with `./bis decisions list` / `./bis decisions show DEC-00X`.")

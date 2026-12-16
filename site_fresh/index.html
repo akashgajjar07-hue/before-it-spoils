@@ -40,7 +40,7 @@
       <p class="kicker">Supply chain research · fresh grocery</p>
       <h1 id="hero-title">Fresh today.<br><em>Waste tomorrow?</em></h1>
       <p class="tension">Order too little, lose a sale. Order too much, waste the food.</p>
-      <p class="lede">Every evening a store manager orders tomorrow's bread, salad and milk before anyone knows how much will sell. I built a simulation of three grocery stores to measure what that choice costs, product by product.</p>
+      <p class="lede">Every evening a store manager orders tomorrow's bread, salad and milk before anyone knows how much will sell. This project simulates three grocery stores to measure what that choice costs, product by product.</p>
       <div class="cta">
         <a class="btn primary" href="#order">Place tomorrow's order</a>
         <a class="btn ghost" href="#summary">The 60-second summary</a>
@@ -71,7 +71,7 @@
         <div class="moment sold"><div class="when">Sold</div><div class="big" id="hero-sold">–</div><div class="what" id="hero-sold-what">loaves through the day</div></div>
         <div class="moment evening"><div class="when">Left at closing</div><div class="big" id="hero-left">–</div><div class="what" id="hero-left-what">loaves, thrown away tonight</div></div>
       </div>
-      <p class="note small"><span class="tag sim">Simulated</span><span>One simulated day from the model's held-out test (version 1, run 1001, model day 47). Demand follows weekday and hourly shapes measured in real store data; the model spreads demand over all 24 hours, so a few sales fall before a normal opening time.</span></p>
+      <p class="note small"><span class="tag sim">Simulated</span><span>One simulated day from the model's held-out test (version 1, run 1001, model day 47). Demand follows weekday and hourly shapes taken from recorded sales in a public dataset; the model spreads demand over all 24 hours, so a few sales fall before a normal opening time.</span></p>
     </article>
   </div>
 </section>
@@ -87,10 +87,10 @@
       </div>
       <ol class="summary-list">
         <li><h3>The problem</h3><p>Fresh food is ordered a day or two ahead, before demand is known. Too little loses sales; too much ends in the bin. The shorter the shelf life, the less room there is to recover from a wrong guess.</p></li>
-        <li><h3>What I built</h3><p>A day-by-day simulation of 6 fresh products in 3 fictional Abu Dhabi stores, testing 5 ordering rules. Demand shapes come from <a href="evidence.html#data">FreshRetailNet-50K</a>, a public dataset of real store sales; the stores, products and prices are invented.</p></li>
-        <li><h3>What I found</h3><p>One availability target does not suit every product. Aiming to meet 95% of bread demand threw away <b id="sum-bread-waste">about a quarter</b> of the bread delivered. The other five products threw away <b id="sum-other-waste">under 2%</b> at the same target.</p></li>
-        <li><h3>The trade-off</h3><p>On the same 30 runs, the lowest reliable bread setting met <b id="sum-best-fill">81%</b> of demand and earned <b id="sum-gain">46%</b> more profit than each store's 95% setting. The profit figure leaves out what a missing loaf costs in lost baskets and goodwill.</p></li>
-        <li><h3>What stayed unproven</h3><p>Two of three planned policy tests were inconclusive because the rules did not meet the same share of demand, and the bread profit peak sits at the edge of the tested range, so I cannot name a best target.</p></li>
+        <li><h3>What was built</h3><p>A day-by-day simulation of 6 fictional fresh products in 3 fictional Abu Dhabi stores, testing 5 ordering rules. Only the weekday and hour-of-day <i>shape</i> of demand comes from <a href="evidence.html#data">FreshRetailNet-50K</a>, a public dataset of recorded store sales; no data comes from a UAE retailer. The stores, products, prices, shelf lives and demand volumes are assumed.</p></li>
+        <li><h3>What the model found</h3><p>One availability target does not suit every product. Aiming to meet 95% of bread demand threw away <b id="sum-bread-waste">about a quarter</b> of the bread delivered. The other five products threw away <b id="sum-other-waste">under 2%</b> at the same target.</p></li>
+        <li><h3>The trade-off</h3><p>In a held-out test of 100 runs the model had never seen, aiming to meet 90% of bread demand instead of 95% earned <b id="sum-h90">33.8%</b> more modelled profit (the stores met <span id="sum-h90-fills">90.0% and 95.1%</span>). On the 30 tuning runs, the lowest reliable setting met <b id="sum-best-fill">81%</b> of demand and earned <b id="sum-gain">46%</b> more than each store's 95% setting. Neither figure counts what a missing loaf costs in lost baskets and goodwill.</p></li>
+        <li><h3>What stayed unproven</h3><p>Two of three planned policy tests were inconclusive because the rules did not meet the same share of demand. A December check below the tested range found bread profit roughly flat between about 75% and 84% of demand met, with no clear peak, so no best target can be named.</p></li>
       </ol>
     </div>
   </div>
@@ -110,7 +110,7 @@
     <ol class="filmstrip" id="filmstrip" aria-label="A day in the life of one order">
       <li><figure><img src="img/scene-evening.svg" alt="" width="480" height="300"><figcaption><span class="step">1 · Evening</span><h3>The order</h3><p>After closing, the planner checks stock and a four-week forecast, then orders in full cases.</p></figcaption></figure></li>
       <li><figure><img src="img/scene-delivery.svg" alt="" width="480" height="300"><figcaption><span class="step">2 · Morning</span><h3>The delivery</h3><p id="film-delivery">Bread and milk are planned for next-day delivery; yoghurt arrives two days later.</p></figcaption></figure></li>
-      <li><figure><img src="img/scene-day.svg" alt="" width="480" height="300"><figcaption><span class="step">3 · During the day</span><h3>Shopping</h3><p>Demand arrives hour by hour. Older stock is sold first; if the shelf runs empty, the rest of that day's demand goes unserved.</p></figcaption></figure></li>
+      <li><figure><img src="img/scene-day.svg" alt="" width="480" height="300"><figcaption><span class="step">3 · During the day</span><h3>Shopping</h3><p>Demand arrives hour by hour. About 30% of shoppers reach for the freshest pack and the rest take the oldest first; if the shelf runs empty, the rest of that day's demand goes unserved.</p></figcaption></figure></li>
       <li><figure><img src="img/scene-closing.svg" alt="" width="480" height="300"><figcaption><span class="step">4 · Closing</span><h3>The count</h3><p>Stock that has reached the end of its selling life in the model is written off. Unsold bread goes every night.</p></figcaption></figure></li>
     </ol>
     <p class="small muted film-note">Illustrations drawn for this project. The model's selling-life rule is an inventory rule, not food-safety advice.</p>
@@ -248,6 +248,18 @@
     </div>
     <div class="product-grid" id="product-grid"></div>
     <p class="note"><span class="tag sim">Simulated</span><span>Held-out test, 100 runs, version 1 model, 3 stores together; unit counts are the average for one run of 91 days. The products also differ in price, margin, demand swings and case size, so this comparison does not prove that shelf life alone causes the differences.</span></p>
+    <div class="limit-box reveal" id="low-waste">
+      <h3>Why milk, yoghurt and tomatoes throw away almost nothing here</h3>
+      <p>In the model, a product is only thrown away when it passes its date unsold. Nothing is damaged, bruised or spoiled early, demand never jumps without warning (outside the stress tests), and there are no promotions or end-of-day markdowns. Milk arrives with 6 to 8 days of life and is ordered daily, so it almost always sells in time. Real stores lose fresh food in all of those other ways, so these near-zero figures describe this model, not real shrink. Bread's waste is large for a different reason: it has one day to sell.</p>
+      <p class="small muted">A next version could add quality decay that varies by product, damage at delivery, unannounced demand shocks and markdowns, then check the results against published shrink figures. That is proposed future research, not something tested here.</p>
+    </div>
+    <div class="chart-card reveal" id="six-card">
+      <div class="chart-title"><h3>Where each product earned most, among the settings tested</h3></div>
+      <p class="small muted" style="margin:6px 0 0">Share of demand met at the highest-profit tested setting, 30 tuning runs, 3 stores together. The dashed line is the 95% target. A filled circle means the best point sits inside the tested range; an open diamond means it sits at the edge, so a better setting may lie beyond it. Simulated; not a recommended target.</p>
+      <div class="legend" id="six-legend"></div>
+      <div class="chart-holder"><svg id="chart-six" class="chart" role="img" aria-labelledby="chart-six-desc"><desc id="chart-six-desc"></desc></svg><div class="tip" id="tip-six"></div></div>
+      <details class="table-toggle"><summary>Show as a table</summary><div class="table-scroll"><table class="data-table" id="six-table"></table></div></details>
+    </div>
   </div>
 </section>
 
@@ -333,20 +345,26 @@
     <div class="bread-grid">
       <div class="facts">
         <div class="fact"><div class="figure num" id="bf-waste">–</div><h3>of bread delivered was thrown away at a 95% target</h3><p id="bf-waste-p"></p></div>
-        <div class="fact"><div class="figure good num" id="bf-gain">–</div><h3>more profit at the lowest reliable setting</h3><p id="bf-gain-p"></p></div>
+        <div class="fact"><div class="figure good num" id="bf-gain">–</div><h3>more modelled profit aiming for 90% instead of 95%, in the held-out test</h3><p id="bf-gain-p"></p></div>
         <div class="fact"><div class="figure num" style="color:var(--forest)" id="bf-cr">0.38</div><h3>the textbook “critical ratio” for bread</h3><p id="bf-cr-p"></p></div>
       </div>
       <div class="chart-card">
         <div class="chart-title"><h3>Does the bread result survive a change to the model's start?</h3></div>
-        <p class="small muted" style="margin:6px 0 0">Version 1 starts every run with an empty store. The version 2 check gives each store one day of opening stock (proposed, not yet adopted). In both, profit keeps rising down to the lowest setting tested, so the best point is the edge of the test, not a peak.</p>
+        <p class="small muted" style="margin:6px 0 0">Version 1 starts every run with an empty store. The version 2 check gives each store one day of opening stock (proposed, not yet adopted). Both curves fall steeply to the right. Their left ends differ because version 1's empty first day leaves one weekday under-ordered for weeks (<a href="evidence.html#checks">December checks</a>).</p>
         <div class="legend" id="ver-legend"></div>
         <div class="chart-holder"><svg id="chart-versions" class="chart" role="img" aria-labelledby="chart-versions-desc"><desc id="chart-versions-desc"></desc></svg><div class="tip" id="tip-versions"></div></div>
         <details class="table-toggle"><summary>Show both versions as a table</summary><div class="table-scroll"><table class="data-table" id="ver-table"></table></div></details>
       </div>
     </div>
+    <div class="chart-card reveal" id="cost-card">
+      <div class="chart-title"><h3>What if a missing loaf costs the store more than its own margin?</h3><span class="tag assumed">Hypothetical</span></div>
+      <p class="small muted" style="margin:6px 0 0">The model charges nothing extra when a shopper finds no bread. This illustration adds an invented extra cost for every unserved loaf, from nothing up to five times the loaf's AED 2 margin, and asks which tested setting then earns most. The extra costs are not measured from any store.</p>
+      <div class="table-scroll"><table class="data-table" id="cost-table"></table></div>
+      <p class="small" id="cost-note" style="margin:10px 0 0"></p>
+    </div>
     <div class="why">
-      <div><h3>What I can say</h3><p id="why-can"></p></div>
-      <div class="warn"><h3>What I cannot say</h3><p>That 81%, or any single figure, is the right target for bread. Profit was still rising at the lowest setting the model tests reliably, so the true peak may sit lower or may not exist inside this model.</p></div>
+      <div><h3>What can be said</h3><p id="why-can"></p></div>
+      <div class="warn"><h3>What cannot be said</h3><p>That 81%, or any single figure, is the right target for bread. A bounded December check of lower settings found profit roughly flat between about 75% and 84% of demand met once a start-up defect is removed: the differences are inside their uncertainty, so there is no single peak to name.</p></div>
       <div class="warn"><h3>What the profit leaves out</h3><p>A shopper who finds no bread may leave the whole basket, shop elsewhere next week, or think less of the store. None of that is in the profit figure, which is why this is not a reason for a real store to lower its targets.</p></div>
     </div>
   </div>
@@ -360,7 +378,7 @@
         <p class="kicker">What the research discovered</p>
         <h2 id="findings-title">Five results, each labelled for how far it can be trusted.</h2>
       </div>
-      <p class="lede">I fixed the policy tests before running them: compare two rules only when they meet the same share of demand, within half a percentage point. When that failed, the verdict is “inconclusive”, however good the numbers looked.</p>
+      <p class="lede">The policy tests were fixed before they were run: compare two rules only when they meet the same share of demand, within half a percentage point. When that failed, the verdict is “inconclusive”, however good the numbers looked.</p>
     </div>
     <ul class="cat-legend" id="cat-legend" aria-label="What the labels mean"></ul>
     <div class="findings" id="finding-cards"></div>
@@ -374,7 +392,7 @@
       <div class="panel">
         <h3>Why one rule gave the same answer as the baseline</h3>
         <p class="small" style="margin:10px 0 0">The “outdating-adjusted” rule adds the stock it expects to expire before the next delivery arrives. Under the counting method fixed in advance, that window is empty for the five products planned for next-day delivery, and yoghurt, planned for two days, never reaches its date inside it. So the rule orders exactly like the baseline.</p>
-        <p class="small" style="margin:10px 0 0">This is a design consequence, not a coding error. I confirmed it in the code and with a test that runs both rules side by side, and checked an alternative counting method: it moved waste by less than 0.1 percentage points.</p>
+        <p class="small" style="margin:10px 0 0">This is a design consequence, not a coding error. The December review confirmed it in the code and with a test that runs both rules side by side, and checked an alternative counting method: it moved waste by less than 0.1 percentage points.</p>
         <p class="note"><span class="tag real">Checked in code</span><span>Code inspection plus automated test, 16 December 2026.</span></p>
       </div>
     </div>

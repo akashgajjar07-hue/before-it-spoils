@@ -200,3 +200,9 @@ def test_authorize_flag_writes_deferred_followups(monkeypatch, tmp_path):
                        "C6_practitioner_contacts", "C7_last_dose_scope_split"}
     assert all(v["status"] == "DEFERRED — not completed" for v in fu.values())
     assert on_disk["evidence_hash"] == "test-hash"
+
+
+def test_opt_in_diagnostic_decisions_do_not_block_the_pipeline():
+    ids = {d["id"] for d in dec.blocking_pending()}
+    assert "DEC-019" not in ids and "DEC-020" not in ids
+    assert all(d.get("blocks") for d in dec.blocking_pending())

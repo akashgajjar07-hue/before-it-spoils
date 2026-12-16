@@ -48,23 +48,23 @@
     </tbody>
   </table>
   <nav class="toc" aria-label="On this page">
-    <a href="#data">Data</a><a href="#method">Method</a><a href="#rules">Ordering rules</a><a href="#assumptions">Assumptions</a><a href="#results">Results</a><a href="#reconcile">Bread figures reconciled</a><a href="#tests">Planned tests</a><a href="#limits">Limits</a><a href="#versions">Versions</a><a href="#context">UAE context</a><a href="#repro">Reproduce</a><a href="#sources">Sources</a><a href="#illustrations">Illustrations</a><a href="#credits">Credits</a>
+    <a href="#data">Data</a><a href="#method">Method</a><a href="#rules">Ordering rules</a><a href="#assumptions">Assumptions</a><a href="#results">Results</a><a href="#reconcile">Bread figures reconciled</a><a href="#tests">Planned tests</a><a href="#limits">Limits</a><a href="#checks">December checks</a><a href="#ledger">Claim ledger</a><a href="#versions">Versions</a><a href="#context">UAE context</a><a href="#repro">Reproduce</a><a href="#sources">Sources</a><a href="#illustrations">Illustrations</a><a href="#credits">Credits</a>
   </nav>
 
   <h2 id="data">Data and provenance</h2>
-  <p><span class="tag real">Sourced</span> Demand patterns come from <b>FreshRetailNet-50K</b>, released by Dingdong with the paper by Wang and colleagues (arXiv 2505.16319, 2025). It holds 50,000 store-product series from 898 stores and 863 perishable products across 18 cities, with hourly sales and hourly in-stock flags. Licence: CC BY 4.0.</p>
+  <p><span class="tag real">Sourced</span> Demand patterns come from <b>FreshRetailNet-50K</b>, published on Hugging Face by Dingdong-Inc with the paper by Wang and colleagues (arXiv 2505.16319, 2025). The paper describes 50,000 store-product series of hourly sales from 898 stores in 18 major cities, covering 863 perishable products (the dataset card says 865), over 90 days, with an hourly in-stock flag. Licence: CC BY 4.0 (checked on the dataset card, 16 Dec 2026). Neither the paper nor the card names the country. No data in this project comes from a UAE retailer.</p>
   <p>Before using it, the project pinned one exact dataset revision and ran 18 automated quality gates: file checksums, schema, no duplicate keys, no overlap between training and test periods, hourly sales adding up to daily sales, stock-flag consistency and more. All 18 passed on 4.85 million store-product days.</p>
   <div class="callout">
-    <p style="margin:0"><b>What the dataset does not give.</b> Product categories are anonymised numbers and sales are rescaled, so nothing in it identifies bread, milk or strawberries, and its volumes cannot be read as real units. The model therefore uses the dataset only for <i>shape</i>: how demand varies by weekday and through the day, and how often shelves run empty. The six products, their prices and their shelf lives are assumptions.</p>
+    <p style="margin:0"><b>What the dataset does not give.</b> Product categories are anonymised numbers and sales are rescaled, so nothing in it identifies bread, milk or strawberries, and its volumes cannot be read as real units. The model therefore uses the dataset only for <i>shape</i>: how demand varies by weekday and through the day, measured on 87 selected series and only on the 4,457 days when the product stayed in stock from 06:00 to 22:00. These are recorded sales on in-stock days, not a direct measure of what people wanted on days when shelves ran out. The dataset's stock-out records were also used to design and test the hidden-demand correction (rule P1); they do not set how often the simulated shelves run empty, which comes from the model's own ordering. The six products, their demand volumes, prices and shelf lives, and the Abu Dhabi setting are assumptions; the dataset did not measure these six categories.</p>
   </div>
 
   <h2 id="method">Method</h2>
   <ul>
     <li><b>Network.</b> Three fictional Abu Dhabi stores. Store 2 sees 0.6 times and Store 3 1.4 times the demand of Store 1.</li>
-    <li><b>One day in the model.</b> Deliveries arrive, shoppers buy hour by hour (30% of them reach for the freshest pack), expired stock is removed, then the planner orders for tomorrow in whole cases. Unmet demand is lost, not carried over.</li>
+    <li><b>One day in the model.</b> Deliveries arrive, shoppers buy hour by hour (each hour about 30% of the units wanted go to shoppers who pick the freshest pack, and are served first; the rest take the oldest pack first), expired stock is removed, then the planner orders for tomorrow in whole cases. Unmet demand is lost, not carried over.</li>
     <li><b>Forecast.</b> Average of the same weekday over the last 4 weeks, with spread from recent errors.</li>
     <li><b>Run length.</b> 42 days of warm-up, then 91 days measured.</li>
-    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that met at least 90%, 95% or 98% of demand.</li>
+    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that met at least 90%, 95% or 98% of demand. The results use 0.505 to 0.995; 0.50 is excluded for the reason given under <a href="#checks">December checks</a>.</li>
     <li><b>Held-out test.</b> The chosen settings were then run on 100 fresh runs (seeds 1001–1100) that played no part in tuning. Headline comparisons use these.</li>
     <li><b>Fair comparison rule, fixed in advance.</b> Two rules are compared only if their share of demand met differs by at most 0.5 points. Effects are judged against practical thresholds of 1 point of waste or 1% of profit, with bootstrap intervals and a Holm correction across the three planned tests.</li>
   </ul>
@@ -117,8 +117,8 @@
     <li><b>The main comparison.</b> <span id="rc-main"></span></li>
     <li><b>The 0.38 “critical ratio”.</b> AED 2.00 is gained on a loaf sold and AED 3.30 lost on a loaf left over, so 2 ÷ 5.30 = 0.377. In the textbook one-day model this is the chance that the shelf covers <i>all</i> of a day's demand. It is not a share of demand met, and it is not advice to meet 38% of demand: with bread demand averaging 45 loaves a day and typical swings, covering every loaf on 38% of days still meets roughly 83% of demand (a simplified textbook calculation, not a simulation result).</li>
     <li><b>What the profit leaves out.</b> The model charges nothing when a shopper finds the bread shelf empty. In a real store that shopper may leave the whole basket, shop elsewhere next week, or think less of the store. These figures are therefore not a recommendation for any real store to lower its availability targets.</li>
-    <li><b>Why no best target is named.</b> In both versions profit was still rising at the lowest setting that was tested, so the best point is the edge of the test. Testing lower settings, or rerunning every setting under version 2, would be a substantial new run and has not been done without approval.</li>
-    <li><b>What is real and what is invented.</b> Real: the weekday and hour-by-hour shapes of demand, and how often shelves run empty, taken from FreshRetailNet-50K. Invented or assumed: the three Abu Dhabi stores, the six products, their prices, costs, shelf lives, demand levels and case sizes.</li>
+    <li><b>Why no best target is named.</b> In the published sweep, profit was highest at the lowest reliable setting, the edge of the test. A bounded December check (DEC-020) then tested settings down to 0.30. Once the start-up defect is removed, profit is roughly flat between about 75% and 84% of demand met, and no setting beat its neighbours by more than the uncertainty. There is no single peak to name.</li>
+    <li><b>What is real and what is invented.</b> Real: the weekday and hour-by-hour shapes of recorded sales on in-stock days, taken from FreshRetailNet-50K. Invented or assumed: the three Abu Dhabi stores, the six products, their prices, costs, shelf lives, demand levels, demand swings and case sizes.</li>
   </ul>
 
   <h2 id="tests">Planned tests</h2>
@@ -130,19 +130,60 @@
     <li><b>The network is fictional.</b> No result describes a real retailer, in the UAE or elsewhere.</li>
     <li><b>Prices and shelf lives are assumed.</b> Bread's result depends on its AED 2 margin against AED 3.30 lost per unsold loaf. Different numbers would move the best setting.</li>
     <li><b>Unserved demand costs nothing in the model.</b> In a real store an empty bread shelf may cost the whole basket, a return visit or goodwill. None of that is in the profit figure, so these results are not a case for a real store to lower its targets.</li>
-    <li><b>The empty-store start.</b> Version 1 begins every run with no stock, which distorts the very lowest safety setting (0.50). That point is left out of every chart; 0.505 is the lowest reliable setting.</li>
-    <li><b>The best bread setting is at the edge.</b> Profit was still rising at the lowest reliable setting, so the curve shows the best <i>tested</i> point, not a proven optimum.</li>
-    <li><b>The headline is +46%, on one set of runs.</b> The lowest reliable bread setting (81.3% of demand met, AED 16,270) is compared with each store's own 95% setting on the same 30 tuning runs (95.1%, AED 11,141). Earlier previews quoted +48% and +58%; both mixed runs or used an unrepresentative reference and are retired. The <a href="#reconcile">reconciliation table</a> lists every figure.</li>
+    <li><b>The empty-store start.</b> Version 1 begins every run with no stock. At setting 0.50 this leaves one weekday with a zero forecast and no orders for the whole run, so 0.50 is left out of every chart and 0.505 is the lowest reliable setting. At low settings the same start leaves that weekday under-ordered for weeks after the 42-day warm-up. Both effects are explained under <a href="#checks">December checks</a>.</li>
+    <li><b>The best bread setting is at the edge.</b> Among the published settings, profit was highest at the lowest reliable one. Lower settings, checked in December, did not do clearly better.</li>
+    <li><b>Low waste for long-life products is a model limit.</b> The model has no early spoilage, damage, unannounced demand shocks, promotions or markdowns, so milk, yoghurt and tomatoes throw away almost nothing. Real shrink for these products is higher.</li>
+    <li><b>Two headline figures, kept apart.</b> The held-out result: aiming for 90% of bread demand instead of 95% earned 33.8% more modelled profit on 100 unseen runs (90.0% vs 95.1% met). The tuning result: the lowest reliable setting (81.3% met, AED 16,270) earned 46.0% more than each store's own 95% setting (95.1%, AED 11,141) on the same 30 runs. Earlier previews quoted +48% and +58%; both mixed runs or used an unrepresentative reference and are retired. The <a href="#reconcile">reconciliation table</a> lists every figure.</li>
     <li><b>Interval widths.</b> With 100 runs the statistical intervals are narrow (a few hundredths of a point). The larger uncertainty is in the assumptions, not the sampling.</li>
     <li><b>Two of three planned tests are inconclusive</b> because the freshness rules could not match the baseline's service on bread.</li>
   </ul>
+
+  <h2 id="checks">December checks</h2>
+  <p><span class="tag sim">Simulated</span> These checks were run on 16 December 2026 with small read-only scripts in <code>tools/</code>. They explain how the published model behaves. None of them changes the published results, and none is used in a chart on the main page except where labelled.</p>
+
+  <h3>Why safety setting 0.50 fails</h3>
+  <ol>
+    <li>Version 1 opens every store with no stock, so on day 1 nothing is sold. The sales record for that weekday starts at zero.</li>
+    <li>The forecast for a weekday is the average of recorded sales on that weekday over the last four weeks. Recorded sales stop at what was on the shelf, so a day with nothing on the shelf records zero. From day 8, the first data-based forecast for day 1's weekday is zero in all 90 runs.</li>
+    <li>At setting 0.50 the safety margin is exactly zero, so a zero forecast means ordering nothing. Nothing is sold again, the forecast stays zero, and that weekday stays empty for the whole run.</li>
+    <li>At 0.505 the margin is just above zero, the order rounds up to one case of 10 loaves, and the weekday recovers.</li>
+    <li>A second, smaller effect also shows at 0.50 and below, even in version 2: with no margin, the order often equals a forecast that is itself held down by sold-out days, so the shelf sells out again.</li>
+  </ol>
+  <div class="table-scroll"><table id="a050-table"></table></div>
+
+  <h3>The first day's shadow</h3>
+  <p>Because of that empty first day, day 1's weekday is under-ordered for weeks at low settings, well past the 42-day warm-up. With one day of opening stock (version 2) the lag mostly disappears. At higher settings it fades in both versions.</p>
+  <div class="chart-card">
+    <div class="legend" id="path-legend"></div>
+    <div class="chart-holder"><svg id="chart-path" class="chart" role="img" aria-labelledby="chart-path-desc"><desc id="chart-path-desc"></desc></svg></div>
+    <details class="table-toggle"><summary>Show as a table</summary><div class="table-scroll"><table class="data-table" id="path-table"></table></div></details>
+  </div>
+
+  <h3>Settings below 0.50 (DEC-020)</h3>
+  <p>The question, the settings, the comparison and the stopping rules were written into <code>config/decisions/DEC-020.json</code> before anything was run. Four versions of the baseline rule were tested on the same 30 tuning runs: as published, with a safeguard that replaces a zero weekday forecast with the plain four-week average, with version 2's opening stock, and the demand-adjusted rule P1. Total compute: <span id="d020-cpu"></span> CPU-seconds, inside the 5-minute budget.</p>
+  <div class="table-scroll"><table id="d020-table"></table></div>
+  <p><b>Result.</b> No setting gave a profit peak that beat both neighbours by more than the uncertainty. With the start-up defect removed, profit is roughly flat between about 75% and 84% of demand met. P1 keeps rising toward the lowest setting tested and stays below the baseline's flat range. The original conclusion, that the model has no stable best bread setting, stands.</p>
+  <p class="small muted">One flaw in the rule fixed in advance is reported here rather than fixed after the fact: for the published version, setting 0.505 counted as an inside peak only because its left neighbour is the broken 0.50 setting. The rule then called for a held-out confirmation that compared 0.505 with itself, which carries no information and is not used.</p>
+
+  <h3>Where the planned-test effects came from</h3>
+  <p>Split by product, the H2 and H6 differences come from bread alone. The freshness cap never limited the other five products, so their waste and profit match the baseline.</p>
+  <div class="table-scroll"><table id="byprod-table"></table></div>
+
+  <h3>An invented cost for unserved demand</h3>
+  <p><span class="tag assumed">Hypothetical</span> The model charges nothing extra when a shopper finds an empty shelf. This table adds an extra cost per unserved unit, as a multiple of each product's own margin, and shows where the highest-profit tested setting then sits. The costs are invented for illustration and are not calibrated to any store.</p>
+  <div class="table-scroll"><table id="cost-all-table"></table></div>
+
+  <h2 id="ledger">Claim ledger</h2>
+  <p>Every number this site states, generated from the same data file as the charts: its value, how it is shown, its unit and denominator, the model version and runs behind it, the file and method, how far it can be trusted, and its main limit.</p>
+  <div class="ledger-wrap table-scroll"><table class="data-table" id="ledger-table"></table></div>
 
   <h2 id="versions">Model version history</h2>
   <table>
     <thead><tr><th scope="col">Version</th><th scope="col">What changed</th><th scope="col">Status</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Version 1</th><td>Published model and all headline results on this site. Every run starts with an empty store on day 1.</td><td>Published 27 Nov 2026</td></tr>
+      <tr><th scope="row">Version 1</th><td>Published model and all headline results on this site. Every run starts with an empty store on day 1. The November site is preserved as tag <code>v1-nov27</code> (commit 350f843).</td><td>Published 27 Nov 2026</td></tr>
       <tr><th scope="row">Version 2 check</th><td>Decision DEC-019 option B: one day's worth of opening stock. Run only as a diagnostic: all rules on the 100 held-out runs at the 95% target, plus the bread curve.</td><td>Proposed, not adopted</td></tr>
+      <tr><th scope="row">DEC-020 check</th><td>Bounded bread test of safety settings 0.30 to 0.60 on the 30 tuning runs, with and without a zero-forecast safeguard, plan fixed before running. Diagnostic only; not used in any published chart.</td><td>Run 16 Dec 2026</td></tr>
     </tbody>
   </table>
   <h3>Which version produced which claim</h3>
@@ -150,7 +191,7 @@
     <tbody>
       <tr><th scope="row">Bread throws away about a quarter of stock at 95%</th><td>Version 1 (25% in the version 2 check)</td></tr>
       <tr><th scope="row">Meeting a little over 80% of bread demand earned much more than 95%</th><td>Both versions, each against 95% on the same runs: v1 +46% at 81.3% met (every tested point from 81% to 87% met earned at least 39% more); v2 check +52% at 79.1% met (79% to 87%: at least 47% more)</td></tr>
-      <tr><th scope="row">Best tested bread setting</th><td>In both versions it is the lowest setting tested (v1 0.505, v2 0.50). Profit was still rising there, so it marks the edge of the test, not a peak</td></tr>
+      <tr><th scope="row">Best tested bread setting</th><td>In both versions it is the lowest setting in the published sweep (v1 0.505, v2 0.50). The DEC-020 check of lower settings found no clear peak: profit is roughly flat from about 75% to 84% of demand met</td></tr>
       <tr><th scope="row">H2 and H6 inconclusive</th><td>Version 1; the version 2 check does not change either verdict</td></tr>
       <tr><th scope="row">Freshness cap reaches 59% on bread</th><td>Version 1 (69% in the version 2 check, still far from target)</td></tr>
     </tbody>
@@ -171,7 +212,12 @@
 ./bis inspect-data               # pin the dataset and run the 18 gates
 ./bis run-all                    # calibrate, held-out test, stress tests, analysis
 python tools/bread_curve.py --variant v1   # bread curve, about 16 seconds
-python tools/build_fresh_data.py           # data for this site</code></pre>
+python tools/trace_alpha_050.py             # December: why setting 0.50 fails
+python tools/path_dependence.py            # December: the first day's shadow, weekly trace
+python tools/dec020_bread_low_alpha.py     # December: bounded test below 0.50 (about 3 minutes)
+python tools/hypothesis_by_product.py      # December: planned-test effects by product
+python tools/build_fresh_data.py           # data for this site, including the claim ledger</code></pre>
+  <p class="small muted">The December scripts only read the frozen model and write to <code>outputs/research_v2_diagnostic/</code>. Rebuilding the site data from the files in the repository reproduces <code>site_fresh/data/fresh.json</code> exactly.</p>
 
   <h2 id="sources">Sources</h2>
   <ol class="small">

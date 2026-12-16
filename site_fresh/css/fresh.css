@@ -615,3 +615,16 @@ path.draw { stroke-dasharray: 2000; stroke-dashoffset: 0; animation: draw 1s var
   .sweet .readout .panel { padding: 18px 12px; }
   .cmp-table thead th { letter-spacing: 0; font-size: .64rem; }
 }
+
+/* December additions */
+.limit-box { margin-top: 22px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 16px; padding: 18px 22px; }
+.limit-box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.limit-box p { margin: 0 0 8px; max-width: 72ch; }
+#six-card, #cost-card { margin-top: 22px; }
+#cost-card .chart-title { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#cost-table th[scope="row"] { font-weight: 600; }
+.ledger-wrap { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.ledger-wrap table { font-size: .82rem; }
+.status-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid currentColor; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+.status-pill.retired { border-style: dashed; color: var(--clay-text); }
+.status-pill.diagnostic { border-style: dotted; }

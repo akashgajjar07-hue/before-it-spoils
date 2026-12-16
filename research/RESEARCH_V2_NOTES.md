@@ -94,6 +94,6 @@ compared 0.505 with itself (difference 0). That holdout run carries no informati
 
 ### Where the hypothesis effects come from (`hypothesis_by_product.py`)
 H2 waste difference (P2b - P0) -4.91 pp pooled, 0.00 pp without bread: it is a bread-only effect, bought with bread
-availability falling to 59.4%. H6 profit difference (P3 - P2b) is 102% bread; the other five products are slightly
-negative. H4 is an increase in waste of +0.048 pp (+0.017 pp without bread), statistically detectable, below the
-0.5 pp practical threshold.
+availability falling to 59.4%. H6 profit difference (P3 - P2b) is 102% bread; the other five products net to about -5,190 AED over
+100 runs (milk +2,957; salad -265, strawberries -3,266, tomatoes -2,840, yoghurt -1,772), each small beside bread's +226,324. H4 is an increase in waste of +0.048 pp (+0.017 pp without bread), statistically detectable, below the
+1.0 pp practical threshold in config/experiment_frozen_v1.json.

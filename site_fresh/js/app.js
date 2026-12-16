@@ -41,6 +41,7 @@ function niceTicks(lo, hi, n = 5) {
 function marker(g, shape, x, y, r, cls) {
   if (shape === "circle") return el("circle", { cx: x, cy: y, r, ...cls }, g);
   if (shape === "square") return el("rect", { x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 1.5, ...cls }, g);
+  if (shape === "diamond") return el("polygon", { points: `${x},${y - r * 1.3} ${x + r * 1.3},${y} ${x},${y + r * 1.3} ${x - r * 1.3},${y}`, ...cls }, g);
   if (shape === "triangle") return el("polygon", { points: `${x},${y - r * 1.2} ${x + r * 1.1},${y + r * .8} ${x - r * 1.1},${y + r * .8}`, ...cls }, g);
   if (shape === "star") {
     const pts = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; pts.push(`${x + rr * Math.cos(a)},${y + rr * Math.sin(a)}`); }
@@ -228,6 +229,8 @@ function summary() {
   $("#sum-other-waste").textContent = `${pct(Math.max(...others), 1)} or less`;
   $("#sum-best-fill").textContent = pct(hl.best.fill, 0);
   $("#sum-gain").textContent = `${hl.gain_pct.toFixed(0)}%`;
+  $("#sum-h90").textContent = `${hl.holdout90_vs_95_pct.toFixed(1)}%`;
+  $("#sum-h90-fills").textContent = `${pct(hl.h90.fill)} and ${pct(hl.h95.fill)}`;
   const strip = $("#scale-strip");
   [["6", "fresh products"], ["3", "fictional Abu Dhabi stores"], ["5", "ordering rules"], ["91", "measured days per run, after a 42-day warm-up"], ["30", "runs per setting in the sweep"], ["100", "fresh runs in the held-out test"]]
     .forEach(([n, t]) => { const d = el("div", {}, strip); el("dt", { text: n }, d); el("dd", { text: t }, d); });
@@ -580,7 +583,7 @@ function sweetSpot() {
   function verdict(pts, hs, b) {
     const nm = NAMES[st.sku];
     if (D.unattainable.some((u) => u.sku === st.sku && u.policy === st.pol)) return `<b>This rule cannot reach the targets on ${nm.toLowerCase()}.</b> At its most generous tested setting it met about ${pct(pts.at(-1).fill, 0)} of demand, which is why the planned comparison was inconclusive.`;
-    if (b === pts[0]) return `<b>For ${nm.toLowerCase()}, profit was highest at the lowest setting tested (${pct(b.fill, 0)} of demand met).</b> That is the edge of the test, not a proven best target, and it ignores what unserved demand costs a store.`;
+    if (b === pts[0]) return `<b>For ${nm.toLowerCase()}, profit was highest at the lowest setting tested (${pct(b.fill, 0)} of demand met).</b> That is the edge of the test, not a proven best target, and it ignores what unserved demand costs a store.${st.sku === "daily_bread" && st.pol === "P0" ? " A December check of lower settings found profit roughly flat below this point, with no clear peak." : ""}`;
     if (b.fill >= .97) return `<b>For ${nm.toLowerCase()}, profit keeps rising as more demand is met.</b> With several days of life, little is thrown away, so a high target pays inside this model.`;
     return `<b>For ${nm.toLowerCase()}, profit is close to flat around a 95% target.</b> The highest tested profit is at ${pct(b.fill, 0)} of demand met.`;
   }
@@ -597,6 +600,59 @@ function sweetSpot() {
 }
 function bestPoint(curve) { return curve.reduce((b, p) => (p.profit > b.profit ? p : b)); }
 
+// ---------- C3. six products: where profit was highest among tested settings ----------
+function sixProducts() {
+  const P = D.products, svg = $("#chart-six"), host = svg.parentElement, W = Math.max(300, host.clientWidth), small = W < 560;
+  const rowH = 46, m = { l: small ? 104 : 150, r: small ? 16 : 40, t: 34, b: 46 }, H = m.t + m.b + rowH * ORDER.length;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
+  const x0 = .75, x1 = 1, x = scale(x0, x1, m.l, W - m.r);
+  axes(svg, x, () => 0, W, H, m, () => "", (t) => pct(t, 0), [.75, .8, .85, .9, .95, 1], []);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Demand met at the best tested setting" : "Share of demand met at the highest-profit tested setting" }, svg);
+  el("line", { x1: x(.95), x2: x(.95), y1: m.t - 14, y2: H - m.b, stroke: C.charcoal, "stroke-dasharray": "5 4", "stroke-width": 1.5 }, svg);
+  el("text", { x: x(.95), y: m.t - 18, "text-anchor": "middle", class: "lbl halo", text: "95% target" }, svg);
+  const lg = $("#six-legend"); clear(lg);
+  legendItem(lg, "circle", "Best point inside the tested range", { fill: C.forest, stroke: C.forest });
+  legendItem(lg, "diamond", "Best point at the edge of the tested range", { fill: "#fff", stroke: C.clay });
+  ORDER.forEach((s, i) => {
+    const p = P[s], cy = m.t + rowH * i + rowH / 2, edge = p.best_position !== "inside tested range", px = x(p.best.fill);
+    el("line", { x1: m.l, x2: W - m.r, y1: cy, y2: cy, class: "gridline" }, svg);
+    el("text", { x: m.l - 10, y: cy + 4, "text-anchor": "end", class: "lbl", text: small ? NAMES[s].split(",")[0] : `${NAMES[s].split(",")[0]} · ${lifeText(s)}` }, svg);
+    el("line", { x1: x(.95), x2: px, y1: cy, y2: cy, stroke: edge ? C.clay : C.forest, "stroke-width": 2 }, svg);
+    marker(svg, edge ? "diamond" : "circle", px, cy, 6, edge ? { fill: "#fff", stroke: C.clay, "stroke-width": 2.2 } : { fill: C.forest, stroke: "#fff", "stroke-width": 2 });
+    const left = p.best.fill < .95, lab = `${pct(p.best.fill)}${edge ? (p.best.fill < .9 ? " · lowest setting tested" : " · highest setting tested") : ""}`;
+    if (small) el("text", { x: Math.min(px, W - m.r - 2), y: cy - 11, "text-anchor": px > W - m.r - 30 ? "end" : "middle", class: "lbl halo", text: pct(p.best.fill) }, svg);
+    else el("text", { x: left ? px - 12 : px + 12, y: cy - 10, "text-anchor": left ? "end" : (px > W - m.r - 120 ? "end" : "start"), class: "lbl halo", text: lab }, svg);
+  });
+  $("#chart-six-desc").textContent = `For each product, the share of demand met at its highest-profit tested setting: ${ORDER.map((s) => `${NAMES[s].split(",")[0]} ${pct(P[s].best.fill)} (${P[s].best_position})`).join("; ")}. Dashed line at the 95% target.`;
+  const t = $("#six-table"); clear(t);
+  const hd = el("tr", {}, el("thead", {}, t));
+  ["Product", "Margin (AED)", "Life on arrival", "Demand met at 95% target (held-out)", "Thrown away at 95%", "Best tested: demand met", "Position", "Profit vs 95% setting, same 30 runs"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+  const tb = el("tbody", {}, t);
+  ORDER.forEach((s) => {
+    const p = P[s], g = p.gain_vs_ref95_aed_paired, tr = el("tr", {}, tb);
+    [NAMES[s], p.margin.toFixed(2), lifeText(s), pct(p.holdout95.fill), pct(p.holdout95.waste), pct(p.best.fill), p.best_position,
+      `${signed(p.gain_vs_ref95_pct, 1)} (AED ${int(g.mean)}, 95% interval ${int(g.lo95)} to ${int(g.hi95)})${p.gain_is_clear ? "" : ", not distinguishable"}`]
+      .forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
+  });
+  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Simulated, version 1. Best tested point: highest average profit among the tested settings, one shared setting for all 3 stores, calibration runs 1–30. Compared with each store's own 95% setting on the same runs (paired). Products are not added together: prices, units and volumes differ." }, t);
+}
+
+// ---------- E2. illustrative cost of a missing loaf (hypothetical) ----------
+function costTable() {
+  const rows = D.stockout_cost.products.daily_bread, P = D.products.daily_bread, t = $("#cost-table"); clear(t);
+  const hd = el("tr", {}, el("thead", {}, t));
+  ["Invented extra cost per unserved loaf", "Best tested setting meets", "Its modelled profit vs the 95% setting"].forEach((h) => el("th", { scope: "col", text: h }, hd));
+  const tb = el("tbody", {}, t);
+  rows.forEach((r) => {
+    const tr = el("tr", {}, tb);
+    [r.multiple === 0 ? "None (the published model)" : `AED ${r.extra_cost_aed.toFixed(2)} (${r.multiple}× the margin)`, pct(r.best_fill), signed(r.gain_vs_ref95_pct, 1)]
+      .forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
+  });
+  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Hypothetical. Calibration runs 1–30, version 1, 3 stores together. Each store's own 95% setting carries the same extra cost." }, t);
+  $("#cost-note").textContent = `If each unserved loaf cost the store about AED ${P.breakeven_extra_cost_per_unserved_unit_aed.toFixed(2)} on top of its own lost margin, the 95% setting would earn as much as the ${pct(P.best.fill, 0)} setting. Whether a missing loaf costs that much is a question for real store data. For the other five products, any extra cost keeps the best tested setting at 97% of demand met or more.`;
+}
+
 // ---------- E. bread ----------
 function normPdf(z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
 function normCdf(z) { const t = 1 / (1 + .2316419 * Math.abs(z)), d = normPdf(z), p = d * t * (.319381530 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - p : p; }
@@ -606,13 +662,14 @@ function breadSection() {
   $("#bf-waste").textContent = pct(h.waste, 0);
   const others = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
   $("#bf-waste-p").textContent = `${int(h.wasted_units)} of ${int(h.supplied_units)} loaves received in an average run of the 100-run held-out test (3 stores, 91 days), with ${pct(h.fill)} of demand met. The other five products threw away between ${pct(Math.min(...others), 0)} and ${pct(Math.max(...others), 1)} at the same target.`;
-  $("#bf-gain").textContent = `+${hl.gain_pct.toFixed(0)}%`;
-  $("#bf-gain-p").textContent = `${aed(hl.best.profit)} at ${pct(hl.best.fill)} of demand met, against ${aed(hl.ref.profit)} at ${pct(hl.ref.fill)} with each store's 95% setting, on the same 30 runs. A separate held-out check: aiming for 90% instead of 95% earned ${hl.holdout90_vs_95_pct.toFixed(0)}% more.`;
+  $("#bf-gain").textContent = `+${hl.holdout90_vs_95_pct.toFixed(1)}%`;
+  $("#bf-gain-p").textContent = `100 runs the model had never seen: aiming for 90% met ${pct(hl.h90.fill)} of demand and earned ${aed(hl.h90.profit)}; aiming for 95% met ${pct(hl.h95.fill)} and earned ${aed(hl.h95.profit)}. The held-out test did not try targets below 90%. A separate result on the 30 tuning runs, not the held-out test: the lowest reliable setting met ${pct(hl.best.fill)} and earned ${hl.gain_pct.toFixed(0)}% more than each store's 95% setting.`;
   const cu = P.price_aed - P.cost_aed, co = P.cost_aed + D.disposal_aed, cr = cu / (cu + co);
   const z = normInv(cr), mu = P.mean_daily_units, sd = mu * P.cv, Q = mu + z * sd, short = sd * (normPdf(z) - z * (1 - normCdf(z))), fillTxt = 1 - short / mu;
   $("#bf-cr").textContent = cr.toFixed(2);
   $("#bf-cr-p").textContent = `AED ${cu.toFixed(2)} gained per loaf sold, AED ${co.toFixed(2)} lost per loaf left: ${cu.toFixed(0)} ÷ ${(cu + co).toFixed(2)} = ${cr.toFixed(2)}. In the one-day textbook model this is the chance of covering all of a day's demand, not the share of demand met. With average bread demand of ${mu} loaves and typical swings, covering every loaf on ${pct(cr, 0)} of days still meets roughly ${pct(fillTxt, 0)} of demand (a simplified textbook calculation, not a simulation result). It is not advice to meet 38% of demand.`;
-  $("#why-can").textContent = `Inside this model, meeting a little over 80% of bread demand instead of 95% earned clearly more: +${hl.gain_pct.toFixed(0)}% at the lowest reliable setting in version 1, +${hl.v2_gain_pct.toFixed(0)}% in the version 2 check, each against 95% on the same runs. Every version 1 setting that met 81–87% of demand earned at least ${hl.band_min_gain_v1.toFixed(0)}% more.`;
+  $("#why-can").textContent = `Inside this model, meeting less bread demand than 95% earned clearly more. In the held-out test, aiming for 90% earned ${hl.holdout90_vs_95_pct.toFixed(1)}% more than aiming for 95%. On the tuning runs, meeting a little over 80% earned ${hl.gain_pct.toFixed(0)}% more in version 1 and ${hl.v2_gain_pct.toFixed(0)}% more in the version 2 check, each against 95% on the same runs. Every version 1 setting that met 81–87% of demand earned at least ${hl.band_min_gain_v1.toFixed(0)}% more.`;
+  costTable();
   // marginal loaf bar fill
   const mf = $(".mg-fill"); if (mf) mf.style.setProperty("--to", "62%");
   // versions chart: v1 fine grid (published sweep) vs v2 check (coarse grid)
@@ -628,7 +685,7 @@ function breadSection() {
   axes(svg, x, y, W, H, m, (t) => (t ? `${(t / 1000).toFixed(0)}k` : "0"), (t) => pct(t, 0), niceTicks(x0, x1, small ? 4 : 6).filter((t) => t >= x0 && t <= x1), niceTicks(y0, y1, 5));
   el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: "Share of bread demand met" }, svg);
   el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "ax-title", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})`, text: "Profit, AED per 91 days" }, svg);
-  const series = [{ rows: v1, name: "Version 1 · published (empty-store start)", stroke: C.forest, shape: "circle", dash: "" }, { rows: v2, name: "Version 2 check (one day of opening stock)", stroke: C.charcoal, shape: "square", dash: "6 4" }];
+  const series = [{ rows: v1, name: "Version 1 · published (empty first day)", stroke: C.forest, shape: "circle", dash: "" }, { rows: v2, name: "Version 2 check (one day of opening stock)", stroke: C.charcoal, shape: "square", dash: "6 4" }];
   const lg = $("#ver-legend"); clear(lg);
   series.forEach((s) => {
     legendItem(lg, s.shape, s.name, { fill: "#fff", stroke: s.stroke, line: true, dash: s.dash });
@@ -647,7 +704,7 @@ function breadSection() {
       el("text", { x: px - 6, y: py + dy, class: "lbl halo", text: t }, svg);
     }
   });
-  el("text", { x: m.l + 4, y: m.t - 14, class: "lbl", text: small ? "Profit still rising at the edge ↖" : "Profit is still rising where testing stops (left edge)" }, svg);
+  el("text", { x: m.l + 4, y: m.t - 14, class: "lbl", text: small ? "Lower settings: flat, no clear peak" : "Settings below these were checked in December: profit stays roughly flat" }, svg);
   const tip = $("#tip-versions");
   const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
   hit.addEventListener("pointermove", (ev) => {
@@ -658,7 +715,7 @@ function breadSection() {
   });
   hit.addEventListener("pointerleave", () => tip.classList.remove("on"));
   const b1 = v1.reduce((a, r) => (pr(r) > pr(a) ? r : a)), b2 = v2.reduce((a, r) => (pr(r) > pr(a) ? r : a));
-  $("#chart-versions-desc").textContent = `Bread profit against share of demand met for two model versions. Both are highest at their lowest tested setting: version 1 at ${pct(f(b1), 0)} met (${aed(pr(b1))}), version 2 at ${pct(f(b2), 0)} met (${aed(pr(b2))}).`;
+  $("#chart-versions-desc").textContent = `Bread profit against share of demand met for two model versions. Version 1 earns most at ${pct(f(b1), 0)} met (${aed(pr(b1))}), version 2 at ${pct(f(b2), 0)} met (${aed(pr(b2))}). A December check of lower settings found profit roughly flat below these points, with no clear peak.`;
   const t = $("#ver-table"); clear(t);
   const hd = el("tr", {}, el("thead", {}, t)); ["Safety setting", "V1 met", "V1 thrown away", "V1 profit", "V2 met", "V2 thrown away", "V2 profit"].forEach((h) => el("th", { scope: "col", text: h }, hd));
   const tb = el("tbody", {}, t);
@@ -667,7 +724,7 @@ function breadSection() {
     const r1 = v1.find((r) => r.alpha.toFixed(3) === a), r2 = v2.find((r) => r.alpha.toFixed(3) === a), tr = el("tr", {}, tb);
     [a, r1 ? pct(r1.fill) : (a === "0.500" ? "left out*" : "–"), r1 ? pct(r1.waste_rate) : "–", r1 ? int(pr(r1)) : "–", r2 ? pct(r2.fill) : "–", r2 ? pct(r2.waste_rate) : "–", r2 ? int(pr(r2)) : "–"].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
   });
-  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Calibration runs 1–30, baseline rule, 3 stores, AED per 91 days. Version 1 was swept on a fine grid, the version 2 check on a coarse grid; settings not tested show a dash. *Version 1 at 0.50 is distorted by its empty-store start and left out." }, t);
+  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: "Calibration runs 1–30, baseline rule, 3 stores, AED per 91 days. Version 1 was swept on a fine grid, the version 2 check on a coarse grid; settings not tested show a dash. *Version 1 at 0.50 is left out: its empty first day makes the forecast for one weekday zero, and at this setting a zero forecast orders nothing, so that weekday stays empty all run (68.1% met)." }, t);
 }
 
 // ---------- F. findings ----------
@@ -676,11 +733,12 @@ const CATS = {
   small: { label: "Real but small", icon: `<path d="M4 13c3-4 5 2 8-2s5 2 8-2" fill="none" stroke="currentColor" stroke-width="2.2"/>`, text: "Statistically detectable, too small to matter commercially." },
   inconclusive: { label: "Inconclusive", icon: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2"/>`, text: "The test could not be run fairly, so no verdict." },
   diagnostic: { label: "Diagnostic", icon: `<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4"/>`, text: "Explains how the model behaves; not a business result." },
-  assumption: { label: "Assumption", icon: `<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>`, text: "A value I chose, such as a price or shelf life, not something measured." },
+  assumption: { label: "Assumption", icon: `<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>`, text: "A value chosen for the model, such as a price or shelf life, not something measured." },
 };
 const catIcon = (c) => `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${CATS[c].icon}</svg>`;
 function findings() {
   const H = D.hypotheses, host = $("#finding-cards"); clear(host);
+  const BP = Object.fromEntries(D.december.by_product.map((r) => [r.sku, r]));
   const lg = $("#cat-legend"); clear(lg);
   Object.entries(CATS).forEach(([k, c]) => { const li = el("li", { class: `cat ${k}` }, lg); li.innerHTML = `${catIcon(k)}<b>${c.label}</b><span>${c.text}</span>`; });
   const ci = (h, k = 100) => `${(h.ci95_unadjusted[0] * k).toFixed(2)} to ${(h.ci95_unadjusted[1] * k).toFixed(2)}`.replace(/-/g, "−");
@@ -699,18 +757,20 @@ function findings() {
       ["Found", `${Math.abs(H.H2.estimate * 100).toFixed(1)} points less waste (95% interval ${ci(H.H2)} points).`],
       ["Fair?", `No: the cap met ${pct(H.H2.achieved_fill.P2b)} of demand against ${pct(H.H2.achieved_fill.P0)}, beyond the 0.5-point limit.`],
       ["Did it matter?", "Cannot tell. A rule that meets less demand will usually also leave less to throw away."],
+      ["Where it came from", `Bread alone: the cap cut bread waste from ${pct(BP.daily_bread.waste_P0)} to ${pct(BP.daily_bread.waste_P2b)} by meeting only ${pct(BP.daily_bread.fill_P2b)} of bread demand. For the other five products the cap never bound and waste was identical.`],
       ["Uncertain", "Whether the cap helps at equal availability; on bread it cannot reach 95% at all."]] },
     { cat: "small", q: "Does correcting for empty-shelf hours help?", rows: [
       ["Tested", "Planned test H4: the forecast corrected for hidden demand against the plain forecast, 100 runs."],
-      ["Found", `Waste changed by ${(H.H4.estimate * 100).toFixed(2)} points (95% interval ${ci(H.H4)}; adjusted p = ${H.H4.p_holm.toFixed(3)}).`],
+      ["Found", `Waste rose by ${(H.H4.estimate * 100).toFixed(2)} points (95% interval ${ci(H.H4)}; adjusted p = ${H.H4.p_holm.toFixed(3)}). The correction made waste slightly worse, not better.`],
       ["Fair?", `Yes: both rules met ${pct(H.H4.achieved_fill.P0)} of demand.`],
       ["Did it matter?", "No: far below the 1-point bar set in advance for a meaningful effect."],
-      ["Uncertain", "Little. The effect is real in the model and very small."]] },
+      ["Uncertain", "Little. The effect is real in the model and very small. A separate check with demand shifted two hours later (outside the planned tests) showed a larger rise, but service was not matched there."]] },
     { cat: "inconclusive", q: "Does combining both ideas raise profit?", rows: [
       ["Tested", "Planned test H6: the combined rule against the freshness cap alone, 100 runs."],
       ["Found", `${(H.H6.estimate * 100).toFixed(1)}% more profit (95% interval ${ci(H.H6)}%).`],
       ["Fair?", `No: the combined rule met ${pct(H.H6.achieved_fill.P3)} of demand against ${pct(H.H6.achieved_fill.P2b)}.`],
       ["Did it matter?", "Cannot tell. The extra profit may simply come from selling more."],
+      ["Where it came from", `Bread alone: the combined rule met ${pct(BP.daily_bread.fill_P3)} of bread demand against the cap's ${pct(BP.daily_bread.fill_P2b)}. Across the other five products the profit difference was close to zero.`],
       ["Uncertain", "Whether either idea adds value once availability is matched."]] },
     { cat: "diagnostic", q: "Why does one rule match the baseline exactly?", rows: [
       ["Tested", "Whether the outdating-adjusted rule ever orders differently from the baseline."],
@@ -749,7 +809,8 @@ const game = orderGame();
 const sweet = sweetSpot();
 window.__bis = { game, sweet }; // read-only handle for automated browser tests
 products();
+sixProducts();
 breadSection();
 findings();
 let rt, lastW = innerWidth;
-addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; heroCtl.chart(); sweet.draw(); breadSection(); }, 140); });
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; heroCtl.chart(); sweet.draw(); sixProducts(); breadSection(); }, 140); });

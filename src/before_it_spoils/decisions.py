@@ -74,3 +74,9 @@ def accept(dec_id: str, by: str, opt: str | None = None) -> dict:
 def summary_table() -> list:
     return [{"id": d["id"], "title": d["title"], "status": d["status"], "proposed": d["proposed_option"],
              "accepted": d.get("accepted_option"), "blocks": d.get("blocks", [])} for d in load_all().values()]
+
+
+def blocking_pending() -> list:
+    """Decisions that are not accepted AND block a pipeline stage. Opt-in research diagnostics (DEC-019, DEC-020)
+    have no blocked stages, so they never stop the published v1 pipeline; their own scripts label their outputs."""
+    return [d for d in load_all().values() if d["status"] not in ACCEPTED_STATES and d.get("blocks")]
