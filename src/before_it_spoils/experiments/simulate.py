@@ -133,6 +133,12 @@ def run(policy: str, alpha: float, store: str, sku: str, seed: int, scenario: st
 
     inv = Inventory(store, sku, sp.cost, rule="FEFO", pull_at_start=sc.get("pull_at_start", False),
                     exempt_same_day=exempt_same_day)
+    # DEC-019 (research v2, opt-in): open day 1 with one review-plus-lead cycle of fresh stock instead of an empty
+    # store. v1 (no DEC-019 option) is unchanged. Without it, day 1 is a forced stockout; a policy whose order is
+    # capped by a censored-sales forecast (P2b) can then keep that weekday at zero forever (absorbing zero).
+    if (decision_opts.get("DEC-019") or {}).get("opening_stock") == "one_cycle":
+        q_open = math.ceil(mean * (R_REVIEW + L_plan) / sp.case_pack) * sp.case_pack
+        inv.add_opening_lot(q_open, last_sellable_day=max(1, rsl_plan), receipt_day=0)
 
     # ---- per-day records
     weekdays = np.array([(t - 1) % 7 for t in range(1, T + 1)])

@@ -43,7 +43,7 @@ def profiles_for(mode: str) -> dict:
 
 def decision_opts(mode: str) -> dict:
     out = {}
-    for d in ("DEC-002", "DEC-008", "DEC-009", "DEC-010"):
+    for d in ("DEC-002", "DEC-008", "DEC-009", "DEC-010", "DEC-019"):
         try:
             out[d] = dec.option(d, mode)
         except dec.DecisionPending:

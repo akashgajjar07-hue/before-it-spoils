@@ -1,0 +1,20 @@
+{
+ "id": "DEC-019",
+ "title": "Opening stock on day 1 (research v2)",
+ "issue": "Every v1 run starts with an empty store, so day 1 is a forced stockout. For the freshness-capped policy (P2b) the zero sales on that weekday enter the censored-sales forecast, the freshness cap becomes zero, no order is placed, and that weekday stays at zero for the whole run (an absorbing state that the 42-day warm-up cannot wash out). Found on 2026-12-16 in a diagnostic trace of P2b, store S1, daily bread, seed 9000: one weekday had zero orders on every week from day 42 to day 126.",
+ "options": {
+  "A": {
+   "opening_stock": "none",
+   "text": "v1 behaviour: empty store on day 1."
+  },
+  "B": {
+   "opening_stock": "one_cycle",
+   "text": "Open day 1 with one lot of ceil(mean daily demand x (R + L_plan)) rounded up to the case pack, with the planned incoming life. Applies identically to every policy; random streams are unchanged (common random numbers preserved)."
+  }
+ },
+ "proposed_option": "B",
+ "blocks": [],
+ "consequence": "Option B removes the cold-start artefact. Targeted diagnostics (outputs/research_v2_diagnostic) show which cells change; a full v2 rerun of calibration, holdout and stress is needed before any v2 number replaces a v1 number. v1 outputs stay as published until then.",
+ "status": "PROPOSED",
+ "version": 1
+}
