@@ -1,0 +1,74 @@
+{
+ "provenance": "SIMULATED \u00b7 v2 EXPLORATORY, DEC-019 B opening stock (PROPOSED)",
+ "policy": "P0",
+ "sku": "daily_bread",
+ "stores": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "seeds": "calibration 1-30",
+ "prices_assumed": "see config (bread price 5, cost 3, disposal 0.30 AED)",
+ "rows": [
+  {
+   "alpha": 0.5,
+   "fill": 0.7909069510093317,
+   "waste_rate": 0.08291764705882353,
+   "contribution_per_seed_3_stores": 16580.7
+  },
+  {
+   "alpha": 0.55,
+   "fill": 0.8557850222266714,
+   "waste_rate": 0.11999833069025957,
+   "contribution_per_seed_3_stores": 16342.19
+  },
+  {
+   "alpha": 0.6,
+   "fill": 0.8724570550404355,
+   "waste_rate": 0.13396089595530966,
+   "contribution_per_seed_3_stores": 16010.710000000005
+  },
+  {
+   "alpha": 0.65,
+   "fill": 0.8915397956174361,
+   "waste_rate": 0.15300740283775446,
+   "contribution_per_seed_3_stores": 15419.739999999996
+  },
+  {
+   "alpha": 0.7,
+   "fill": 0.9076301200483765,
+   "waste_rate": 0.17063637262658227,
+   "contribution_per_seed_3_stores": 14771.976666666664
+  },
+  {
+   "alpha": 0.75,
+   "fill": 0.9235878690804408,
+   "waste_rate": 0.19072805291481948,
+   "contribution_per_seed_3_stores": 13907.656666666666
+  },
+  {
+   "alpha": 0.8,
+   "fill": 0.9375542815089786,
+   "waste_rate": 0.2154123081103111,
+   "contribution_per_seed_3_stores": 12636.109999999999
+  },
+  {
+   "alpha": 0.85,
+   "fill": 0.9513745904367142,
+   "waste_rate": 0.24471818884783916,
+   "contribution_per_seed_3_stores": 10909.523333333334
+  },
+  {
+   "alpha": 0.9,
+   "fill": 0.9663907835747197,
+   "waste_rate": 0.2799536337062796,
+   "contribution_per_seed_3_stores": 8536.123333333335
+  },
+  {
+   "alpha": 0.95,
+   "fill": 0.9805438838098381,
+   "waste_rate": 0.3281362970653121,
+   "contribution_per_seed_3_stores": 4690.666666666667
+  }
+ ]
+}

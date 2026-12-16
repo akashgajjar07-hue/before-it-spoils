@@ -38,11 +38,12 @@ v1 (the published Nov 27 run) is unchanged and still reproduces exactly: every h
 | Bread curve and profit peak (+42% at ~83% fill) | v1 | calibration 1-30 | `bread_curve_v1.json` |
 | P3 85.8% fill / 13.1% waste, P2b 59.4% / 4.0% | v1 | holdout | `summary.json`, `variant=v1` |
 | P2b bread 68.9% fill after fix; P0 bread 95.6% / 25.0% | v2 (DEC-019 B, PROPOSED, exploratory) | holdout | `summary.json`, `variant=v2` |
+| Bread curve with opening stock: contribution highest at the lowest target tried (alpha 0.50, 79.1% fill, AED 16,581), +52% vs alpha 0.85 (95.1%, AED 10,910); within 4% of that from 79% to 87% fill | v2 (DEC-019 B, PROPOSED, exploratory) | calibration 1-30 | `bread_curve_v2.json` |
 
 Nothing on the site or in the prototype uses v2 numbers. v2 lives only in `outputs/research_v2_diagnostic/` rows marked `variant=v2`.
 
 Fill and waste here are pooled (total sold / total demand, total wasted / total supplied), the same as the published holdout tables. Earlier working figures for the bread curve (for example 83.8% / 11.9% at alpha 0.55) were means of per-run ratios, the calibration step's own measure; they differ by up to 1.2 pp but give the same contribution and the same peak.
 
-## Open verification (not run, needs approval)
+## Targeted verification (run 16 Dec, about 20 seconds, approved)
 
-The cold-start defect matters most at low alphas, which is exactly where the profit peak sits. A targeted v2 run of the same P0 bread curve (`tools/bread_curve.py --variant v2`: 10 alphas x 3 stores x 30 calibration seeds, about 20 seconds on 4 cores) would show whether the peak and the +42% hold with opening stock. At the 95% end v2 already shows the same picture (P0 bread 95.6% fill, 25.0% waste).
+`tools/bread_curve.py --variant v2` re-ran the P0 bread curve with opening stock. The direction holds: profit at 95% is far below profit in the low-to-mid 80s in both versions (+42% in v1, about +50% in v2). The exact peak does not: in v2 the contribution is highest at the lowest alpha on the policy grid (0.50, no safety stock, 79.1% fill) and the curve is nearly flat from about 79% to 87% fill. So the defensible claim is "cutting bread's target from 95% into the low-to-mid 80s raises profit by roughly 40-50%, before any cost of lost customers", not "the optimum is 83%". The v1 numbers and the prototype's v1 figures are unchanged.
