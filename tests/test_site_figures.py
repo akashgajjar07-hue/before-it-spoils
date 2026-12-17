@@ -245,3 +245,43 @@ def test_lost_customer_chart_names_95_reference_in_legend():
     js = (SITE / "js/app.js").read_text()
     assert '"95% of demand met"' in js
     assert '"Stores\' own 95% settings (reference)"' in js
+
+
+# ---- rc-dec17.1 maintenance (17 Dec 2026): wording and presentation only ----
+
+def test_all_usable_cross_check(D):
+    """The 95% break-even range is also computed over all 99 usable settings, so both ranges can be stated with their sets."""
+    b = D["lost_customer_cost"]["products"]["daily_bread"]["all_usable"]
+    assert b["settings"] == 99 and b["best_alpha_no_extra_cost"] == 0.505
+    assert round(b["reference_first_best_at"], 2) == 6.66 and round(b["reference_best_upto"], 2) == 15.13
+    assert D["lost_customer_cost"]["products"]["strawberries_250g"]["all_usable"]["reference_first_best_at"] is None
+    ev = (SITE / "evidence.html").read_text()
+    assert "AED 6.56 per loaf among the 22 settings shown" in ev and "AED 6.66 up to AED 15.13 when all 99 usable settings" in ev
+
+
+def test_minimum_gain_claims_are_floored_and_scoped(D):
+    """'At least N%' must not exceed the minimum it summarises, and is scoped to the settings shown."""
+    ev = (SITE / "evidence.html").read_text()
+    js = (SITE / "js/app.js").read_text()
+    assert "at least 47%" not in ev and "at least 46% more" in ev
+    assert "Every version 1 setting shown that met" in js and "Math.floor(hl.band_min_gain_v1)" in js
+
+
+def test_section_links_and_tables_are_reachable():
+    css = (SITE / "css/fresh.css").read_text()
+    js = (SITE / "js/app.js").read_text(); ejs = (SITE / "js/evidence.js").read_text()
+    assert "scroll-margin-top" in css
+    assert "location.hash.length > 1" in js  # direct links re-scroll once the charts are drawn
+    for src in (js, ejs):
+        assert 'box.setAttribute("tabindex", "0")' in src and 'box.setAttribute("role", "region")' in src
+
+
+def test_release_identifier_shown():
+    for p in ("index.html", "evidence.html"):
+        assert "Release rc-dec17.1" in (SITE / p).read_text()
+    assert "rc-dec17.1" in (ROOT / "README.md").read_text()
+
+
+def test_versions_chart_keeps_lowest_point_inside_plot():
+    js = (SITE / "js/app.js").read_text()
+    assert "Math.min(...all.map(pr)) * .8" not in js  # scaled a negative minimum upward, drawing the point on the axis labels

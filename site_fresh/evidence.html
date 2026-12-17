@@ -24,7 +24,7 @@
       <li><a href="index.html#order">Tomorrow's order</a></li>
       <li><a href="index.html#sweet">The sweet spot</a></li>
       <li><a href="index.html#findings">Findings</a></li>
-      <li><a href="#data" aria-current="true">Evidence room</a></li>
+      <li><a href="#data" aria-current="page">Evidence room</a></li>
     </ul>
   </div>
 </header>
@@ -64,7 +64,7 @@
     <li><b>One day in the model.</b> Deliveries arrive, shoppers buy hour by hour (each hour about 30% of the units wanted go to shoppers who pick the freshest pack, and are served first; the rest take the oldest pack first), expired stock is removed, then the planner orders for tomorrow in whole cases. Unmet demand is lost, not carried over.</li>
     <li><b>Forecast.</b> Average of the same weekday over the last 4 weeks, with spread from recent errors.</li>
     <li><b>Run length.</b> 42 days of warm-up, then 91 days measured.</li>
-    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that met at least 90%, 95% or 98% of demand. The results use 0.505 to 0.995; 0.50 is excluded for the reason given under <a href="#checks">December checks</a>.</li>
+    <li><b>Tuning.</b> Each rule has a safety setting (α). For every store and product, the project tested α from 0.50 to 0.995 on 30 runs and picked the smallest setting that met at least 90%, 95% or 98% of demand. The results use the 99 settings from 0.505 to 0.995; 0.50 is excluded for the reason given under <a href="#checks">December checks</a>. The charts and tables show 22 of those 99: 0.505, every step of 0.025 from 0.525 to 0.975, then 0.99 and 0.995. For bread, milk, tomatoes and yoghurt the highest-profit setting is the same among all 99 as among the 22 shown; for strawberries and salad a setting between the shown ones earned less than 0.1% more.</li>
     <li><b>Held-out test.</b> The chosen settings were then run on 100 fresh runs (seeds 1001–1100) that played no part in tuning. Headline comparisons use these.</li>
     <li><b>Fair comparison rule, fixed in advance.</b> Two rules are compared only if their share of demand met differs by at most 0.5 points. Effects are judged against practical thresholds of 1 point of waste or 1% of profit, with bootstrap intervals and a Holm correction across the three planned tests.</li>
   </ul>
@@ -170,7 +170,7 @@
   <div class="table-scroll"><table id="byprod-table"></table></div>
 
   <h3>An invented cost for unserved demand</h3>
-  <p><span class="tag assumed">Hypothetical</span> The model already earns nothing on an unserved unit, so its margin is lost; it charges nothing more. This table adds an extra cost per unserved unit, as a multiple of each product's own margin, and shows which candidate then earns most. Adjusted profit = modelled profit − extra cost × unserved units, using unrounded run averages. The candidates are every tested shared setting and the stores' own 95% settings, so the chosen candidate can never earn less than the reference (checked by a regression test). Three quantities are kept apart: the two-way break-even between bread's 81.3% setting and the reference (AED 3.01 per loaf); the extra cost from which the reference is the highest-profit candidate (AED 6.56 per loaf); and the best possible setting, which has not been established because only tested settings are compared. An earlier version of this table left the reference out of the candidates and showed a shared 95.4% setting losing 10.1% to the reference at 5× margin; that row is corrected. The costs are invented for illustration and are not calibrated to any store.</p>
+  <p><span class="tag assumed">Hypothetical</span> The model already earns nothing on an unserved unit, so its margin is lost; it charges nothing more. This table adds an extra cost per unserved unit, as a multiple of each product's own margin, and shows which candidate then earns most. Adjusted profit = modelled profit − extra cost × unserved units, using unrounded run averages. The candidates are the 22 shared settings shown and the stores' own 95% settings, so the chosen candidate can never earn less than the reference (checked by a regression test). Three quantities are kept apart: the two-way break-even between bread's 81.3% setting and the reference (AED 3.01 per loaf); the extra cost from which the reference is the highest-profit candidate (AED 6.56 per loaf among the 22 settings shown, up to AED 15.45; AED 6.66 up to AED 15.13 when all 99 usable settings tested are compared); and the best possible setting, which has not been established because only tested settings are compared. An earlier version of this table left the reference out of the candidates and showed a shared 95.4% setting losing 10.1% to the reference at 5× margin; that row is corrected. The costs are invented for illustration and are not calibrated to any store.</p>
   <div class="table-scroll"><table id="cost-all-table"></table></div>
 
   <h2 id="ledger">Claim ledger</h2>
@@ -190,7 +190,7 @@
   <table>
     <tbody>
       <tr><th scope="row">Bread throws away about a quarter of stock at 95%</th><td>Version 1 (25% in the version 2 check)</td></tr>
-      <tr><th scope="row">Meeting a little over 80% of bread demand earned much more than 95%</th><td>Both versions, each against 95% on the same runs: v1 +46% at 81.3% met (every tested point from 81% to 87% met earned at least 39% more); v2 check +52% at 79.1% met (79% to 87%: at least 47% more)</td></tr>
+      <tr><th scope="row">Meeting a little over 80% of bread demand earned much more than 95%</th><td>Both versions, each against 95% on the same runs: v1 +46% at 81.3% met (every setting shown that met 81% to 87% earned at least 39% more); v2 check +52% at 79.1% met (79% to 87%: at least 46% more)</td></tr>
       <tr><th scope="row">Best tested bread setting</th><td>In both versions it is the lowest setting in the published sweep (v1 0.505, v2 0.50). The DEC-020 check of lower settings found no clear peak: profit is roughly flat from about 75% to 84% of demand met</td></tr>
       <tr><th scope="row">H2 and H6 inconclusive</th><td>Version 1; the version 2 check does not change either verdict</td></tr>
       <tr><th scope="row">Freshness cap reaches 59% on bread</th><td>Version 1 (69% in the version 2 check, still far from target)</td></tr>
@@ -222,7 +222,7 @@ python tools/build_fresh_data.py           # data for this site, including the c
 
   <h2 id="sources">Sources</h2>
   <ol class="small">
-    <li>Wang, Y., Gu, J., Long, L., Li, X., Shen, L., Fu, Z., Zhou, X. and Jiang, X. (2025). <i>FreshRetailNet-50K: A Stockout-Annotated Censored Demand Dataset for Latent Demand Recovery and Forecasting in Fresh Retail.</i> <a href="https://arxiv.org/abs/2505.16319">arXiv:2505.16319</a>.</li>
+    <li>Wang, Y., Gu, J., Long, L., Li, X., Shen, L., Fu, Z., Zhou, X. and Jiang, X. (2025). <i>FreshRetailNet-50K: A Stockout-Annotated Censored Demand Dataset for Latent Demand Recovery and Forecasting in Fresh Retail.</i> <a href="https://arxiv.org/abs/2505.16319v1">arXiv:2505.16319v1</a> (version 1, May 2025, the version this project used; later versions have been posted).</li>
     <li>Dingdong-Inc. <i>FreshRetailNet-50K</i> dataset, Hugging Face, CC BY 4.0, revision c374e85 pinned by this project. <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K</a>.</li>
     <li>Nahmias, S. (1982). Perishable Inventory Theory: A Review. <i>Operations Research</i> 30(4), 680–708. <a href="https://doi.org/10.1287/opre.30.4.680">doi:10.1287/opre.30.4.680</a>.</li>
     <li>UN Environment Programme (27 March 2024). World squanders over 1 billion meals a day, UN report. <a href="https://www.unep.org/index.php/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report">unep.org</a>.</li>
@@ -266,6 +266,7 @@ python tools/build_fresh_data.py           # data for this site, including the c
 <footer>
   <div class="wrap">
     <p>Before It Spoils · a research project by Akash Gajjar · <a href="https://github.com/akashgajjar07-hue/before-it-spoils">Code on GitHub</a></p>
+    <p class="small">Release rc-dec17.1 · 17 December 2026 · wording and presentation fixes to release rc-dec17; results unchanged. <a href="https://github.com/akashgajjar07-hue/before-it-spoils/releases/tag/rc-dec17.1">Release notes and earlier versions</a></p>
     <p><a href="index.html">Back to the story</a></p>
   </div>
 </footer>

@@ -51,7 +51,7 @@ addEventListener("scroll", () => $(".site-head").classList.toggle("scrolled", sc
     tag.textContent = `${r.status === "authoritative" ? "✓ " : r.status === "retired" ? "✕ " : "◇ "}${STATUS[r.status]}`; st.appendChild(tag);
     [r.version, r.experiment, r.what, r.basis].forEach((v) => (tr.insertCell().textContent = v));
   });
-  $("#rc-main").textContent = `In version 1, the lowest reliable bread setting (safety setting ${H.best.alpha}) met ${pct(H.best.fill)} of demand and earned ${aed(H.best.profit)}, against ${pct(H.ref.fill)} and ${aed(H.ref.profit)} for each store's own 95% setting on the same ${H.ref.seeds} runs: ${H.gain_pct.toFixed(0)}% more. Every tested setting that met ${pct(H.band_fills_v1[0], 0)} to ${pct(H.band_fills_v1[1], 0)} of demand earned at least ${H.band_min_gain_v1.toFixed(0)}% more. In the separate 100-run held-out test, aiming for 90% instead of 95% earned ${H.holdout90_vs_95_pct.toFixed(0)}% more (${aed(H.h90.profit)} against ${aed(H.h95.profit)}). The version 2 check gives ${H.v2_gain_pct.toFixed(0)}% at ${pct(H.v2_best.fill)} met. The 30-run sweep and the 100-run test are never mixed in one comparison.`;
+  $("#rc-main").textContent = `In version 1, the lowest reliable bread setting (safety setting ${H.best.alpha}) met ${pct(H.best.fill)} of demand and earned ${aed(H.best.profit)}, against ${pct(H.ref.fill)} and ${aed(H.ref.profit)} for each store's own 95% setting on the same ${H.ref.seeds} runs: ${H.gain_pct.toFixed(0)}% more. Every setting shown that met ${pct(H.band_fills_v1[0], 0)} to ${pct(H.band_fills_v1[1], 0)} of demand earned at least ${Math.floor(H.band_min_gain_v1)}% more. In the separate 100-run held-out test, aiming for 90% instead of 95% earned ${H.holdout90_vs_95_pct.toFixed(0)}% more (${aed(H.h90.profit)} against ${aed(H.h95.profit)}). The version 2 check gives ${H.v2_gain_pct.toFixed(0)}% at ${pct(H.v2_best.fill)} met. The 30-run sweep and the 100-run test are never mixed in one comparison.`;
 }
 
 // ---------- December checks and claim ledger ----------
@@ -109,7 +109,7 @@ addEventListener("scroll", () => $(".site-head").classList.toggle("scrolled", sc
   const SC = D.stockout_cost;
   table("#cost-all-table", ["Product", ...SC.multiples.map((m) => (m ? `${m}× margin` : "None (published)"))],
     ORDER.map((s) => [NAMES[s], ...SC.products[s].map((r) => r.best_is_reference ? `${pct(r.best_fill)} (stores' own 95% settings)` : `${pct(r.best_fill)} (shared ${r.best_alpha.toFixed(3)}${r.at_edge ? ", edge" : ""})`)]),
-    "Demand met by the highest adjusted-profit candidate at each invented extra cost per unserved unit. Candidates: every tested shared setting plus the stores' own 95% settings, calibration runs 1–30, version 1. Hypothetical.");
+    "Demand met by the highest adjusted-profit candidate at each invented extra cost per unserved unit. Candidates: the 22 shared settings shown plus the stores' own 95% settings, calibration runs 1–30, version 1. Hypothetical.");
   // claim ledger
   {
     const t = $("#ledger-table"); t.innerHTML = "";
@@ -125,4 +125,14 @@ addEventListener("scroll", () => $(".site-head").classList.toggle("scrolled", sc
       row.insertCell().textContent = r.limitation;
     });
   }
+}
+
+// Wide tables scroll sideways on small screens. Make each scroll box reachable with the keyboard (Tab, then the arrow keys)
+// and name it for screen readers after its table or the nearest heading.
+for (const box of document.querySelectorAll(".table-scroll")) {
+  const t = box.querySelector("table");
+  let name = t && t.getAttribute("aria-label");
+  if (!name) { let n = box; while (n && !name) { let p = n.previousElementSibling; while (p && !name) { const h = /^H[2-4]$/.test(p.tagName) ? p : p.querySelector && [...p.querySelectorAll("h2,h3,h4")].pop(); if (h) name = h.textContent.trim(); p = p.previousElementSibling; } n = n.parentElement; } }
+  if (!name && t && t.caption) name = t.caption.textContent.trim().split(/[.:]/)[0];
+  box.setAttribute("tabindex", "0"); box.setAttribute("role", "region"); box.setAttribute("aria-label", `${(name || "Table").replace(/\s+/g, " ").slice(0, 90)} (table, scrolls sideways)`);
 }

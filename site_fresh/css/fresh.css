@@ -32,6 +32,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+main [id], section[id] { scroll-margin-top: 76px; }
 body { margin: 0; background: var(--white); color: var(--charcoal); font: 400 17px/1.6 var(--sans); font-optical-sizing: auto; }
 img { max-width: 100%; display: block; }
 a { color: var(--forest); text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -540,7 +541,7 @@ path.draw { stroke-dasharray: 2000; stroke-dashoffset: 0; animation: draw 1s var
 .cat-legend { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .cat { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; font-size: .8rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .cat span { grid-column: 1 / -1; color: var(--muted); }
-.findings { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.findings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
 .finding .status { margin-bottom: 4px; }
 .status.supported { background: var(--forest); color: #fff; border: 1.5px solid var(--forest); }
 .status.small { background: var(--forest-soft); color: var(--forest); border: 1.5px solid var(--forest); }
@@ -641,6 +642,7 @@ path.draw { stroke-dasharray: 2000; stroke-dashoffset: 0; animation: draw 1s var
 #lcc-range { width: 100%; accent-color: var(--forest); min-height: 32px; }
 .lcc-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 18px; align-items: start; }
 .lcc-fig { margin: 0; min-width: 0; }
+#chart-lcc { max-width: 100%; height: auto; }
 .lcc-read { border-left: 3px solid var(--forest); padding: 4px 0 4px 14px; }
 .eyebrow-s { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #5B655F); margin: 0; }
 .lcc-winner { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--forest); margin: 4px 0 8px; }

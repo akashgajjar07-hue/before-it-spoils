@@ -304,6 +304,18 @@ def lcc_envelope(cands, pmax):
         p = nxt
     return segs
 
+# Cross-check on a wider comparison set: all 99 usable settings tested (0.505 to 0.995 in steps of 0.005), not only the
+# 22 shown on the charts, plus the same reference. Only tested results are compared; nothing is interpolated.
+def lcc_all_usable(s, ref, pmax):
+    cands = [{"id": f"a{a:.3f}", "kind": "shared", "alpha": a, "fill": b["sold"] / b["demand"],
+              "profit_exact": b["contribution"] / len(seeds[("cal", s, "P0", a)]), "lost_exact": b["lost"] / len(seeds[("cal", s, "P0", a)])}
+             for (_, s_, p_, a), b in cal.items() if s_ == s and p_ == "P0" and a > 0.5 + 1e-9] + [ref]
+    env = lcc_envelope(cands, pmax); rw = [g for g in env if g["winner"] == "ref95"]
+    best0 = max(cands[:-1], key=lambda c: c["profit_exact"])
+    return {"settings": len(cands) - 1, "best_alpha_no_extra_cost": best0["alpha"], "best_fill_no_extra_cost": round(best0["fill"], 6),
+            "best_profit_no_extra_cost": round(best0["profit_exact"]),
+            "reference_first_best_at": rw[0]["from"] if rw else None, "reference_best_upto": rw[0]["to"] if rw else None}
+
 LCC_MAX_MULT = 8
 lost_customer_cost = {"label": "HYPOTHETICAL: extra cost per unserved unit on top of the margin the model already does not earn. Not measured; not calibrated.",
                       "formula": "adjusted profit = modelled profit - extra cost per unserved unit x unserved units",
@@ -318,7 +330,8 @@ for s in SKUS:
     ref_wins = [g for g in env if g["winner"] == "ref95"]
     lost_customer_cost["products"][s] = {"margin": mg, "max_extra_cost": pmax, "candidates": cands, "envelope": env,
                                          "pairwise_breakeven_best0_vs_ref": pair,
-                                         "reference_first_best_at": ref_wins[0]["from"] if ref_wins else None}
+                                         "reference_first_best_at": ref_wins[0]["from"] if ref_wins else None,
+                                         "all_usable": lcc_all_usable(s, ref, pmax)}
 
 MULTS = [0, 1, 2, 5]
 stockout_cost = {"label": "HYPOTHETICAL sensitivity: extra cost per unserved unit, as a multiple of the product's own margin. Not measured; not calibrated.",

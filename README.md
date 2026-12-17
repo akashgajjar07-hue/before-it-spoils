@@ -46,12 +46,14 @@ Interrupted runs resume automatically (completed tasks are checkpointed in `outp
 | Run manifest | `outputs/research/run_manifest.json` |
 | Website (December 2026) | `site_fresh/` → published to GitHub Pages by `.github/workflows/pages.yml` when `main` changes (the earlier `site/` is kept for reference) |
 
-## December 2026 revision (release rc-dec17)
+## December 2026 revision (release rc-dec17.1)
+Release rc-dec17.1 (17 December 2026) corrects wording and presentation in release rc-dec17. No model, data or result changed.
 - Diagnostic checks and the reconciled bread figures: `research/RESEARCH_V2_NOTES.md`.
-- Rebuild the website's data from the saved results: `PYTHONPATH=src python tools/build_fresh_data.py` (writes `site_fresh/data/fresh.json`; it should be byte-identical to the committed file).
+- Get the code: `git clone https://github.com/akashgajjar07-hue/before-it-spoils.git && cd before-it-spoils`, then `./bis setup` (creates `.venv` with the pinned packages).
+- Rebuild the website's data from the saved results: `PYTHONPATH=src .venv/bin/python tools/build_fresh_data.py` (writes `site_fresh/data/fresh.json`; it should be byte-identical to the committed file). The file includes an `all_usable` cross-check for each product, which compares the stores' own 95% settings with all 99 usable settings tested rather than the 22 shown on the site.
 - View the site locally: `cd site_fresh && python3 -m http.server 8000`, then open http://localhost:8000.
-- Run the tests: `PYTHONPATH=src python -m pytest -q`.
-- Rollback points: tags `rc-dec16-master` (previous release candidate) and `v1-nov27` (original site).
+- Run the tests: `PYTHONPATH=src .venv/bin/python -m pytest -q`.
+- Rollback points: tags `rc-dec17` (the release this one corrects), `rc-dec16-master` (earlier release candidate) and `v1-nov27` (original site).
 - Credits and AI assistance are stated on the site's Evidence Room page (`site_fresh/evidence.html#credits`): the research direction and decisions are Akash Gajjar's; Claude (Anthropic) carried out the December revision, its website and its SVG illustrations; ChatGPT was used for planning and review.
 
 ## Runtime estimate (not measured on a Mac)

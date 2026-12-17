@@ -244,7 +244,7 @@ function filmstrip() {
   const lead = ORDER.map((s) => [s, Object.keys(D.skus[s].lead_time_days).map(Number)]);
   const next = lead.filter(([, k]) => k.length === 1 && k[0] === 1).map(([s]) => NAMES[s].toLowerCase());
   const mixed = lead.filter(([, k]) => k.length > 1).map(([s]) => NAMES[s].toLowerCase());
-  $("#film-delivery").textContent = `${next.join(" and ")[0].toUpperCase()}${next.join(" and ").slice(1)} arrive the next morning. ${mixed.join(", ").replace(/, ([^,]*)$/, " and $1")} usually do too, but some deliveries take two days. Yoghurt is planned two days ahead.`;
+  $("#film-delivery").textContent = `${next.join(" and ")[0].toUpperCase()}${next.join(" and ").slice(1)} arrive the next morning. ${((t) => t[0].toUpperCase() + t.slice(1))(mixed.join(", ").replace(/, ([^,]*)$/, " and $1"))} usually do too, but some deliveries take two days. Yoghurt is planned two days ahead.`;
   const items = $$("#filmstrip li");
   if (reduced) { items.forEach((li) => li.classList.add("in")); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { items.forEach((li, i) => setTimeout(() => li.classList.add("in"), i * 260)); io.disconnect(); } }), { threshold: .25 });
@@ -481,8 +481,8 @@ function sweetSpot() {
   const slider = $("#sweet-slider");
   slider.addEventListener("input", () => { st.idx = +slider.value; draw(false); });
   const lg = $("#sweet-legend");
-  legendItem(lg, "circle", "Tested setting · 30-run sweep", { fill: "#fff", stroke: C.forest, line: true });
-  legendItem(lg, "star", "Highest tested profit", { fill: C.amber, stroke: C.charcoal, r: 6 });
+  legendItem(lg, "circle", "Setting shown · 30-run sweep", { fill: "#fff", stroke: C.forest, line: true });
+  legendItem(lg, "star", "Highest profit shown", { fill: C.amber, stroke: C.charcoal, r: 6 });
   legendItem(lg, "square", "Held-out test · separate 100 runs", { fill: "#fff", stroke: C.charcoal });
   legendItem(lg, "circle", "Your selection", { fill: C.amber, stroke: C.forest, r: 5.5 });
 
@@ -513,7 +513,7 @@ function sweetSpot() {
       const b = bestPoint(pts), bx = x(b.fill), by = y(b.profit);
       marker(g, "star", bx, by, 9, { fill: C.amber, stroke: C.charcoal, "stroke-width": 1.5 });
       const right = bx < W * .6;
-      el("text", { x: bx + (right ? 14 : -14), y: by - 10, "text-anchor": right ? "start" : "end", class: "lbl halo", text: b === pts[0] ? "Highest tested profit · lowest setting" : "Highest tested profit" }, svg);
+      el("text", { x: bx + (right ? 14 : -14), y: by - 10, "text-anchor": right ? "start" : "end", class: "lbl halo", text: b === pts[0] ? "Highest profit shown · lowest setting" : "Highest profit shown" }, svg);
     }
     hs.forEach((h) => marker(g, "square", x(h.fill), y(h[key]), 5, { fill: "#fff", stroke: C.charcoal, "stroke-width": 2 }));
     const h95 = hs.find((h) => h.target === .95);
@@ -572,14 +572,14 @@ function sweetSpot() {
     $("#slider-value").textContent = `${pct(p.fill)} of demand met`;
     chart("#chart-profit", "#tip-profit", "profit", {
       height: (s) => (s ? 230 : 270), stroke: C.forest, shape: "circle", labelHoldout: true, yFmt: (t) => (Math.abs(t) >= 1000 ? `${(t / 1000).toFixed(t % 1000 ? 1 : 0)}k` : `${t}`),
-      desc: (pts) => `${nm}, ${POLICY[st.pol]}: profit at ${pts.length} tested settings, from ${pct(pts[0].fill)} to ${pct(pts.at(-1).fill)} of demand met. Highest tested profit ${aed(b.profit)} at ${pct(b.fill)} met.`,
+      desc: (pts) => `${nm}, ${POLICY[st.pol]}: profit at the ${pts.length} settings shown, from ${pct(pts[0].fill)} to ${pct(pts.at(-1).fill)} of demand met. Highest profit shown ${aed(b.profit)} at ${pct(b.fill)} met.`,
     });
     chart("#chart-waste", "#tip-waste", "waste", {
       height: (s) => (s ? 160 : 180), stroke: C.clay, shape: "triangle", labelHoldout: false, yFmt: (t) => pct(t, t < .1 && t > 0 ? 1 : 0),
       desc: (pts) => `${nm}: share of stock thrown away goes from ${pct(pts[0].waste)} to ${pct(pts.at(-1).waste)} as more demand is met.`,
     });
     $("#ro-title").textContent = `${nm} · ${POLICY[st.pol]}`;
-    $("#ro-sub").textContent = `Tested setting ${st.idx + 1} of ${pts.length} · safety setting ${p.alpha.toFixed(3)}`;
+    $("#ro-sub").textContent = `Setting ${st.idx + 1} of ${pts.length} shown · safety setting ${p.alpha.toFixed(3)}`;
     tiles(p); compare(p, pts);
     $("#ro-verdict").innerHTML = verdict(pts, hs, b);
     if (rebuildTable) table(pts);
@@ -590,7 +590,7 @@ function sweetSpot() {
     if (D.unattainable.some((u) => u.sku === st.sku && u.policy === st.pol)) return `<b>This rule cannot reach the targets on ${nm.toLowerCase()}.</b> At its most generous tested setting it met about ${pct(pts.at(-1).fill, 0)} of demand, which is why the planned comparison was inconclusive.`;
     if (b === pts[0]) return `<b>For ${nm.toLowerCase()}, profit was highest at the lowest setting tested (${pct(b.fill, 0)} of demand met).</b> That is the edge of the test, not a proven best target, and it ignores what unserved demand costs a store.${st.sku === "daily_bread" && st.pol === "P0" ? " A December check of lower settings found profit roughly flat below this point, with no clear peak." : ""}`;
     if (b.fill >= .97) return `<b>For ${nm.toLowerCase()}, profit keeps rising as more demand is met.</b> With several days of life, little is thrown away, so a high target pays inside this model.`;
-    return `<b>For ${nm.toLowerCase()}, profit is close to flat around a 95% target.</b> The highest tested profit is at ${pct(b.fill, 0)} of demand met.`;
+    return `<b>For ${nm.toLowerCase()}, profit is close to flat around a 95% target.</b> The highest profit shown is at ${pct(b.fill, 0)} of demand met.`;
   }
   function table(pts) {
     const t = $("#sweet-table"); clear(t);
@@ -598,7 +598,7 @@ function sweetSpot() {
     ["Demand met", "Thrown away", `Thrown away (${UNITS[st.sku][1]})`, `Unserved (${UNITS[st.sku][1]})`, "Profit (AED)", "Safety setting"].forEach((h) => el("th", { scope: "col", text: h }, hd));
     const tb = el("tbody", {}, t);
     pts.forEach((p) => { const tr = el("tr", {}, tb); [pct(p.fill), pct(p.waste), int(p.wasted_units), int(p.lost_units), int(p.profit), p.alpha.toFixed(3)].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr)); });
-    t.prepend(el("caption", { class: "sr", text: `${NAMES[st.sku]}, ${POLICY[st.pol]}: every tested setting, version 1 model, 3 stores, calibration runs 1–30` }));
+    t.prepend(el("caption", { class: "sr", text: `${NAMES[st.sku]}, ${POLICY[st.pol]}: every setting shown, version 1 model, 3 stores, calibration runs 1–30` }));
   }
   draw();
   return { draw, select };
@@ -613,7 +613,7 @@ function sixProducts() {
   [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
   const x0 = .75, x1 = 1, x = scale(x0, x1, m.l, W - m.r);
   axes(svg, x, () => 0, W, H, m, () => "", (t) => pct(t, 0), [.75, .8, .85, .9, .95, 1], []);
-  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Demand met at the best tested setting" : "Share of demand met at the highest-profit tested setting" }, svg);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Demand met at the best setting shown" : "Share of demand met at the highest-profit setting shown" }, svg);
   el("line", { x1: x(.95), x2: x(.95), y1: m.t - 14, y2: H - m.b, stroke: C.charcoal, "stroke-dasharray": "5 4", "stroke-width": 1.5 }, svg);
   el("text", { x: x(.95), y: m.t - 18, "text-anchor": "middle", class: "lbl halo", text: "95% target" }, svg);
   const lg = $("#six-legend"); clear(lg);
@@ -629,7 +629,7 @@ function sixProducts() {
     if (small) el("text", { x: Math.min(px, W - m.r - 2), y: cy - 11, "text-anchor": px > W - m.r - 30 ? "end" : "middle", class: "lbl halo", text: pct(p.best.fill) }, svg);
     else el("text", { x: left ? px - 12 : px + 12, y: cy - 10, "text-anchor": left ? "end" : (px > W - m.r - 120 ? "end" : "start"), class: "lbl halo", text: lab }, svg);
   });
-  $("#chart-six-desc").textContent = `For each product, the share of demand met at its highest-profit tested setting: ${ORDER.map((s) => `${NAMES[s].split(",")[0]} ${pct(P[s].best.fill)} (${P[s].best_position})`).join("; ")}. Dashed line at the 95% target.`;
+  $("#chart-six-desc").textContent = `For each product, the share of demand met at its highest-profit setting shown: ${ORDER.map((s) => `${NAMES[s].split(",")[0]} ${pct(P[s].best.fill)} (${P[s].best_position})`).join("; ")}. Dashed line at the 95% target.`;
   const t = $("#six-table"); clear(t);
   const hd = el("tr", {}, el("thead", {}, t));
   ["Product", "Margin (AED)", "Life on arrival", "Average lead time", "Demand swing (CV)", "Demand met at 95% target (held-out)", "Thrown away at 95%", "Best shared setting: demand met", "Thrown away there", "Unserved there (per run)", "Profit there (AED per run)", "Position", "Profit vs each store's 95% setting, same 30 runs"].forEach((h) => el("th", { scope: "col", text: h }, hd));
@@ -640,10 +640,11 @@ function sixProducts() {
       `${signed(p.gain_vs_ref95_pct, 1)} (AED ${int(g.mean)}, 95% interval ${int(g.lo95)} to ${int(g.hi95)})${p.gain_is_clear ? "" : ", not distinguishable: the 95% settings earn about the same"}`]
       .forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
   });
-  { const capText = "Simulated, version 1. Best shared setting: highest average profit among the tested settings when one setting is used in all 3 stores, calibration runs 1–30. Demand swing is the coefficient of variation of daily demand in the model. Low modelled waste is not real-world waste: the model has no damage, early spoilage or markdowns. Compared with each store's own 95% setting on the same runs (paired). Products are not added together: prices, units and volumes differ."; el("caption", { class: "sr", text: capText }, t); let note = $("#six-note"); if (!note) { note = el("p", { id: "six-note", class: "small muted", style: "margin:8px 0 0" }); t.closest(".table-scroll").after(note); } note.textContent = capText; }
+  { const capText = "Simulated, version 1. Best shared setting: highest average profit among the 22 settings shown when one setting is used in all 3 stores, calibration runs 1–30. Demand swing is the coefficient of variation of daily demand in the model. Low modelled waste is not real-world waste: the model has no damage, early spoilage or markdowns. Compared with each store's own 95% setting on the same runs (paired). Products are not added together: prices, units and volumes differ."; el("caption", { class: "sr", text: capText }, t); let note = $("#six-note"); if (!note) { note = el("p", { id: "six-note", class: "small muted", style: "margin:8px 0 0" }); t.closest(".table-scroll").after(note); } note.textContent = capText; }
 }
 
 // ---------- E2. lost-customer cost: interactive, hypothetical (signature feature) ----------
+const C0 = (P) => P.candidates.find((c) => c.id === "ref95");
 // Candidates are the tested settings on the calibration curve plus the stores' own 95% reference (same 30 runs).
 // Adjusted profit = profit - extra cost x unserved units: straight lines in the extra cost, so moving the slider
 // re-scores tested results only. Nothing between tested settings is estimated.
@@ -676,9 +677,14 @@ function lccSetup() {
   }
   if (P.reference_first_best_at !== null && P.reference_first_best_at > 0) {
     const seg = P.envelope.find((e) => e.winner === "ref95"), upto = seg && seg.to < P.max_extra_cost - 1e-6 ? ` up to AED ${seg.to.toFixed(2)}; above that, a higher shared setting earns more` : "";
-    marks.push(`From AED ${P.reference_first_best_at.toFixed(2)} the stores' own 95% settings are the highest-profit candidate${upto}.`);
+    marks.push(`Among the ${P.candidates.length - 1} settings shown, from AED ${P.reference_first_best_at.toFixed(2)} the stores' own 95% settings are the highest-profit candidate${upto}.`);
   }
-  else if (P.reference_first_best_at === 0) marks.push("With no extra cost, the stores' own 95% settings already earn most, by a margin inside the run-to-run uncertainty.");
+  else if (P.reference_first_best_at === 0) marks.push(`Among the ${P.candidates.length - 1} settings shown, with no extra cost the stores' own 95% settings already earn most, by a margin inside the run-to-run uncertainty.`);
+  const A = P.all_usable;
+  if (A && A.reference_first_best_at !== P.reference_first_best_at) {
+    if (A.reference_first_best_at > 0) marks.push(`Compared with all ${A.settings} usable settings tested, the range is AED ${A.reference_first_best_at.toFixed(2)} to AED ${A.reference_best_upto.toFixed(2)}.`);
+    else if (A.reference_first_best_at === null) marks.push(`Compared with all ${A.settings} usable settings tested, setting ${A.best_alpha_no_extra_cost.toFixed(3)} earns AED ${Math.round(A.best_profit_no_extra_cost - C0(P).profit_exact)} more than the 95% settings with no extra cost, so they are never the single highest.`);
+  }
   $("#lcc-marks").textContent = marks.join(" ") + ` Margin per ${u[0]}: AED ${P.margin.toFixed(2)}.`;
   // winner table
   const t = $("#lcc-table"); clear(t);
@@ -689,7 +695,7 @@ function lccSetup() {
     const c = C[g.winner], tr = el("tr", {}, tb);
     [`${g.from.toFixed(2)} to ${g.to.toFixed(2)}`, candName(c), pct(c.fill), pct(c.waste), int(c.lost_units)].forEach((v, j) => el(j ? "td" : "th", j ? { text: v } : { text: v, scope: "row" }, tr));
   });
-  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: `${NAMES[LCC.sku]}: ${P.candidates.length - 1} tested shared settings plus the stores' own 95% settings, calibration runs 1–30. Each row holds until the next tested setting overtakes it; the boundaries are where two tested results earn the same.` }, t);
+  el("caption", { class: "small muted", style: "caption-side:bottom;text-align:left;padding-top:6px", text: `${NAMES[LCC.sku]}: ${P.candidates.length - 1} shared settings shown plus the stores' own 95% settings, calibration runs 1–30. Each row holds until the next tested setting overtakes it; the boundaries are where two tested results earn the same.` }, t);
   LCC.shown = null; lccRender(true);
 }
 function lccRender(instant) {
@@ -709,7 +715,7 @@ function lccRender(instant) {
   row("Against the reference", w === ref ? "This is the reference" : `${diff >= 0 ? "+" : "−"}AED ${int(Math.abs(diff))}${rp > 0 ? ` (${signed(diff / rp * 100, 1)})` : ""}`);
   let say;
   const lead = p ? "At this extra cost" : "With no extra cost";
-  if (w === ref) say = `${lead} no tested shared setting beats the stores' own 95% settings for ${NAMES[LCC.sku].toLowerCase()}.`;
+  if (w === ref) say = `${lead} no shared setting shown beats the stores' own 95% settings for ${NAMES[LCC.sku].toLowerCase()}.`;
   else if (w.fill < ref.fill - .002) say = `${p ? "Even with this extra cost" : "With no extra cost"}, serving fewer customers than the 95% settings earns more in the model: the ${u[1]} saved from the bin outweigh the shoppers turned away.`;
   else say = `${lead} it pays to serve more customers than the 95% settings: the shoppers kept are worth more than the extra ${u[1]} thrown away.`;
   if (w.kind === "shared" && (Math.abs(w.alpha - 0.505) < 1e-9 || Math.abs(w.alpha - 0.995) < 1e-9)) say += " This is the edge of the tested range, so a setting beyond it might do better.";
@@ -717,7 +723,7 @@ function lccRender(instant) {
   lccChart(P, p, w, ref, instant);
 }
 function lccChart(P, p, w, ref, instant) {
-  const svg = $("#chart-lcc"), host = svg.parentElement, W = Math.max(300, host.clientWidth), small = W < 520, H = small ? 270 : 320;
+  const svg = $("#chart-lcc"), host = svg.parentElement, W = Math.max(260, host.clientWidth), small = W < 520, H = small ? 270 : 320;
   const m = { l: small ? 58 : 70, r: 24, t: 40, b: 54 }, C = P.candidates;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
   const xs = C.map((c) => c.fill), lo = Math.floor(Math.min(...xs) * 50) / 50, hi = 1;
@@ -728,7 +734,7 @@ function lccChart(P, p, w, ref, instant) {
   if (LCC.shown !== sig) {
     [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
     axes(svg, x, y, W, H, m, (v) => (Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(0)}k` : v.toFixed(0)), (t) => pct(t, 0), niceTicks(lo, hi, small ? 4 : 6), niceTicks(ylo - pad, yhi + pad, 5));
-    el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Share of demand met" : "Share of demand met (tested settings)" }, svg);
+    el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Share of demand met" : "Share of demand met (settings shown)" }, svg);
     el("text", { x: 12, y: 16, class: "ax-title", text: "Adjusted profit, AED per run" }, svg);
     el("line", { x1: x(.95), x2: x(.95), y1: m.t, y2: H - m.b, stroke: C_.charcoal, "stroke-dasharray": "5 4", "stroke-width": 1.2 }, svg);
     el("path", { id: "lcc-path", fill: "none", stroke: C_.forest, "stroke-width": 1.6, "stroke-opacity": .45 }, svg);
@@ -741,7 +747,7 @@ function lccChart(P, p, w, ref, instant) {
     el("text", { id: "lcc-wlab", class: "lbl halo", "font-weight": 700 }, svg);
     el("text", { id: "lcc-rlab", class: "lbl halo" }, svg);
     const lg = $("#lcc-legend"); clear(lg);
-    legendItem(lg, "circle", "Tested shared setting", { fill: "#fff", stroke: C_.forest });
+    legendItem(lg, "circle", "Shared setting shown", { fill: "#fff", stroke: C_.forest });
     legendItem(lg, "square", "Stores' own 95% settings (reference)", { fill: C_.amber, stroke: C_.charcoal, r: 5 });
     legendItem(lg, "circle", "Highest adjusted profit", { fill: "none", stroke: C_.clay, r: 6 });
     legendItem(lg, null, "95% of demand met", { line: true, stroke: C_.charcoal, dash: "5 4" });
@@ -785,7 +791,7 @@ function lccChart(P, p, w, ref, instant) {
   };
   dur ? (LCC.raf = requestAnimationFrame(() => draw(0))) : draw(1);
   LCC.from = target;
-  $("#chart-lcc-desc").textContent = `${NAMES[LCC.sku]}: adjusted profit of every tested setting against the share of demand met, with an extra cost of AED ${p.toFixed(2)} per unserved unit. Highest: ${candName(w)}, ${pct(w.fill)} of demand met, ${aed(lccAdj(w, p))} per run. Reference: ${pct(ref.fill)} met, ${aed(lccAdj(ref, p))}.`;
+  $("#chart-lcc-desc").textContent = `${NAMES[LCC.sku]}: adjusted profit of every setting shown against the share of demand met, with an extra cost of AED ${p.toFixed(2)} per unserved unit. Highest: ${candName(w)}, ${pct(w.fill)} of demand met, ${aed(lccAdj(w, p))} per run. Reference: ${pct(ref.fill)} met, ${aed(lccAdj(ref, p))}.`;
 }
 
 // ---------- E. bread ----------
@@ -799,6 +805,7 @@ function breadSection() {
     $("#br-bread-waste").textContent = pct(h.waste, 1);
     $("#br-other-waste").textContent = pct(Math.max(...ORDER.filter((s) => s !== "daily_bread").map((s) => D.products[s].holdout95.waste)), 1);
     $("#br-ref-first").textContent = `AED ${D.lost_customer_cost.products.daily_bread.reference_first_best_at.toFixed(2)}`;
+    $("#br-ref-first-all").textContent = `AED ${D.lost_customer_cost.products.daily_bread.all_usable.reference_first_best_at.toFixed(2)}`;
   }
   const others = ORDER.filter((s) => s !== "daily_bread").map((s) => D.holdout[s].P0["0.95"].waste);
   $("#bf-waste-p").textContent = `${int(h.wasted_units)} of ${int(h.supplied_units)} loaves received in an average run of the 100-run held-out test (3 stores, 91 days), with ${pct(h.fill)} of demand met. The other five products threw away between ${pct(Math.min(...others), 0)} and ${pct(Math.max(...others), 1)} at the same target.`;
@@ -808,7 +815,7 @@ function breadSection() {
   const z = normInv(cr), mu = P.mean_daily_units, sd = mu * P.cv, Q = mu + z * sd, short = sd * (normPdf(z) - z * (1 - normCdf(z))), fillTxt = 1 - short / mu;
   $("#bf-cr").textContent = cr.toFixed(2);
   $("#bf-cr-p").textContent = `AED ${cu.toFixed(2)} gained per loaf sold, AED ${co.toFixed(2)} lost per loaf left: ${cu.toFixed(0)} ÷ ${(cu + co).toFixed(2)} = ${cr.toFixed(2)}. In the one-day textbook model this is the chance of covering all of a day's demand, not the share of demand met. With average bread demand of ${mu} loaves and typical swings, covering every loaf on ${pct(cr, 0)} of days still meets roughly ${pct(fillTxt, 0)} of demand (a simplified textbook calculation, not a simulation result). It is not advice to meet 38% of demand.`;
-  $("#why-can").textContent = `Inside this model, meeting less bread demand than 95% earned clearly more. In the held-out test, aiming for 90% earned ${hl.holdout90_vs_95_pct.toFixed(1)}% more than aiming for 95%. On the tuning runs, meeting a little over 80% earned ${hl.gain_pct.toFixed(0)}% more in version 1 and ${hl.v2_gain_pct.toFixed(0)}% more in the version 2 check, each against 95% on the same runs. Every version 1 setting that met 81–87% of demand earned at least ${hl.band_min_gain_v1.toFixed(0)}% more.`;
+  $("#why-can").textContent = `Inside this model, meeting less bread demand than 95% earned clearly more. In the held-out test, aiming for 90% earned ${hl.holdout90_vs_95_pct.toFixed(1)}% more than aiming for 95%. On the tuning runs, meeting a little over 80% earned ${hl.gain_pct.toFixed(0)}% more in version 1 and ${hl.v2_gain_pct.toFixed(0)}% more in the version 2 check, each against 95% on the same runs. Every version 1 setting shown that met 81–87% of demand earned at least ${Math.floor(hl.band_min_gain_v1)}% more.`;
   lostCustomerCost();
   // marginal loaf bar fill
   const mf = $(".mg-fill"); if (mf) mf.style.setProperty("--to", "62%");
@@ -820,7 +827,7 @@ function breadSection() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
   [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
   const all = [...v1, ...v2], f = (r) => r.fill, pr = (r) => r.p;
-  const x0 = Math.min(...all.map(f)) - .015, x1 = Math.min(1, Math.max(...all.map(f)) + .01), y0 = Math.min(...all.map(pr)) * .8, y1 = Math.max(...all.map(pr)) * 1.1;
+  const x0 = Math.min(...all.map(f)) - .015, x1 = Math.min(1, Math.max(...all.map(f)) + .01), lo = Math.min(...all.map(pr)), y1 = Math.max(...all.map(pr)) * 1.1, y0 = lo - (y1 - lo) * .06; // room below the lowest point (a loss at setting 0.995) so it is not drawn on the axis labels
   const x = scale(x0, x1, m.l, W - m.r), y = scale(y0, y1, H - m.b, m.t);
   axes(svg, x, y, W, H, m, (t) => (t ? `${(t / 1000).toFixed(0)}k` : "0"), (t) => pct(t, 0), niceTicks(x0, x1, small ? 4 : 6).filter((t) => t >= x0 && t <= x1), niceTicks(y0, y1, 5));
   el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: "Share of bread demand met" }, svg);
@@ -834,7 +841,7 @@ function breadSection() {
   });
   // 95% reference line and edge-of-test annotations
   el("line", { x1: x(.95), x2: x(.95), y1: m.t - 10, y2: H - m.b, stroke: C.muted, "stroke-dasharray": "2 4" }, svg);
-  el("text", { x: x(.95) - 4, y: m.t - 14, "text-anchor": "end", class: "lbl halo", text: "95%" }, svg);
+  el("text", { x: x(.95) + 4, y: H - m.b - 8, class: "lbl halo", text: "95% of demand met" }, svg); // low on the right of the line, clear of the chart note across the top and of the curve
   const e1 = v1[0], e2 = v2.reduce((a, b) => (b.fill < a.fill ? b : a));
   [[e1, "V1 lowest tested · safety 0.505", 30], [e2, "V2 lowest tested · safety 0.50", 52]].forEach(([r, t, dy]) => {
     const px = x(f(r)), py = y(pr(r));
@@ -954,3 +961,16 @@ breadSection();
 findings();
 let rt, lastW = innerWidth;
 addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) < 2) return; lastW = innerWidth; heroCtl.chart(); sweet.draw(); sixProducts(); breadSection(); }, 140); });
+// A direct link (index.html#sweet) is followed before the charts and tables above it are built, so the page lands too high.
+// Once everything is drawn, go to the linked section again.
+if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) requestAnimationFrame(() => t.scrollIntoView({ behavior: "auto", block: "start" })); }
+
+// Wide tables scroll sideways on small screens. Make each scroll box reachable with the keyboard (Tab, then the arrow keys)
+// and name it for screen readers after its table or the nearest heading.
+for (const box of document.querySelectorAll(".table-scroll")) {
+  const t = box.querySelector("table");
+  let name = t && t.getAttribute("aria-label");
+  if (!name) { let n = box; while (n && !name) { let p = n.previousElementSibling; while (p && !name) { const h = /^H[2-4]$/.test(p.tagName) ? p : p.querySelector && [...p.querySelectorAll("h2,h3,h4")].pop(); if (h) name = h.textContent.trim(); p = p.previousElementSibling; } n = n.parentElement; } }
+  if (!name && t && t.caption) name = t.caption.textContent.trim().split(/[.:]/)[0];
+  box.setAttribute("tabindex", "0"); box.setAttribute("role", "region"); box.setAttribute("aria-label", `${(name || "Table").replace(/\s+/g, " ").slice(0, 90)} (table, scrolls sideways)`);
+}
