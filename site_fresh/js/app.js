@@ -52,7 +52,7 @@ function legendItem(parent, shape, label, style) {
   const s = el("span", {}, parent);
   const svg = el("svg", { width: 26, height: 14, viewBox: "0 0 26 14", "aria-hidden": "true" }, s);
   if (style.line) el("line", { x1: 1, y1: 7, x2: 25, y2: 7, stroke: style.stroke, "stroke-width": 2, "stroke-dasharray": style.dash || "" }, svg);
-  marker(svg, shape, 13, 7, style.r || 4.5, { fill: style.fill, stroke: style.stroke, "stroke-width": 2 });
+  if (shape) marker(svg, shape, 13, 7, style.r || 4.5, { fill: style.fill, stroke: style.stroke, "stroke-width": 2 });
   s.append(label);
 }
 const C = { forest: "#204B3D", clay: "#B85D45", clayText: "#9C4A34", amber: "#D99A45", amberText: "#8C5A12", charcoal: "#25312B", muted: "#5B655F", grid: "#E7E4DB", line: "#D9D6CC" };
@@ -103,6 +103,8 @@ function chrome() {
   $$("#nav a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); tog.setAttribute("aria-expanded", "false"); }));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); tog.setAttribute("aria-expanded", "false"); tog.focus(); } });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  addEventListener("beforeprint", () => { document.documentElement.classList.add("printing"); $$(".fade, .reveal, #filmstrip li, .product-grid").forEach((n) => n.classList.add("in")); });
+  addEventListener("afterprint", () => document.documentElement.classList.remove("printing"));
   $$(".fade, .reveal").forEach((n) => (reduced ? n.classList.add("in") : io.observe(n)));
   const links = $$("#nav a[href^='#']"), secs = links.map((a) => $(a.getAttribute("href")));
   const so = new IntersectionObserver((es) => es.forEach((e) => {
@@ -716,7 +718,7 @@ function lccRender(instant) {
 }
 function lccChart(P, p, w, ref, instant) {
   const svg = $("#chart-lcc"), host = svg.parentElement, W = Math.max(300, host.clientWidth), small = W < 520, H = small ? 270 : 320;
-  const m = { l: small ? 58 : 70, r: 24, t: 22, b: 44 }, C = P.candidates;
+  const m = { l: small ? 58 : 70, r: 24, t: 40, b: 54 }, C = P.candidates;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
   const xs = C.map((c) => c.fill), lo = Math.floor(Math.min(...xs) * 50) / 50, hi = 1;
   const ys0 = C.flatMap((c) => [lccAdj(c, 0), lccAdj(c, P.max_extra_cost)]);
@@ -727,9 +729,8 @@ function lccChart(P, p, w, ref, instant) {
     [...svg.children].forEach((c) => c.tagName !== "desc" && c.remove());
     axes(svg, x, y, W, H, m, (v) => (Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(0)}k` : v.toFixed(0)), (t) => pct(t, 0), niceTicks(lo, hi, small ? 4 : 6), niceTicks(ylo - pad, yhi + pad, 5));
     el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "ax-title", text: small ? "Share of demand met" : "Share of demand met (tested settings)" }, svg);
-    el("text", { x: 12, y: m.t - 8, class: "ax-title", text: "Adjusted profit, AED per run" }, svg);
+    el("text", { x: 12, y: 16, class: "ax-title", text: "Adjusted profit, AED per run" }, svg);
     el("line", { x1: x(.95), x2: x(.95), y1: m.t, y2: H - m.b, stroke: C_.charcoal, "stroke-dasharray": "5 4", "stroke-width": 1.2 }, svg);
-    el("text", { x: x(.95) - 4, y: H - m.b - 6, "text-anchor": "end", class: "lbl halo", text: "95%" }, svg);
     el("path", { id: "lcc-path", fill: "none", stroke: C_.forest, "stroke-width": 1.6, "stroke-opacity": .45 }, svg);
     const g = el("g", { id: "lcc-pts" }, svg);
     C.forEach((c) => {
@@ -743,6 +744,7 @@ function lccChart(P, p, w, ref, instant) {
     legendItem(lg, "circle", "Tested shared setting", { fill: "#fff", stroke: C_.forest });
     legendItem(lg, "square", "Stores' own 95% settings (reference)", { fill: C_.amber, stroke: C_.charcoal, r: 5 });
     legendItem(lg, "circle", "Highest adjusted profit", { fill: "none", stroke: C_.clay, r: 6 });
+    legendItem(lg, null, "95% of demand met", { line: true, stroke: C_.charcoal, dash: "5 4" });
     LCC.shown = sig; LCC.from = null;
   }
   const target = Object.fromEntries(C.map((c) => [c.id, lccAdj(c, p)]));
@@ -758,12 +760,27 @@ function lccChart(P, p, w, ref, instant) {
     $("#lcc-path").setAttribute("d", sh.map((c, i) => `${i ? "L" : "M"}${x(c.fill).toFixed(1)},${y(cur[c.id]).toFixed(1)}`).join(""));
     const wx = x(w.fill), wy = y(cur[w.id]);
     const ring = $("#lcc-ring"); ring.setAttribute("cx", wx); ring.setAttribute("cy", wy);
+    // Label placement: try a few spots around each marked point and keep the first one that stays inside the plot
+    // and clears every point, the other label and the axis title.
+    const pts = C.map((c) => ({ id: c.id, x: x(c.fill), y: y(cur[c.id]) }));
+    const hit = (a, b) => !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
+    // The ring marks the highest adjusted profit; a text label sits beside it only where it fits cleanly inside
+    // the plot without touching a point or the axis text. Otherwise the legend and the panel on the right name it.
+    const fits = (node) => {
+      const b = node.getBBox(), bb = { x: b.x - 2, y: b.y - 1, width: b.width + 4, height: b.height + 2 };
+      const inside = bb.x >= m.l + 4 && bb.x + bb.width <= W - 4 && bb.y >= m.t - 6 && bb.y + bb.height <= H - m.b - 4;
+      return inside && pts.every((q) => q.id === w.id || !hit(bb, { x: q.x - 7, y: q.y - 7, width: 14, height: 14 }));
+    };
     const wl = $("#lcc-wlab"), right = wx < (m.l + W - m.r) / 2;
-    wl.setAttribute("x", right ? wx + 15 : wx - 15); wl.setAttribute("y", wy - 14); wl.setAttribute("text-anchor", right ? "start" : "end");
     wl.textContent = `Highest: ${pct(w.fill)} met`;
-    const rl = $("#lcc-rlab"), rx = x(ref.fill), ry = y(cur.ref95);
-    rl.setAttribute("x", rx - 10); rl.setAttribute("y", ry + 22); rl.setAttribute("text-anchor", "end");
-    rl.textContent = w === ref ? "" : "Stores' 95%";
+    const side = right ? [15, -15] : [-15, 15];
+    const spot = [-16, 28].flatMap((dy) => side.map((dx) => [dx, dy])).find(([dx, dy]) => {
+      wl.setAttribute("x", wx + dx); wl.setAttribute("y", wy + dy); wl.setAttribute("text-anchor", dx > 0 ? "start" : "end");
+      return fits(wl);
+    });
+    wl.setAttribute("visibility", spot ? "visible" : "hidden");
+    // The stores' 95% reference is named by its square marker in the legend, so the dense right edge stays readable.
+    $("#lcc-rlab").textContent = "";
     if (k < 1) LCC.raf = requestAnimationFrame((ts) => draw(Math.min(1, (ts - t0) / dur)));
   };
   dur ? (LCC.raf = requestAnimationFrame(() => draw(0))) : draw(1);

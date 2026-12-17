@@ -44,7 +44,15 @@ Interrupted runs resume automatically (completed tasks are checkpointed in `outp
 | SQL results | `reports/sql/research/*.csv` (queries in `sql/`) |
 | Decision Gap findings | `outputs/research/decision_gap/` |
 | Run manifest | `outputs/research/run_manifest.json` |
-| Website | `site/` → deploy by committing `site/` and pushing to `main` (GitHub Actions workflow included) |
+| Website (December 2026) | `site_fresh/` → published to GitHub Pages by `.github/workflows/pages.yml` when `main` changes (the earlier `site/` is kept for reference) |
+
+## December 2026 revision (release rc-dec17)
+- Diagnostic checks and the reconciled bread figures: `research/RESEARCH_V2_NOTES.md`.
+- Rebuild the website's data from the saved results: `PYTHONPATH=src python tools/build_fresh_data.py` (writes `site_fresh/data/fresh.json`; it should be byte-identical to the committed file).
+- View the site locally: `cd site_fresh && python3 -m http.server 8000`, then open http://localhost:8000.
+- Run the tests: `PYTHONPATH=src python -m pytest -q`.
+- Rollback points: tags `rc-dec16-master` (previous release candidate) and `v1-nov27` (original site).
+- Credits and AI assistance are stated on the site's Evidence Room page (`site_fresh/evidence.html#credits`): the research direction and decisions are Akash Gajjar's; Claude (Anthropic) carried out the December revision, its website and its SVG illustrations; ChatGPT was used for planning and review.
 
 ## Runtime estimate (not measured on a Mac)
 Full calibration grid ≈ 270,000 store-SKU runs at ~0.05–0.1 s each ≈ 5–8 CPU-hours → roughly 45–90 min with 8 workers.

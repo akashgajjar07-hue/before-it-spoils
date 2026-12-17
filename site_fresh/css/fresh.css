@@ -661,3 +661,18 @@ path.draw { stroke-dasharray: 2000; stroke-dashoffset: 0; animation: draw 1s var
 .brief-list p{margin:0;font-size:.95rem;line-height:1.55}
 #six-table th, #six-table td { white-space: nowrap; }
 #six-table td:last-child { white-space: normal; min-width: 280px; }
+
+/* Print and PDF export: scroll-triggered pictures and bars never fire when a page is printed, so show their final state.
+   The same rules apply under html.printing, which app.js sets on beforeprint for engines that print with screen styles. */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fade, .filmstrip li { opacity: 1 !important; transform: none !important; }
+  .reveal .life-days i, .chances i { transform: none !important; }
+  .product-grid .pw-bar { width: var(--w) !important; }
+  .mg-fill { width: 62% !important; }
+}
+html.printing *, html.printing *::before, html.printing *::after { animation: none !important; transition: none !important; }
+html.printing .fade, html.printing .filmstrip li { opacity: 1 !important; transform: none !important; }
+html.printing .reveal .life-days i, html.printing .chances i { transform: none !important; }
+html.printing .product-grid .pw-bar { width: var(--w) !important; }
+html.printing .mg-fill { width: 62% !important; }

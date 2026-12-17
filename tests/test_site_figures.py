@@ -228,3 +228,20 @@ def test_tomorrows_order_rule_receipts_match_trace_for_every_store_and_week():
             assert sold == r["sold"], (s, r["day"])
             assert r["received"] - sold == r["wasted"], (s, r["day"])
             assert r["demand"] - sold == r["lost"], (s, r["day"])
+
+
+def test_print_shows_scroll_revealed_content():
+    """Pictures and bars that appear on scroll must still print (PDF export of Life of Fresh Food)."""
+    css = (SITE / "css/fresh.css").read_text()
+    js = (SITE / "js/app.js").read_text()
+    assert "@media print" in css
+    assert ".fade, .filmstrip li { opacity: 1 !important" in css
+    assert "html.printing .filmstrip li" in css
+    assert 'addEventListener("beforeprint"' in js
+
+
+def test_lost_customer_chart_names_95_reference_in_legend():
+    """The 95% reference is named in the legend, not by an in-plot label that collided with other text."""
+    js = (SITE / "js/app.js").read_text()
+    assert '"95% of demand met"' in js
+    assert '"Stores\' own 95% settings (reference)"' in js
